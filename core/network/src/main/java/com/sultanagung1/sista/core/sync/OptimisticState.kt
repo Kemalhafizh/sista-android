@@ -3,7 +3,7 @@ package com.sultanagung1.sista.core.sync
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * FASE 61.4: Optimistic UI State Rollback Helper.
+ * Optimistic UI State Rollback Helper.
  *
  * Provides atomic snapshot and rollback semantics for optimistic mutations.
  * If the mutating network or database operation fails (4xx/5xx/timeout/exception),

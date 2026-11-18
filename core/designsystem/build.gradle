@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// FASE 73.1: Theme, tokens, Sulaone Compose components, typography, haptics,
+// Theme, tokens, Sulaone Compose components, typography, haptics,
 // motion/shared-element helpers, and the shared UI widgets every feature
 // screen builds on (RoleGuardedScreen, sync/offline banners, CBT's shared
 // LaTeX/image-viewer components). Depends on :core:network in addition to
@@ -60,7 +60,7 @@ dependencies {
     // api: AsyncImage is called directly from several feature screens, not
     // just from within this module.
     api libs.coil.compose
-    // FASE 77.3: SulaoneQrCode draws the class-session QR on the teacher's screen.
+    // SulaoneQrCode draws the class-session QR on the teacher's screen.
     implementation libs.zxing.core
     debugImplementation libs.androidx.compose.ui.tooling
 }

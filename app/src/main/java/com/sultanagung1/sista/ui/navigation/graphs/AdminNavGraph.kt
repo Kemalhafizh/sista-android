@@ -16,7 +16,7 @@ import com.sultanagung1.sista.ui.navigation.Screen
 import com.sultanagung1.sista.ui.navigation.UserRoles
 
 /**
- * Sub-Navigation Graph untuk Dashboard Pimpinan & Admin Eksekutif (FASE 53.2).
+ * Sub-Navigation Graph untuk Dashboard Pimpinan & Admin Eksekutif.
  */
 fun NavGraphBuilder.adminNavGraph(
     navController: NavHostController,
@@ -31,7 +31,7 @@ fun NavGraphBuilder.adminNavGraph(
         )
     }
 
-    // ── FASE 77.6: Sesi Kelas — admin, superadmin, Waka Kurikulum, TU ──
+    // ── Sesi Kelas — admin, superadmin, Waka Kurikulum, TU ──
 
     guardedComposable(Screen.AdminSessionManagement.route) {
         val viewModel: AdminSessionManagementViewModel = hiltViewModel()

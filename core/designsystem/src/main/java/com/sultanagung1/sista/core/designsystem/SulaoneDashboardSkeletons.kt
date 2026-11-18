@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 /*
- * FASE 76.5 — skeletons shaped like the real dashboard blocks, for use inside
+ * skeletons shaped like the real dashboard blocks, for use inside
  * SulaoneTieredLoading. Plain Row/Column only (no Lazy*, no
  * BoxWithConstraints), so they are safe inside a dashboard's LazyColumn item.
  */

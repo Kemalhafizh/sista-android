@@ -26,7 +26,7 @@ fun CounselingSessionFormScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    // FASE 69.2: a draft from a fully-closed previous session was found on disk —
+    // a draft from a fully-closed previous session was found on disk —
     // offer to restore it before the (currently empty) SavedStateHandle draft is used.
     if (uiState.restorableDraftAvailable) {
         DraftRestoreDialog(
@@ -35,7 +35,7 @@ fun CounselingSessionFormScreen(
         )
     }
 
-    // FASE 69.1: draft fields live in the ViewModel (SavedStateHandle-backed) so an
+    // draft fields live in the ViewModel (SavedStateHandle-backed) so an
     // in-progress counseling note survives process death instead of vanishing.
     LaunchedEffect(prefilledStudentId) {
         if (prefilledStudentId != null && prefilledStudentId > 0 && uiState.draftStudentId.isBlank()) {

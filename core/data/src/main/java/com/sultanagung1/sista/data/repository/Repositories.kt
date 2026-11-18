@@ -401,7 +401,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
         }
     }.flowOn(Dispatchers.IO)
 
-    // === FASE 25: CBT Enterprise Maximization ===
+    // === CBT Enterprise Maximization ===
 
     fun getEncryptedPayload(examId: Long): Flow<NetworkResult<Map<String, Any>>> = flow {
         emit(NetworkResult.Loading)
@@ -444,7 +444,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
         }
     }.flowOn(Dispatchers.IO)
 
-    // === FASE 26: Token Validation & Force Close ===
+    // === Token Validation & Force Close ===
 
     /**
      * A refused token comes back as an error with the server's reason (wrong
@@ -651,7 +651,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
     }.flowOn(Dispatchers.IO)
 
     /**
-     * FASE 72.2: fire-and-forget liveness ping while an exam is active — a
+     * fire-and-forget liveness ping while an exam is active — a
      * dropped heartbeat is not itself a violation (network blip, brief
      * background), so failures are swallowed rather than surfaced as an
      * error the student would need to dismiss.
@@ -890,7 +890,7 @@ class AdminRepository(private val apiClient: ApiClient) {
         }
     }.flowOn(Dispatchers.IO)
 
-    // FASE 71.4 follow-up: real KPI (SPP ratio per cohort, CBT server usage)
+    // real KPI (SPP ratio per cohort, CBT server usage)
     // — replaces the "Dummy or expanded KPI details" backend placeholder.
     fun getSchoolKpi(): Flow<NetworkResult<SchoolKpiSummary>> = flow {
         emit(NetworkResult.Loading)
@@ -907,7 +907,7 @@ class AdminRepository(private val apiClient: ApiClient) {
         }
     }.flowOn(Dispatchers.IO)
 
-    // FASE 71.4 follow-up: real pending-approvals list.
+    // real pending-approvals list.
     fun getPendingApprovals(): Flow<NetworkResult<List<PendingApprovalItem>>> = flow {
         emit(NetworkResult.Loading)
         try {
@@ -946,7 +946,7 @@ class AdminRepository(private val apiClient: ApiClient) {
         }
     }.flowOn(Dispatchers.IO)
 
-    // FASE 71.4 "Tombol Siaran Darurat"
+    // "Tombol Siaran Darurat"
     fun broadcastEmergency(title: String, message: String, location: String?): Flow<NetworkResult<EmergencyBroadcastData>> = flow {
         emit(NetworkResult.Loading)
         try {

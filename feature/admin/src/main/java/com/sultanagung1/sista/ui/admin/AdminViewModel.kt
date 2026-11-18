@@ -150,7 +150,7 @@ class AdminViewModel @Inject constructor(
 
     fun dismissApprovalOutcome() = _uiState.update { it.copy(approvalOutcome = null) }
 
-    /** FASE 71.4 — pushes an emergency alert to every connected app. */
+    /** pushes an emergency alert to every connected app. */
     fun broadcastEmergency(title: String, message: String, location: String?) {
         viewModelScope.launch {
             adminRepository.broadcastEmergency(title, message, location).collect { result ->

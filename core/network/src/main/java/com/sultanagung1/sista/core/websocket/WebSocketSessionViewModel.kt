@@ -17,7 +17,7 @@ import javax.inject.Inject
  * Has no UI of its own — its only job is to open/close the shared Reverb
  * WebSocket connection as the session's login state changes, since nothing
  * else in the app was calling ReverbWebSocketManager.connect()/disconnect(),
- * and to surface app-wide events (FASE 71.4 emergency alerts) that any role's
+ * and to surface app-wide events (emergency alerts) that any role's
  * screen should react to regardless of which ViewModel is on screen.
  * Instantiate once via hiltViewModel() near the navigation root so it shares
  * the same Hilt-provided ReverbWebSocketManager singleton that feature

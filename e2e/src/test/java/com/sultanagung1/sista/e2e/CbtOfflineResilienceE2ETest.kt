@@ -6,7 +6,7 @@ import org.junit.Test
 import java.time.Duration
 
 /**
- * FASE 74.1, Skenario 2 — Alur Ujian CBT & Ketahanan Offline.
+ * Skenario 2 — Alur Ujian CBT & Ketahanan Offline.
  *
  * 1. Login siswa -> Home -> "Ujian CBT" -> pilih ujian pertama pada daftar
  *    -> masukkan token 6 digit -> mulai ujian.

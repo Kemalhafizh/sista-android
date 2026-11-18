@@ -82,7 +82,7 @@ import com.sultanagung1.sista.ui.navigation.Screen
 import com.sultanagung1.sista.ui.navigation.canOpen
 
 /**
- * FASE 76.6: why true black helps, without overselling. OLED pixels showing
+ * why true black helps, without overselling. OLED pixels showing
  * #000000 are switched off; an LCD backlight stays on whatever the colour.
  */
 internal val AMOLED_BATTERY_NOTE = R.string.profile_amoled_note

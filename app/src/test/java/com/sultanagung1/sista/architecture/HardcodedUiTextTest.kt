@@ -16,7 +16,7 @@ import java.io.File
  * list only shrinks. Any other file must have none. Data from the server
  * (names, the server's own messages) is not a literal and is not counted.
  *
- * See CLAUDE.md, "Tiga bahasa".
+ * See CONTRIBUTING.md, "Dukungan Tiga Bahasa".
  */
 class HardcodedUiTextTest {
 
@@ -24,7 +24,6 @@ class HardcodedUiTextTest {
         "app/src/main/java/com/sultanagung1/sista/ui/navigation/AppNavigation.kt" to 1,
         "app/src/main/java/com/sultanagung1/sista/ui/navigation/FeatureGate.kt" to 4,
         "app/src/main/java/com/sultanagung1/sista/ui/shell/ServicesHubScreen.kt" to 7,
-        "core/common/src/main/java/com/sultanagung1/sista/core/monitoring/PerformanceTracer.kt" to 2,
         "core/common/src/main/java/com/sultanagung1/sista/core/telemetry/AppStartupTracker.kt" to 1,
         "core/common/src/main/java/com/sultanagung1/sista/core/telemetry/NetworkPerformanceInterceptor.kt" to 1,
         "core/common/src/main/java/com/sultanagung1/sista/core/telemetry/SulaoneTelemetryHub.kt" to 5,

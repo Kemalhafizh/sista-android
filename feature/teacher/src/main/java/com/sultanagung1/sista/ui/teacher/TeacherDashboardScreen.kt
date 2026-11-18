@@ -109,7 +109,7 @@ fun TeacherDashboardScreen(
     val uiState by viewModel.uiState.collectAsState()
     OnResume(viewModel::loadUnreadNotifications)
     val capabilities = LocalCapabilityState.current
-    // FASE 77.7.2: session status changes during the day; refresh the card on return.
+    // session status changes during the day; refresh the card on return.
     LifecycleStartStopEffect(onStart = viewModel::loadClassSessions, onStop = {})
 
     // Pull-to-refresh follows the real reload and stops when the server answers.

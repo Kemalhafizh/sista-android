@@ -21,7 +21,7 @@ data class AdminDashboardData(
 )
 
 /**
- * FASE 71.4 follow-up (2026-09-22): AdminMobileDashboardController::kpiDetail()
+ * AdminMobileDashboardController::kpiDetail()
  * now computes sppPaymentRatioByCohort and cbtServerUsage for real (previously
  * the backend comment literally said "Dummy or expanded KPI details").
  * teacherAttendanceRate stays null on purpose — there is still no backing
@@ -51,7 +51,7 @@ data class CbtServerUsage(
     @SerializedName("sessions_today") val sessionsToday: Int
 )
 
-/** FASE 71.4 follow-up: real pending-approvals list (previously only a count). */
+/** real pending-approvals list (previously only a count). */
 data class PendingApprovalItem(
     @SerializedName("id") val id: Long,
     @SerializedName("uuid") val uuid: String? = null,
@@ -66,7 +66,7 @@ data class PendingApprovalItem(
     @SerializedName("created_at") val createdAt: String? = null
 )
 
-/** FASE 71.4 — POST body for AdminMobileDashboardController::broadcastEmergency. */
+/** POST body for AdminMobileDashboardController::broadcastEmergency. */
 data class EmergencyBroadcastRequest(
     @SerializedName("title") val title: String,
     @SerializedName("message") val message: String,

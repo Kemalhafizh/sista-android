@@ -26,14 +26,14 @@ import com.sultanagung1.sista.ui.elearning.ElearningViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
 
 /**
- * Sub-Navigation Graph untuk Modul Akademik, LMS, Kalender & Analitik (FASE 53.2 & FASE 55.1).
+ * Sub-Navigation Graph untuk Modul Akademik, LMS, Kalender & Analitik.
  */
 fun NavGraphBuilder.academicNavGraph(
     navController: NavHostController,
     userRole: String,
     navigateToRoleHome: () -> Unit
 ) {
-    // FASE 77.5: per-subject attendance by scanning the teacher's rotating QR.
+    // per-subject attendance by scanning the teacher's rotating QR.
     // Backend student/* routes are role:student,siswa.
     guardedComposable(Screen.StudentSessionQrScan.route) {
         val viewModel: StudentSessionQrScanViewModel = hiltViewModel()

@@ -149,7 +149,7 @@ class StudentProfileScreenshotTest {
         )
     }
 
-    // Text size and reading aids now sit on the settings page itself (FASE 78.3).
+    // Text size and reading aids now sit on the settings page itself.
     @Test @Config(qualifiers = "in-w400dp-h1700dp-xhdpi")
     fun settingsReadingAids() = capture(
         "settings_reading_aids",

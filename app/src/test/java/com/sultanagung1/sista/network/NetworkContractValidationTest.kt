@@ -26,17 +26,12 @@ import retrofit2.http.POST
 import java.util.UUID
 
 /**
- * FASE 74.2: Automated Network Contract Validation.
+ * Automated Network Contract Validation.
  *
- * This is the deterministic, CI-runnable substitute for the roadmap's
- * "Proxyman MCP interception" step — there is no Proxyman/Appium/ADB MCP
- * available in a plain JVM test run, but the exact same three contracts it
- * describes (Idempotency-Key on mutations, ETag/Last-Modified on sync
- * reads, and safe handling of 401/422/500 payloads) can be verified against
- * the REAL Retrofit/OkHttp/Gson stack and REAL model classes by pointing
- * them at a local MockWebServer instead of the live backend. Unlike a
- * manual Proxyman session, this runs on every build and fails loudly on
- * regression.
+ * Verifies three HTTP contracts (Idempotency-Key on mutations,
+ * ETag/Last-Modified on sync reads, and safe handling of 401/422/500 payloads)
+ * against the Retrofit/OkHttp/Gson stack and model classes using a local
+ * MockWebServer.
  *
  * Deliberately builds its own minimal Retrofit client here instead of
  * reusing [com.sultanagung1.sista.core.network.ApiClient]: ApiClient hard-

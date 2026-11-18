@@ -9,7 +9,7 @@ import com.sultanagung1.sista.data.local.dao.UserDao
 import com.sultanagung1.sista.data.local.entity.FeatureUsageEntity
 import com.sultanagung1.sista.data.local.entity.UserEntity
 
-// Version 2 (FASE 76.4) adds feature_usage. Until then this database was never
+// Version 2  adds feature_usage. Until then this database was never
 // opened anywhere in the app (0 callers of getInstance), so no installed device
 // has a version-1 file to migrate; the destructive fallback below cannot lose
 // real data on this upgrade.

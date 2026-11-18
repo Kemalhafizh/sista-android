@@ -54,19 +54,11 @@ import com.sultanagung1.sista.core.designsystem.Slate900 as SourceSlate900
 import com.sultanagung1.sista.core.designsystem.Slate950 as SourceSlate950
 
 /**
- * FASE 70.1 — Single-source-of-truth design tokens for Sulaone.
+ * Single-source-of-truth design tokens for Sulaone.
  *
- * No Figma file is actually wired into this workspace (no `figma.com/design/...`
- * URL exists anywhere in the project or docs), so nothing here is pulled from
- * `get_design_context` — that would mean guessing values and presenting them as
- * pixel-accurate, which is exactly the "hallucinated design" FASE 67/70 exist to
- * prevent. Instead this file formalizes the palette/type scale that FASE 60–67
- * already established and that every real screen in the app already uses
- * (`Color.kt`, `Type.kt`) into the namespaced structure the roadmap describes —
- * as thin aliases, not new hex literals, so there is exactly one place a color
- * or type style is ever defined. If a real Figma file is connected later,
- * `get_design_context` output should be reconciled INTO `Color.kt`/`Type.kt`
- * directly; this file will then reflect it automatically.
+ * Formalizes the palette and typography scale defined in `Color.kt` and `Type.kt`
+ * into namespaced token objects as thin aliases, ensuring every color and type
+ * style is defined in a single place.
  */
 object SulaoneColorTokens {
     // Neutral Off-White Canvas
@@ -83,7 +75,7 @@ object SulaoneColorTokens {
     val Slate900 = SourceSlate900
     val Slate950 = SourceSlate950
 
-    // Islamic Institutional Accent — restricted to CTA & badges per FASE 60 brand rule
+    // Islamic Institutional Accent — restricted to CTA & badges per brand rule
     val Emerald50 = SourceEmerald50
     val Emerald100 = SourceEmerald100
     val Emerald200 = SourceEmerald200
@@ -117,12 +109,12 @@ object SulaoneColorTokens {
     val Cyan = AccentCyan
 }
 
-/** FASE 70.1 — Modular type scale (Plus Jakarta Sans / Amiri), WCAG 2.2 AAA line-height ratios already baked into [SulaoneTypography]. */
+/** Modular type scale (Plus Jakarta Sans / Amiri), WCAG 2.2 AAA line-height ratios already baked into [SulaoneTypography]. */
 object SulaoneTypographyTokens {
     val latin = SulaoneTypography
     val dyslexicFriendly = DyslexicTypography
 
-    /** FASE 76.1 Part B — M3 Expressive "emphasized" tier: same sizes as [latin], one weight step heavier. Opt-in per Text for highlight moments only, never a whole screen. */
+    /** M3 Expressive "emphasized" tier: same sizes as [latin], one weight step heavier. Opt-in per Text for highlight moments only, never a whole screen. */
     val emphasized = SulaoneEmphasizedTypography
     val latinFontFamily = PlusJakartaSansFontFamily
     val arabicFontFamily = AmiriFontFamily
@@ -134,7 +126,7 @@ object SulaoneTypographyTokens {
     val monospace: TextStyle = MonospaceTextStyle
 }
 
-/** FASE 70.1 — 4dp base spacing scale observed consistently across every real screen (padding(16.dp)/(20.dp) etc.). */
+/** 4dp base spacing scale observed consistently across every real screen (padding(16.dp)/(20.dp) etc.). */
 object SulaoneSpacingTokens {
     val xxs: Dp = 4.dp
     val xs: Dp = 8.dp
@@ -146,7 +138,7 @@ object SulaoneSpacingTokens {
     val xxxl: Dp = 40.dp
 }
 
-/** FASE 70.1 — Corner-radius scale matching the RoundedCornerShape values already used throughout the app. */
+/** Corner-radius scale matching the RoundedCornerShape values already used throughout the app. */
 object SulaoneRadiusTokens {
     val sm: Dp = 8.dp
     val md: Dp = 12.dp
@@ -157,7 +149,7 @@ object SulaoneRadiusTokens {
 }
 
 /**
- * FASE 70.1 — Elevation scale. Sulaone's established visual language (FASE 60/62)
+ * Elevation scale. Sulaone's established visual language 
  * is flat: 0dp cards with a 0.5–1dp hairline border instead of drop shadows,
  * reserving real elevation for sheets/dialogs that must visually float.
  */
@@ -170,13 +162,13 @@ object SulaoneElevationTokens {
     val floating: Dp = 8.dp
 }
 
-/** FASE 70.3 — Minimum interactive touch target, WCAG 2.2 AA/AAA (2.5.8 / 2.5.5). */
+/** Minimum interactive touch target, WCAG 2.2 AA/AAA (2.5.8 / 2.5.5). */
 val SulaoneMinTouchTarget: Dp = 48.dp
 
 /**
- * FASE 76.1 — single source of truth for spring motion, replacing two
+ * single source of truth for spring motion, replacing two
  * previously fragmented objects that used the SAME names for DIFFERENT
- * values (a real landmine found during the FASE 76 audit):
+ * values (a real landmine found during the audit):
  *  - `core.designsystem.SulaoneMotion` (old `Animations.kt`, deleted here) —
  *    its only real call site was `SwipeActions.kt`.
  *  - `core.motion.MotionTransitions.MotionSpecs` (deleted here) — had zero

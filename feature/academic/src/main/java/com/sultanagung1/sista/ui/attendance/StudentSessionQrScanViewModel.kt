@@ -58,7 +58,7 @@ sealed interface StudentSessionQrScanEffect : UiEffect {
 }
 
 /**
- * FASE 77.5: the student scans the rotating QR on the teacher's screen.
+ * the student scans the rotating QR on the teacher's screen.
  * Validation (right class, fresh token, not yet recorded) is the server's;
  * the app only filters out QR codes that are not class-session codes and
  * keeps one payload from being sent over and over.

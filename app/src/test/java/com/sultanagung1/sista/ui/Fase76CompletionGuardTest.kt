@@ -7,7 +7,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * FASE 76.3 – 76.8 source guards, plus the automated touch-target linter
+ * UI & accessibility source guards, plus the automated touch-target linter
  * 76.8 asks for ("continuous, not a one-off audit"). Reads source files, so it
  * runs without an emulator.
  */
@@ -182,7 +182,7 @@ class Fase76CompletionGuardTest {
     fun everyTappableElementHasAtLeast44dpTarget() {
         val violations = sourceFiles().flatMap { TouchTargetLint.check(it, source(it)) }
         assertTrue(
-            "Touch targets under 44dp (WCAG 2.2 AA / FASE 76.8):\n" + violations.joinToString("\n"),
+            "Touch targets under 44dp (WCAG 2.2 AA):\n" + violations.joinToString("\n"),
             violations.isEmpty()
         )
     }
@@ -215,7 +215,7 @@ class Fase76CompletionGuardTest {
 }
 
 /**
- * FASE 76.8 touch-target linter. Three rules, each a pattern that shipped:
+ * Touch-target linter. Three rules, each a pattern that shipped:
  * 1. a click modifier chain that sizes the element below 44dp;
  * 2. a clickable Icon(...) with no touch-target helper (Icon is 24dp);
  * 3. a clickable Text(...) link with no touch-target helper (~20-24dp tall).

@@ -165,7 +165,7 @@ fun CbtTokenEntryContent(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester)
-                                // FASE 74.1: automation hook for the E2E CBT exam flow.
+                                // automation hook for the E2E CBT exam flow.
                                 .testTag("cbt_token_input"),
                             helperText = stringResource(R.string.cbt_token_count, token.length, CbtExamFormat.TOKEN_LENGTH),
                             keyboardOptions = KeyboardOptions(

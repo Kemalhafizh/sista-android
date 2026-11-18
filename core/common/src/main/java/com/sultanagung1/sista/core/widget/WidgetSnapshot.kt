@@ -1,7 +1,7 @@
 package com.sultanagung1.sista.core.widget
 
 /**
- * What the home-screen widgets (FASE 14) are allowed to show.
+ * What the home-screen widgets  are allowed to show.
  *
  * Every field here was copied from a real API response the app already
  * fetched for the logged-in account; a section stays null until that fetch
@@ -42,7 +42,7 @@ data class ScheduleSnapshot(
 )
 
 /**
- * One day's per-lesson QR attendance (FASE 117) from
+ * One day's per-lesson QR attendance  from
  * GET student/class-session/attendance, or the parent's
  * GET parent/child/{uuid}/class-session-attendance.
  *

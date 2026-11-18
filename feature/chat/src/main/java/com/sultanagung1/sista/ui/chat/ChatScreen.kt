@@ -1,5 +1,5 @@
 /**
- * FASE 67 / FASE 72.3: Chat Room & Konsultasi Ortu ↔ Guru Screen.
+ * / Chat Room & Konsultasi Ortu ↔ Guru Screen.
  * Modern messaging experience: Slate50 off-white canvas, flat 0dp bubbles, 0.5dp hairline borders,
  * WCAG 2.2 AA typography, Emerald600 accents, and tactile haptic interactions.
  *
@@ -109,7 +109,7 @@ fun ChatScreen(
         }
     }
 
-    // FASE 72.3: broadcast a real typing whisper — restarts a 2s "stopped
+    // broadcast a real typing whisper — restarts a 2s "stopped
     // typing" countdown on every keystroke instead of only ever listening.
     LaunchedEffect(textInput) {
         if (textInput.isNotBlank()) {
@@ -243,7 +243,7 @@ fun ChatScreen(
                 .fillMaxSize()
                 .background(if (isDark) MaterialTheme.colorScheme.background else Slate50)
                 .padding(paddingValues)
-                // FASE 76.7: the app is edge-to-edge, so the keyboard used to cover
+                // the app is edge-to-edge, so the keyboard used to cover
                 // the composer. Consuming the Scaffold insets also stops the input
                 // row's navigationBarsPadding() from adding the nav-bar gap twice.
                 .consumeWindowInsets(paddingValues)
@@ -476,7 +476,7 @@ fun ChatScreen(
 
 private data class PickedAttachment(val uri: Uri, val bytes: ByteArray, val mimeType: String)
 
-/** FASE 72.3: animated three-dot "typing" indicator. */
+/** animated three-dot "typing" indicator. */
 @Composable
 private fun TypingDots(color: Color) {
     val transition = rememberInfiniteTransition(label = "typing")
@@ -548,7 +548,7 @@ private fun ChatBubbleItem(
                     Spacer(modifier = Modifier.height(2.dp))
                 }
 
-                // FASE 72.3: real attachment preview from the server's real
+                // real attachment preview from the server's real
                 // attachment_url/attachment_type — previously a fake bubble
                 // was drawn whenever the message text happened to start with
                 // the literal string "[LAMPIRAN", which was itself only ever

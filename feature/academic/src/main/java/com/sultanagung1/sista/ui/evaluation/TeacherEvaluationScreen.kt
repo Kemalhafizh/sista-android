@@ -277,7 +277,7 @@ fun TeacherEvaluationScreen(
 
                                     Spacer(modifier = Modifier.height(10.dp))
 
-                                    // FASE 76.8: label above the stars (5 x 44dp targets don't
+                                    // label above the stars (5 x 44dp targets don't
                                     // fit beside it on a 360dp phone); the star glyph stays 26dp.
                                     Column(modifier = Modifier.fillMaxWidth()) {
                                         Text("Tingkat Kepuasan:", style = MaterialTheme.typography.bodySmall, color = Slate600)
@@ -584,7 +584,7 @@ private fun RatingRow(title: String, currentRating: Int, onRatingSelected: (Int)
 }
 
 /**
- * FASE 76.8: a rating star with a 44dp touch target around a smaller glyph.
+ * a rating star with a 44dp touch target around a smaller glyph.
  * The old stars were 26-28dp and directly adjacent, so a thumb aiming at one
  * star regularly landed on its neighbour.
  */

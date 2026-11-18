@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FASE 74.3: Monkey stress test — rapidly fuzzes ~20 screens' worth of taps/
+# Monkey stress test — rapidly fuzzes ~20 screens' worth of taps/
 # swipes to shake out memory leaks, ANRs and jank that only show up under
 # real navigation churn, not a scripted single-path E2E run.
 #

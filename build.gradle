@@ -11,7 +11,7 @@ plugins {
     alias(libs.plugins.roborazzi) apply false
 }
 
-// FASE 73.3: -Xcontext-receivers (opt-in Kotlin compiler flag; no module
+// -Xcontext-receivers (opt-in Kotlin compiler flag; no module
 // uses context-receiver syntax yet, this only unlocks it for future code)
 // is set per module in each module's own `kotlinOptions { freeCompilerArgs
 // += [...] }` block, the same DSL this project already used pre-migration —

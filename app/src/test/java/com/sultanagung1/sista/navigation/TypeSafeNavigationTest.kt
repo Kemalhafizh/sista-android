@@ -7,22 +7,22 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Automated Unit Test Suite untuk FASE 53 (Navigation Decomposition) & FASE 73
+ * Automated Unit Test Suite untuk Navigation Decomposition & Multi-Module Architecture
  * (Multi-Module Migration).
  *
- * Rewritten from the original FASE 53 version, which referenced ~80
+ * Rewritten from the original monolithic version, which referenced ~80
  * `XxxRoute` data classes implementing a `SulaoneRoute` marker interface with
  * `@Serializable` — that type-safe-route design was apparently never actually
  * built; the app has always navigated via [Screen]'s sealed class of
  * String routes (`ui/navigation/Screen.kt`, now living in :core:common after
- * FASE 73's module split). This suite tests that real design instead.
+ * the multi-module split). This suite tests that real design instead.
  */
 class TypeSafeNavigationTest {
 
     private val allScreens = Screen::class.sealedSubclasses.mapNotNull { it.objectInstance }
 
     /**
-     * FASE 78 removed the screens the school does not use. A minimum screen
+     * Removed the screens the school does not use. A minimum screen
      * count (this test used to demand at least 80) worked against that; what
      * matters is that the removed routes stay gone.
      */
@@ -110,8 +110,8 @@ class TypeSafeNavigationTest {
         assertTrue("AppNavigation.kt harus ditemukan", appNavFile.exists())
 
         val lines = appNavFile.readLines().size
-        // Original FASE 53 threshold was "< 450" (down from a 1.477-line
-        // monolith); by FASE 73 the file had already grown to 454 lines from
+        // Original threshold was "< 450" (down from a 1.477-line
+        // monolith); after the multi-module split the file had already grown to 454 lines from
         // later features, so the original bound was already failing before
         // this rewrite. Kept as a real regression guard against it drifting
         // back toward a monolith, with realistic headroom instead of an

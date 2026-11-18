@@ -3,7 +3,7 @@ package com.sultanagung1.sista.data.model
 import com.google.gson.annotations.SerializedName
 
 /**
- * FASE 61: Sync Engine Hardening Data Models.
+ * Sync Engine Hardening Data Models.
  */
 data class TombstoneItem(
     @SerializedName("id") val id: String,

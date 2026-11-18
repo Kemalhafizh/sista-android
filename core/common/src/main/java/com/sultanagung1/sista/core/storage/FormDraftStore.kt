@@ -13,9 +13,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * FASE 69.2: local draft persistence engine (`form_drafts` SQLite table via
+ * local draft persistence engine (`form_drafts` SQLite table via
  * [SulaoneLocalStore]). Complements the SavedStateHandle snapshots added in
- * FASE 69.1 — SavedStateHandle only survives as long as the app's task/Activity
+ * SavedStateHandle only survives as long as the app's task/Activity
  * record does (an OS process-death-and-restore cycle), while a draft written
  * here survives a full app close, a manual swipe from Recents, or the user
  * returning days later, until the form is submitted or the draft is discarded.

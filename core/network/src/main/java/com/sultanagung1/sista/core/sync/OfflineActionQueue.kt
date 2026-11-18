@@ -12,7 +12,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * FASE 61.1: Offline Action Queue with Strict Ordering & Sequential Lock.
+ * Offline Action Queue with Strict Ordering & Sequential Lock.
  *
  * Enforces FIFO sequential replay of offline actions. Each action carries a stable
  * Idempotency-Key (action.id). If any action fails due to server error (5xx) or
@@ -36,7 +36,7 @@ class OfflineActionQueue(
         return localStore.enqueueAction("TEACHING_JOURNAL", request)
     }
 
-    /** FASE 69.3: queues a CBT submission that failed purely due to connectivity, so pressing "Submit" during a dropout still guarantees delivery once back online. */
+    /** queues a CBT submission that failed purely due to connectivity, so pressing "Submit" during a dropout still guarantees delivery once back online. */
     fun queueCbtSubmit(request: CbtSubmitRequest): String {
         return localStore.enqueueAction("CBT_SUBMIT", request)
     }

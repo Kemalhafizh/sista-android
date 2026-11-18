@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.size
 import com.sultanagung1.sista.core.designsystem.Emerald700
 
 /**
- * FASE 69.2: shown when [FormDraftStore][com.sultanagung1.sista.core.storage.FormDraftStore]
+ * shown when [FormDraftStore][com.sultanagung1.sista.core.storage.FormDraftStore]
  * finds a locally-persisted draft from a previous session (the user left the
  * form without submitting — closed the app, got a call, lost signal, etc.).
  * Copy matches the roadmap spec verbatim.

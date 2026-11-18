@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-// FASE 73.1: :feature:academic — depends only on model/designsystem/common/data
+// :feature:academic — depends only on model/designsystem/common/data
 // (plus :core:network directly for the couple of screens that hold a live
 // WebSocket connection or the legacy ApiClient-backed repositories — see the
 // migration notes for the full list of these flagged exceptions).
@@ -68,7 +68,7 @@ dependencies {
     implementation libs.androidx.biometric
     implementation libs.androidx.datastore.preferences
 
-    // FASE 77.5: student scans the class-session QR (same stack as feature:profile's scanner)
+    // student scans the class-session QR (same stack as feature:profile's scanner)
     implementation libs.androidx.camera.core
     implementation libs.androidx.camera.camera2
     implementation libs.androidx.camera.lifecycle

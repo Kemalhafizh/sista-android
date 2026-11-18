@@ -74,7 +74,7 @@ import com.sultanagung1.sista.feature.teacher.R
 import com.sultanagung1.sista.core.designsystem.ClassSessionText
 
 /**
- * FASE 77.3: the running class — rotating QR from the server, session timer,
+ * the running class — rotating QR from the server, session timer,
  * live attendance and "Akhiri kelas". A finished session opens here too, as
  * its summary.
  */

@@ -5,7 +5,7 @@ import okhttp3.Response
 import java.util.UUID
 
 /**
- * FASE 61.1: Automatic Idempotency Key Injection.
+ * Automatic Idempotency Key Injection.
  *
  * Ensures all mutating HTTP requests (POST, PUT, PATCH, DELETE) carry an
  * "Idempotency-Key" header (UUIDv4). If already present or set via [activeKey],

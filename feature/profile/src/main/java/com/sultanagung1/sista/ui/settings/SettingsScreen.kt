@@ -51,7 +51,7 @@ import com.sultanagung1.sista.ui.profile.themeLabel
 
 /**
  * Settings of this phone: theme, language, text size and reading aids, all on
- * one page (FASE 78.3). Saved on the phone, for this app only; the language is
+ * one page. Saved on the phone, for this app only; the language is
  * also saved on the account.
  */
 @Composable

@@ -69,7 +69,7 @@ sealed interface AdminSessionManagementEvent : UiEvent {
 sealed interface AdminSessionManagementEffect : UiEffect
 
 /**
- * FASE 77.6.1: every class session of a day, for the admin, the principal
+ * every class session of a day, for the admin, the principal
  * (read-only), Waka Kurikulum and TU. Teacher/class filters from the design
  * need lists of teachers and classes that the mobile API does not offer yet,
  * so the filters are date and status.

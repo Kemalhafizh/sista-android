@@ -62,7 +62,7 @@ class HiltDependencyInjectionTest {
         com.sultanagung1.sista.ui.teacher.CbtProctorViewModel::class.java,
         com.sultanagung1.sista.ui.teacher.TeacherCreateExamViewModel::class.java,
         com.sultanagung1.sista.ui.teacher.TeacherProctorExamsViewModel::class.java,
-        // FASE 77: Sesi Kelas Hidup
+        // Sesi Kelas Hidup
         com.sultanagung1.sista.ui.teacher.sessions.TeacherTodaySessionsViewModel::class.java,
         com.sultanagung1.sista.ui.teacher.sessions.TeacherActiveSessionViewModel::class.java,
         com.sultanagung1.sista.ui.teacher.sessions.TeacherAttendanceListViewModel::class.java,

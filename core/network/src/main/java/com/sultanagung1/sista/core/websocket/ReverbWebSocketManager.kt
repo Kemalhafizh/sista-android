@@ -204,7 +204,7 @@ class ReverbWebSocketManager(
                 // AttendanceLoggedEvent broadcasts its two constructor properties
                 // (userId, attendanceRecord) as top-level keys — see
                 // App\Events\AttendanceLoggedEvent::broadcastOn()/broadcastAs()
-                // on the backend (FASE 71.3, "Status Gerbang Real-time").
+                // on the backend ("Status Gerbang Real-time").
                 "App\\Events\\AttendanceLoggedEvent", "attendance.logged" -> {
                     val record = parseDataPayload(json.get("data")).getAsJsonObject("attendanceRecord")
                         ?: return
@@ -222,8 +222,7 @@ class ReverbWebSocketManager(
                 }
                 // EmergencyBroadcastEvent broadcasts its single "emergencyData"
                 // array property as one top-level key — see
-                // App\Events\EmergencyBroadcastEvent on the backend (FASE 71.4,
-                // "Tombol Siaran Darurat").
+                // App\Events\EmergencyBroadcastEvent on the backend (                // "Tombol Siaran Darurat").
                 "App\\Events\\EmergencyBroadcastEvent", "emergency.alert" -> {
                     val alert = parseDataPayload(json.get("data")).getAsJsonObject("emergencyData")
                         ?: return

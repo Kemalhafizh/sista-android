@@ -99,7 +99,7 @@
     <string name="settings_biometric">Keamanan Sidik Jari (m-Banking)</string>
     <string name="settings_about">Tentang SMA Islam Sultan Agung 1</string>
 
-    <!-- Home-screen widgets (FASE 14). Rendered from real cached data only;
+    <!-- Home-screen widgets. Rendered from real cached data only;
          see WidgetTextMapper. No sample status (LUNAS, HADIR, lessons, prayer
          times) belongs in these strings. -->
     <string name="widget_title_attendance">PRESENSI HARI INI</string>

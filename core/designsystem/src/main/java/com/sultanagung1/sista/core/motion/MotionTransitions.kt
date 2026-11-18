@@ -98,7 +98,7 @@ object SulaoneNavTransitions {
     }
 
     /**
-     * Crossfade transition for Bottom Navigation tab switching (FASE 53.4 / 54.2).
+     * Crossfade transition for Bottom Navigation tab switching.
      * Instantaneous and smooth without jarring horizontal slides.
      */
     val tabEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
@@ -110,7 +110,7 @@ object SulaoneNavTransitions {
     }
 
     /**
-     * Sub-page navigation entry transition with smooth slide and morph (FASE 54.2).
+     * Sub-page navigation entry transition with smooth slide and morph.
      */
     val subPageEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         slideIntoContainer(
@@ -127,7 +127,7 @@ object SulaoneNavTransitions {
     }
 
     /**
-     * Modal and Dialog entry with centered scale up and smooth fade (FASE 54.2).
+     * Modal and Dialog entry with centered scale up and smooth fade.
      */
     val modalEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         scaleIn(
@@ -144,7 +144,7 @@ object SulaoneNavTransitions {
     }
 
     /**
-     * Predictive back gesture preview with subtle shrink animation (Android 14+ / FASE 54.2).
+     * Predictive back gesture preview with subtle shrink animation (Android 14+).
      */
     val predictiveBackPopEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         scaleIn(
@@ -170,7 +170,7 @@ fun Modifier.springPressable(
     var buttonState by remember { mutableStateOf(ButtonState.Idle) }
     val scale by animateFloatAsState(
         targetValue = if (buttonState == ButtonState.Pressed) scaleDown else 1f,
-        // FASE 76.1: sourced from SulaoneMotionTokens.springStandard — same
+        // sourced from SulaoneMotionTokens.springStandard — same
         // exact values this already used inline, now centralized. This is
         // the app's highest-traffic spring (every springPressable() call
         // site), so the values are deliberately left byte-for-byte

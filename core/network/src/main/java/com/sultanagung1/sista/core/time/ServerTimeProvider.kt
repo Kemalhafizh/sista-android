@@ -15,7 +15,7 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
 
 /**
- * FASE 71 — anti-tamper time source. Every "what time is it, what day is it"
+ * anti-tamper time source. Every "what time is it, what day is it"
  * decision that matters (schedule "sedang berlangsung" status, next-class
  * countdown, attendance windows, journal/report dates) must not trust the
  * device's own clock, since a student or parent can freely change it in

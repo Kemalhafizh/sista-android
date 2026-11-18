@@ -56,7 +56,7 @@ import com.sultanagung1.sista.ui.settings.BiometricSettingsViewModel
 
 /**
  * Sub-Navigation Graph untuk Modul Pengaturan, Profil, Perangkat Keras,
- * Layanan Kesiswaan & Operasional Sekolah (FASE 53.2).
+ * Layanan Kesiswaan & Operasional Sekolah.
  */
 fun NavGraphBuilder.settingsNavGraph(
     navController: NavHostController,

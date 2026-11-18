@@ -9,7 +9,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * FASE 76 Gelombang 3: bento on BillingScreen, see-through headers on long
+ * bento on BillingScreen, see-through headers on long
  * lists (76.2) and tiered, content-shaped loading (76.5).
  */
 class Fase76Wave3Test {

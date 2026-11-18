@@ -1,7 +1,7 @@
 package com.sultanagung1.sista.data.repository
 
 /**
- * FASE 76.4: frequency ordering for Home, stated plainly. It is a tap counter
+ * frequency ordering for Home, stated plainly. It is a tap counter
  * kept on this device, not a model, so the UI calls it "Sering Dipakai" and
  * never "direkomendasikan AI". Pure Kotlin so the rules are unit-tested.
  */

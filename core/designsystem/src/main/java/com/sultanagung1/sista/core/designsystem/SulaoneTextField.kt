@@ -38,7 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 /**
- * FASE 70.2 — Sulaone's atomic text field: floating label (native M3
+ * Sulaone's atomic text field: floating label (native M3
  * OutlinedTextField behavior), animated inline validation error, and
  * one-line trailing-icon shortcuts (password visibility, clear text,
  * scanner) instead of hand-building a `trailingIcon` composable at every

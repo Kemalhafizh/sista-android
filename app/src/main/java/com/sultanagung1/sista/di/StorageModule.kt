@@ -44,7 +44,7 @@ object StorageModule {
         return SulaoneLocalStore.getInstance(context)
     }
 
-    // FASE 14: what the home-screen widgets render (real, cached, per account).
+    // what the home-screen widgets render (real, cached, per account).
     @Provides
     @Singleton
     fun provideWidgetSnapshotStore(
@@ -54,7 +54,7 @@ object StorageModule {
         return WidgetSnapshotStore(context, sessionManager, SulaoneWidgetRefresher(context))
     }
 
-    // FASE 76.4: the Room database's first real consumer (feature_usage).
+    // the Room database's first real consumer (feature_usage).
     @Provides
     @Singleton
     fun provideSistaDatabase(@ApplicationContext context: Context): SistaDatabase {

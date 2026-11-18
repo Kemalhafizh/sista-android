@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import com.sultanagung1.sista.core.designsystem.*
 
 /**
- * Adaptive Chat Scaffold yang mengimplementasikan List-Detail Dual-Pane (FASE 55.1).
+ * Adaptive Chat Scaffold yang mengimplementasikan List-Detail Dual-Pane.
  * - Smartphone (Compact): Menampilkan ConversationListScreen biasa, klik berpindah ke ChatScreen.
  * - Tablet & Foldable (Medium & Expanded): Menampilkan ConversationListScreen di pane kiri
  *   dan ChatScreen aktif di pane kanan secara berdampingan.

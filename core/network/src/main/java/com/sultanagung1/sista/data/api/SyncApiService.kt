@@ -8,7 +8,7 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 /**
- * FASE 61: Sync & Consistency REST API Service.
+ * Sync & Consistency REST API Service.
  */
 interface SyncApiService {
 

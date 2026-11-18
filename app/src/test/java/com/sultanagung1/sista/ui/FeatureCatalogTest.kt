@@ -140,7 +140,7 @@ class FeatureCatalogTest {
     }
 
     /**
-     * Feature keys whose screens FASE 78 removed, plus the UTBK tryout cut by 78.4;
+     * Feature keys whose screens were removed;
      * the server may keep sending them for a while.
      */
     private val removedKeys = listOf(

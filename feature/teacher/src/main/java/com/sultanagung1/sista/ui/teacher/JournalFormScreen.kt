@@ -114,12 +114,12 @@ fun JournalFormScreen(
     val context = LocalContext.current
     val savedToast = stringResource(R.string.jf_saved_toast)
 
-    // FASE 69.1: the draft lives in the ViewModel (SavedStateHandle-backed), seeded once
+    // the draft lives in the ViewModel (SavedStateHandle-backed), seeded once
     // the slot is known so an existing entry's values are not lost to a blank seed.
     LaunchedEffect(scheduleId, schedule != null) {
         if (schedule != null || !uiState.isLoading) viewModel.startDraftFor(scheduleId, schedule)
     }
-    // FASE 69.2: a draft from an earlier, closed session exists for this slot.
+    // a draft from an earlier, closed session exists for this slot.
     if (uiState.restorableDraftAvailable) {
         DraftRestoreDialog(
             onRestore = { viewModel.restorePersistedDraft() },

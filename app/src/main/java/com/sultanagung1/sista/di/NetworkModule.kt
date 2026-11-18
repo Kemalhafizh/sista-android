@@ -215,7 +215,7 @@ object NetworkModule {
     fun provideTeachingJournalApiService(retrofit: Retrofit): TeachingJournalMobileApiService =
         retrofit.create(TeachingJournalMobileApiService::class.java)
 
-    // FASE 77: Sesi Kelas Hidup (backend FASE 117)
+    // Sesi Kelas Hidup 
     @Provides
     @Singleton
     fun provideClassSessionApiService(retrofit: Retrofit): ClassSessionApiService =

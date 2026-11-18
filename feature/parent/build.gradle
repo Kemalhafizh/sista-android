@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-// FASE 73.1: :feature:parent — depends only on model/designsystem/common/data
+// :feature:parent — depends only on model/designsystem/common/data
 // (plus :core:network directly for the couple of screens that hold a live
 // WebSocket connection or the legacy ApiClient-backed repositories — see the
 // migration notes for the full list of these flagged exceptions).

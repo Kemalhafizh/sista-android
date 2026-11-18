@@ -125,7 +125,7 @@ class MainActivity : FragmentActivity() {
                             dyslexicFriendly = isDyslexicFriendly,
                         )
                 ) {
-                    // FASE 74.1: Compose's testTag() is invisible to an external
+                    // Compose's testTag() is invisible to an external
                     // UiAutomator2/Appium driver by default — it only lives in
                     // Compose's own semantics tree, not the native accessibility
                     // tree ADB/Appium walk. testTagsAsResourceId republishes every

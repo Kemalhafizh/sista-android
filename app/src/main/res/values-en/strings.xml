@@ -99,7 +99,7 @@
     <string name="settings_biometric">Fingerprint Security (m-Banking)</string>
     <string name="settings_about">About SMA Islam Sultan Agung 1</string>
 
-    <!-- Home-screen widgets (FASE 14) -->
+    <!-- Home-screen widgets  -->
     <string name="widget_title_attendance">TODAY\'S ATTENDANCE</string>
     <string name="widget_title_spp">SCHOOL FEES</string>
     <string name="widget_title_schedule">TODAY\'S SCHEDULE</string>

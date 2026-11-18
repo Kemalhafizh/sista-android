@@ -15,7 +15,7 @@ object DeepLinkRouter {
         // Handle sulaone:// scheme
         if (scheme == "sulaone") {
             return when (host) {
-                // Presence is the class QR, scanned per lesson (FASE 77/78).
+                // Presence is the class QR, scanned per lesson.
                 "attendance" -> Screen.StudentSessionQrScan.route
                 "scanner", "qr" -> Screen.QrScanner.route
                 // An exam is only ever entered through its token.
@@ -23,7 +23,7 @@ object DeepLinkRouter {
                     ?.let { Screen.CbtTokenEntry.createRoute(it) } ?: Screen.CbtList.route
                 "billing", "spp" -> Screen.Billing.route
                 "schedule" -> Screen.Schedule.route
-                // FASE 77.7: class-session pushes (sesi dimulai, pengingat jadwal).
+                // class-session pushes (sesi dimulai, pengingat jadwal).
                 "class-session" -> classSessionRoute(uri.lastPathSegment)
                 "grades", "rapor" -> Screen.PdfViewer.route
                 "pdf" -> Screen.PdfViewer.route
@@ -85,7 +85,7 @@ object DeepLinkRouter {
     }
 
     /**
-     * FASE 117 pushes carry `data.type` (+ `session_id`), not a route:
+     * Class-session pushes carry `data.type` (+ `session_id`), not a route:
      * started → the student's QR scanner; auto-closed → the teacher's session
      * summary. `class_session_alpha` opens the app normally.
      */

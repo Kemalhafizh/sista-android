@@ -1,81 +1,38 @@
-# FASE 74.1/74.3 — E2E, ADB Stress & Memory/ANR Budget Suite
+# Pengujian E2E, ADB Stress, dan Anggaran Memori/ANR
 
-## Status jujur
+Modul ini berisi rangkaian pengujian ujung-ke-ujung (E2E) berbasis Appium serta skrip pengujian ketahanan perangkat melalui `adb` untuk aplikasi Android SISTA.
 
-Ditulis dan ditinjau dengan hati-hati terhadap kelas dan layar Sulaone yang
-sungguh ada (lihat referensi file di tiap test), **tapi belum pernah
-dijalankan** — sandbox tempat modul ini dibuat tidak memiliki Appium server,
-emulator/device Android, `adb`, maupun `ANDROID_HOME`. Perlakukan run
-pertama sebagai *shakedown run*, bukan sebagai suite yang sudah terbukti
-hijau.
+## Arsitektur Modul Terpisah
 
-Roadmap aslinya (`android_implementation.md`, FASE 74) menyebut "Appium MCP,
-ADB MCP, dan Proxyman MCP" — ketiganya tidak tersedia sebagai tool di sesi
-manapun sejauh ini. Modul ini adalah versi nyata dan bisa dijalankan dari
-maksud yang sama, memakai Appium/adb asli secara langsung (bukan lewat MCP),
-supaya tidak berhenti di level dokumen rancangan saja.
+Direktori `e2e/` memiliki `settings.gradle` tersendiri dan tidak disertakan di `settings.gradle` utama. Pemisahan ini menjaga agar dependensi `appium-java-client` dan `selenium` tidak membebani resolusi classpath pada siklus build aplikasi utama (`./gradlew assembleDebug` atau `testDebugUnitTest`).
 
-## Kenapa modul terpisah, bukan bagian dari build utama
+## Prasyarat Eksekusi
 
-`e2e/` punya `settings.gradle` sendiri dan **sengaja tidak** di-`include`
-dari `../settings.gradle` root. Suite ini butuh Appium server + emulator/
-device yang sudah menjalankan APK debug — menaruh dependency
-`appium-java-client`/`selenium` di classpath utama akan menambah risiko
-resolusi dependency untuk setiap `./gradlew build` biasa, padahal suite ini
-memang cuma bisa jalan di job CI berbasis device atau mesin developer yang
-sudah pasang Appium.
+1. Android SDK dan emulator (atau perangkat fisik) yang sedang berjalan dengan APK debug (`:app:assembleDebug`) terpasang.
+2. Server Appium berjalan di `http://127.0.0.1:4723` (atau sesuai variabel lingkungan `APPIUM_URL`).
+3. Perintah `adb` tersedia di `PATH`.
+4. Variabel lingkungan berikut wajib diatur sebelum menjalankan pengujian:
+   - `E2E_STUDENT_ID` dan `E2E_STUDENT_PASSWORD`: kredensial akun siswa yang terdaftar di server target.
+   - `E2E_CBT_EXAM_TOKEN`: token 6 digit dari sesi ujian CBT yang sedang aktif di server target.
+   - `ANDROID_E2E_UDID` (opsional): pengenal perangkat apabila terdapat lebih dari satu perangkat terhubung ke `adb`.
 
-## Prasyarat untuk benar-benar menjalankannya
-
-1. Android SDK + emulator (atau device fisik) yang sudah menyala, dengan APK
-   debug (`:app:assembleDebug`) ter-install.
-2. Appium server jalan di `http://127.0.0.1:4723` (atau set `APPIUM_URL`).
-3. `adb` ada di PATH.
-4. Environment variable berikut (skenario akan gagal cepat dengan pesan
-   jelas kalau tidak diset — bukan diam-diam pakai data palsu):
-   - `E2E_STUDENT_ID`, `E2E_STUDENT_PASSWORD` — akun siswa nyata yang sudah
-     di-seed di backend target.
-   - `E2E_CBT_EXAM_TOKEN` — token 6 digit dari ujian yang sedang aktif
-     (lihat `UtbkMobileDataSeeder`/seeder CBT yang relevan di sisi backend
-     `sistem-terpadu` untuk menyiapkan data ujian aktif).
-   - `ANDROID_E2E_UDID` (opsional) — kalau ada lebih dari satu device
-     terhubung.
-
-## Menjalankan
+## Menjalankan Pengujian
 
 ```bash
 cd e2e
 ./gradlew test
 ```
 
-## Kenapa `testTag`s baru muncul di kode app, bukan cuma di sini
+Untuk menjalankan pengujian stress dan pemeriksaan anggaran memori/ANR:
 
-Appium (lewat UiAutomator2) membaca *native accessibility tree*, bukan
-semantics tree internal Compose. Sebelum FASE 74 ini, hampir semua layar
-punya `contentDescription = null` di ikon-ikonnya dan nol `Modifier.testTag`
-— artinya elemen interaktif kunci (tombol presensi, input token CBT, opsi
-jawaban) tidak bisa ditarget driver eksternal sama sekali. Untuk membuat
-FASE 74.1 benar-benar bisa dieksekusi (bukan cuma naskah test yang tidak
-mungkin lolos), ditambahkan:
+```bash
+e2e/scripts/monkey_stress_test.sh com.sultanagung1.sista 800
+e2e/scripts/memory_anr_budget_check.sh com.sultanagung1.sista
+```
 
-- `testTagsAsResourceId = true` di root Compose (`MainActivity.kt`, hanya
-  build debug) — supaya `testTag` muncul sebagai `resource-id` asli di
-  accessibility tree yang dibaca Appium/`adb shell uiautomator dump`.
-- `testTag` pada: role tab login, field identifier/password, tombol login,
-  `home_screen_root`, input token CBT, tombol
-  mulai ujian, tiap opsi jawaban (`cbt_option_A`..`E`), tombol
-  Selanjutnya/Kumpulkan, tombol konfirmasi submit, dan dialog hasil submit
-  (online vs offline).
+## Penanda Aksesibilitas (`testTag`)
 
-## Yang TIDAK diklaim di sini
+Appium (melalui driver UiAutomator2) membaca pohon aksesibilitas native Android. Agar elemen Compose dapat ditemukan sebagai `resource-id` oleh UiAutomator2:
 
-- Kredensial test dan token ujian harus disediakan dari data nyata yang
-  sudah di-seed — skrip ini tidak dan tidak boleh membuat data palsu untuk
-  meloloskan dirinya sendiri.
-- Skenario presensi GPS (`AttendanceGpsFlowE2ETest`, `mock_location.sh`)
-  dihapus di FASE 78: presensi siswa sekarang hanya lewat scan QR kelas.
-- `memory_anr_budget_check.sh` mem-parsing `dumpsys gfxinfo framestats`
-  berdasar nama kolom header (bukan index tetap) karena formatnya berbeda
-  antar versi Android — kalau di device target ternyata kolom
-  `INTENDED_VSYNC`/`FRAME_COMPLETED` tidak ada, skrip akan melapor gagal
-  parsing secara eksplisit, bukan diam-diam melaporkan "0 dropped frame".
+- Properti `testTagsAsResourceId = true` diaktifkan pada root semantics Compose di `MainActivity.kt` untuk build debug.
+- `Modifier.testTag(...)` dipasang pada komponen utama alur pengujian: pemilih peran login, kolom identitas dan kata sandi, tombol masuk, `home_screen_root`, input token CBT, tombol mulai ujian, opsi jawaban (`cbt_option_A`..`E`), navigasi soal, serta dialog konfirmasi pengumpulan ujian.

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# FASE 74.3: enforces the roadmap's stated budget after a monkey_stress_test.sh
+# enforces the roadmap's stated budget after a monkey_stress_test.sh
 # run — run this immediately after that script while the app process is
 # still warm/whatever state the stress run left it in:
-#   - RAM (PSS) <= 120MB
-#   - 0 ANR events in logcat since the last `logcat -c`
-#   - 0 frames over 16.6ms (60Hz budget) in the app's own gfxinfo history
+# - RAM (PSS) <= 120MB
+# - 0 ANR events in logcat since the last `logcat -c`
+# - 0 frames over 16.6ms (60Hz budget) in the app's own gfxinfo history
 #
 # Usage: memory_anr_budget_check.sh <package> [device_udid]
 set -euo pipefail
@@ -90,7 +90,7 @@ fi
 
 echo
 if [[ "$FAILED" -ne 0 ]]; then
-  echo "One or more FASE 74.3 budgets were exceeded (or could not be verified)."
+  echo "One or more device performance budgets were exceeded (or could not be verified)."
   exit 1
 fi
-echo "All FASE 74.3 budgets satisfied."
+echo "All device performance budgets satisfied."

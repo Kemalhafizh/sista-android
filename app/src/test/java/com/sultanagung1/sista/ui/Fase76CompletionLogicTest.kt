@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * FASE 76.3 / 76.4 / 76.7: the pure rules behind the contextual FAB, role
+ * the pure rules behind the contextual FAB, role
  * routing, "Sering Dipakai" ordering and tutor reply formatting.
  */
 class Fase76CompletionLogicTest {

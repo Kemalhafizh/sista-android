@@ -14,7 +14,7 @@ import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 
 /**
- * Sub-Navigation Graph untuk Modul Guru & Pengajaran (FASE 53.2).
+ * Sub-Navigation Graph untuk Modul Guru & Pengajaran.
  */
 fun NavGraphBuilder.teacherNavGraph(
     navController: NavHostController,
@@ -199,7 +199,7 @@ fun NavGraphBuilder.teacherNavGraph(
         )
     }
 
-    // ── FASE 77: Sesi Kelas Hidup (guru) ─────────────────────────────────
+    // ── Sesi Kelas Hidup (guru) ─────────────────────────────────
     // Backend teacher routes are role:guru,bk; admins have their own screens (77.6).
 
     guardedComposable(Screen.TeacherTodaySessions.route) {

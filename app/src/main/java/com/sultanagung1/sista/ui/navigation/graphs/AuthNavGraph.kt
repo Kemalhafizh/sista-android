@@ -14,7 +14,7 @@ import com.sultanagung1.sista.ui.home.HomeViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
 
 /**
- * Sub-Navigation Graph untuk modul Autentikasi dan Beranda (FASE 53.2).
+ * Sub-Navigation Graph untuk modul Autentikasi dan Beranda.
  */
 fun NavGraphBuilder.authNavGraph(
     navController: NavHostController,

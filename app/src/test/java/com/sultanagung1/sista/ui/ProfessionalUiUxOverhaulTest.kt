@@ -8,7 +8,7 @@ import java.io.File
 /**
  * Source-level guards for the role dashboards and shared executive UI.
  *
- * FASE 76.2 repair: every path in this file pointed at the pre-FASE-73
+ * every path in this file pointed at the pre-multi-module
  * single-module layout (`src/main/java/...` inside :app), which no longer
  * exists — so every test here failed on its first `file.exists()` check.
  * Several assertions also checked names that were deliberately replaced by

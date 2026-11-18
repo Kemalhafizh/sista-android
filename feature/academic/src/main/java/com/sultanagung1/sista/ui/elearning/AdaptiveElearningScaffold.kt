@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.*
 
 /**
- * Adaptive E-Learning Scaffold yang mengimplementasikan List-Detail Dual-Pane (FASE 55.1).
+ * Adaptive E-Learning Scaffold yang mengimplementasikan List-Detail Dual-Pane.
  * - Smartphone (Compact): Menampilkan daftar kelas LMS, klik berpindah ke detail materi/tugas.
  * - Tablet & Foldable (Medium & Expanded): Menampilkan daftar kelas di pane kiri (360dp)
  *   dan detail ruang kelas/materi di pane kanan secara berdampingan.

@@ -6,11 +6,11 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * FASE 77: the rules behind the class-session screens, free of Android so
+ * the rules behind the class-session screens, free of Android so
  * they run as plain JVM unit tests. Screens and ViewModels only call these;
  * none of them re-derives a time window or a label on its own.
  *
- * The server stays the authority (FASE 117.6): these rules decide what the
+ * The server stays the authority: these rules decide what the
  * app *offers*, and every action is re-validated server-side.
  */
 object ClassSessionRules {

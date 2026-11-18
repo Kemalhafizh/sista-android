@@ -33,7 +33,7 @@ import com.sultanagung1.sista.data.model.ClassSessionStatus
 import com.sultanagung1.sista.data.model.SessionAttendanceStatus
 
 /*
- * FASE 77: visual vocabulary shared by the teacher, student and admin
+ * visual vocabulary shared by the teacher, student and admin
  * class-session screens, so "Alpha" is the same red everywhere.
  */
 
@@ -150,7 +150,7 @@ private fun BreakdownItem(status: SessionAttendanceStatus, label: String, count:
 }
 
 /**
- * Shown instead of a list when the server has no FASE 117 routes yet. Honest
+ * Shown instead of a list when the server has no Class-session routes yet. Honest
  * about it rather than an empty list that looks like "no classes today".
  */
 @Composable

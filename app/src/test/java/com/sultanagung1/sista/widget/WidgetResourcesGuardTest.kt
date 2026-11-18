@@ -5,7 +5,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * FASE 14 regression guard: the widget layouts used to ship sample data
+ * Regression guard: the widget layouts used to ship sample data
  * ("✅ HADIR (06:45 WIB)", "Agustus 2026: LUNAS", invented lessons, fixed
  * prayer times) that every user saw as their own status.
  */

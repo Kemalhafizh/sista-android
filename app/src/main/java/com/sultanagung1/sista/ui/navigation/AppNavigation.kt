@@ -62,7 +62,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.launch
 
 /**
- * Master NavHost & Adaptive Navigation Bar (FASE 53.2).
+ * Master NavHost & Adaptive Navigation Bar.
  * Didekomposisi menjadi 8 sub-graphs modular:
  * 1. AuthNavGraph
  * 2. AcademicNavGraph
@@ -129,7 +129,7 @@ fun AppNavigation(
     }
 
     // Opens/closes the shared Reverb WebSocket connection as isLoggedIn changes
-    // (FASE 71.3/71.4 real-time infra) — obtained via Hilt so it shares the same
+    // (real-time infra) — obtained via Hilt so it shares the same
     // ReverbWebSocketManager singleton that feature ViewModels listen to.
     val webSocketSessionViewModel: WebSocketSessionViewModel = hiltViewModel()
     val activeEmergencyAlert by webSocketSessionViewModel.emergencyAlert.collectAsState()
@@ -146,7 +146,7 @@ fun AppNavigation(
     val actionQueue = remember { OfflineActionQueue(localStore, effectiveApiClient) }
     val connectivityObserver = remember { NetworkConnectivityObserver(context) }
     val syncManager = remember { SyncManager(context, effectiveApiClient, localStore, actionQueue, connectivityObserver) }
-    // FASE 71 anti-tamper clock: synced on app start and every resume-from-background
+    // Anti-tamper clock: synced on app start and every resume-from-background
     // (onCatchUp hook below), so schedule "sedang berlangsung" status, countdowns, and
     // attendance windows never trust a device clock the user could have changed.
     val serverTimeProvider = remember { ServerTimeProvider(context, effectiveApiClient) }
@@ -207,7 +207,7 @@ fun AppNavigation(
     val downloadManager = remember { DownloadManager(context) }
     val inAppUpdateManager = remember { InAppUpdateManager(context, com.sultanagung1.sista.core.network.ApiClient(context)) }
 
-    // The same places for every account (FASE 60.3: Consolidated 4-Tab System):
+    // The same places for every account (Consolidated 4-Tab System):
     // Beranda opens the home of whatever the account may use, Layanan lists
     // every feature it has. Roles differ in content, never in the shell.
     val bottomNavItems = remember(homeRoute, capabilityState, tabLabels) {
@@ -251,7 +251,7 @@ fun AppNavigation(
                 }
             }
         },
-        // FASE 76.3: one contextual action per role home (see ContextualFab).
+        // one contextual action per role home (see ContextualFab).
         // Hidden everywhere else, including the whole CBT flow: the rule is
         // "only on a home tab", so an exam screen can never show it.
         floatingActionButton = {
@@ -338,7 +338,7 @@ fun AppNavigation(
                     popEnterTransition = SulaoneNavTransitions.predictiveBackPopEnterTransition,
                     popExitTransition = SulaoneNavTransitions.predictiveBackPopExitTransition
                 ) {
-                    // 1. Autentikasi & Home (FASE 53.2)
+                    // 1. Autentikasi & Home 
                     authNavGraph(
                         navController = navController,
                         onSignedIn = onSignedIn,
@@ -354,46 +354,46 @@ fun AppNavigation(
                         )
                     }
 
-                    // 2. Modul Akademik, LMS, Kalender & Analitik (FASE 53.2)
+                    // 2. Modul Akademik, LMS, Kalender & Analitik 
                     academicNavGraph(
                         navController = navController,
                         userRole = userRole,
                         navigateToRoleHome = navigateToRoleHome
                     )
 
-                    // 3. Mesin Ujian CBT (FASE 53.2)
+                    // 3. Mesin Ujian CBT 
                     cbtNavGraph(
                         navController = navController,
                         isSensitiveProtectionEnabled = isSensitiveProtectionEnabled
                     )
 
-                    // 4. Modul Guru & Pengajaran (FASE 53.2)
+                    // 4. Modul Guru & Pengajaran 
                     teacherNavGraph(
                         navController = navController,
                         userRole = userRole,
                         navigateToRoleHome = navigateToRoleHome
                     )
 
-                    // 5. Portal Wali Murid (FASE 53.2)
+                    // 5. Portal Wali Murid 
                     parentNavGraph(
                         navController = navController,
                         userRole = userRole,
                         navigateToRoleHome = navigateToRoleHome
                     )
 
-                    // 6. Command Center Admin / Pimpinan Eksekutif (FASE 53.2)
+                    // 6. Command Center Admin / Pimpinan Eksekutif 
                     adminNavGraph(
                         navController = navController,
                         userRole = userRole,
                         navigateToRoleHome = navigateToRoleHome
                     )
 
-                    // 7. Komunikasi, Chat Konsultasi & Pengumuman (FASE 53.2)
+                    // 7. Komunikasi, Chat Konsultasi & Pengumuman 
                     communicationNavGraph(
                         navController = navController
                     )
 
-                    // 8. Pengaturan, Profil, Perangkat Keras & Kesiswaan (FASE 53.2)
+                    // 8. Pengaturan, Profil, Perangkat Keras & Kesiswaan 
                     settingsNavGraph(
                         navController = navController,
                         sessionManager = sessionManager,

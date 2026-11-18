@@ -36,7 +36,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         private const val COL_QUEUE_RETRY = "retry_count"
         private const val COL_QUEUE_STATUS = "status"
 
-        // FASE 69.2: local form-draft persistence — survives full app restarts,
+        // local form-draft persistence — survives full app restarts,
         // unlike SavedStateHandle which only survives within the same Activity task.
         private const val TABLE_DRAFTS = "form_drafts"
         private const val COL_DRAFT_FORM_ID = "form_id"
@@ -253,7 +253,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
     }
 
     // ==========================================
-    // 3. Local Form Draft Persistence (FASE 69.2)
+    // 3. Local Form Draft Persistence 
     // ==========================================
 
     @Synchronized
@@ -365,7 +365,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
     }
 
     // ==========================================
-    // 5. Tombstone Handling (Ghost Data Purge - FASE 61.2)
+    // 5. Tombstone Handling (Ghost Data Purge)
     // ==========================================
 
     @Synchronized

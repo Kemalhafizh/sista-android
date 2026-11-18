@@ -103,7 +103,7 @@ class ChatViewModel @Inject constructor(
             }
             conv?.let { resolved ->
                 _uiState.update { it.copy(activeConversation = resolved, isRecipientTyping = false) }
-                // FASE 71: real-time — subscribe to this child's private chat
+                // real-time — subscribe to this child's private chat
                 // channel so a reply from the teacher shows up without waiting
                 // on a REST poll.
                 if (resolved.studentId.isNotBlank()) {

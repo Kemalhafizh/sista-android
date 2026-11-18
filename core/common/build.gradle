@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// FASE 73.1: Shared infrastructure with no feature-specific knowledge —
+// Shared infrastructure with no feature-specific knowledge —
 // SessionManager, MVI contracts, NetworkResult/ResultWrapper, accessibility
 // (theme/font/language), generic security utilities (biometric, keystore,
 // root/emulator detection), notification channels, deep-link resolution, and

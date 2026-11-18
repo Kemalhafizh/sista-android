@@ -27,7 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /**
- * FASE 70.2 — Sulaone's atomic modal bottom sheet. Supersedes the old
+ * Sulaone's atomic modal bottom sheet. Supersedes the old
  * `SulaoneBottomSheet` (same single real caller, migrated) with two things
  * the roadmap calls for that the old one didn't have:
  *

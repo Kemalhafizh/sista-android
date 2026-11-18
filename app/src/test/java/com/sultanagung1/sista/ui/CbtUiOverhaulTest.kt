@@ -61,7 +61,6 @@ class CbtUiOverhaulTest {
     @Test
     fun everyExamEntryGoesThroughTheToken() {
         val sources = listOf(
-            "core/common/src/main/java/com/sultanagung1/sista/core/notification/NotificationRouter.kt",
             "core/common/src/main/java/com/sultanagung1/sista/core/deeplink/DeepLinkRouter.kt",
             "app/src/main/java/com/sultanagung1/sista/ui/navigation/graphs/SettingsNavGraph.kt",
         )

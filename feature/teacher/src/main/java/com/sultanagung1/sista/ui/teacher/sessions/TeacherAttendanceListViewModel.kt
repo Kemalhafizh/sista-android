@@ -71,7 +71,7 @@ sealed interface TeacherAttendanceListEffect : UiEffect {
 }
 
 /**
- * FASE 77.4: the class list with each student's status. Marks are batched
+ * the class list with each student's status. Marks are batched
  * locally and sent in one bulk request ("Simpan Perubahan (N diubah)").
  */
 @HiltViewModel

@@ -10,8 +10,8 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Unit test verifying compliance with FASE 66 (DEEP-DIVE PERBAIKAN UI BERANDA)
- * and FASE 67 (FIGMA-DRIVEN FRONTEND OVERHAUL token parity).
+ * Unit test verifying compliance with home screen UI conventions
+ * and design system token parity.
  */
 class Fase66UiOverhaulTest {
 

@@ -102,7 +102,7 @@ sealed class Screen(val route: String, val title: String = "") {
     object LanguageSettings : Screen("language_settings", "Pengaturan Bahasa")
     object SecuritySettings : Screen("security_settings", "Keamanan & Biometrik")
 
-    // Realistic Roadmap (Fase 18 - 24)
+    // Realistic Roadmap 
     // studentUuid: which child a parent is looking at. Without it a parent
     // with several children always got the first one, whatever child was
     // selected on the dashboard. Always navigate via createRoute(), never
@@ -123,21 +123,21 @@ sealed class Screen(val route: String, val title: String = "") {
     object TeacherProctorExams : Screen("teacher_proctor_exams", "Pilih Ujian untuk Diawasi")
     object TeacherCreateExam : Screen("teacher_create_exam", "Buat Ulangan Daring")
 
-    // Fase 29: Bank Soal & Auto-Generate Ujian
+    // Bank Soal & Auto-Generate Ujian
     object QuestionBank : Screen("question_bank", "Bank Soal Terpusat")
     object AutoGenerateExam : Screen("auto_generate_exam", "Auto-Generate Ujian")
 
-    // Fase 30: E-Rapor Kurikulum Merdeka
+    // E-Rapor Kurikulum Merdeka
     object RaporDetail : Screen("rapor_detail", "Rapor Kurikulum Merdeka")
 
-    // Fase 32: Penilaian Harian & Remedial
+    // Penilaian Harian & Remedial
     object DailyAssessmentList : Screen("daily_assessment_list", "Penilaian Harian")
     object ScoreInput : Screen("score_input/{assessmentId}", "Input Nilai Siswa") {
         fun createRoute(id: Long) = "score_input/$id"
     }
     object RemedialList : Screen("remedial_list", "Tanggungan Remedial")
 
-    // Fase 31: E-Learning Mobile LMS
+    // E-Learning Mobile LMS
     object ElearningClassList : Screen("elearning_class_list", "E-Learning & Ruang Kelas")
     object ElearningClassDetail : Screen("elearning_class_detail/{classId}", "Detail Ruang Kelas") {
         fun createRoute(classId: Long) = "elearning_class_detail/$classId"
@@ -146,25 +146,25 @@ sealed class Screen(val route: String, val title: String = "") {
         fun createRoute(assignmentId: Long) = "assignment_submit/$assignmentId"
     }
 
-    // Fase 33: Bimbingan Konseling (BK) Mobile & At-Risk
+    // Bimbingan Konseling (BK) Mobile & At-Risk
     object CounselingDashboard : Screen("counseling_dashboard", "Bimbingan Konseling BK")
     object CounselingSessionForm : Screen("counseling_session_form?studentId={studentId}", "Catat Sesi Konseling") {
         fun createRoute(studentId: Long? = null) = "counseling_session_form?studentId=${studentId ?: 0}"
     }
     object StudentCounseling : Screen("student_counseling", "Konsultasi Mandiri Siswa")
 
-    // Fase 36: Profil Komprehensif Siswa 360 Derajat
+    // Profil Komprehensif Siswa 360 Derajat
     object StudentProfileComprehensive : Screen("student_profile_comprehensive?studentId={studentId}", "Profil Siswa 360°") {
         fun createRoute(studentId: Long? = null) = "student_profile_comprehensive?studentId=${studentId ?: 0}"
     }
 
-    // Fase 34: Kalender Pendidikan & Event Sekolah
+    // Kalender Pendidikan & Event Sekolah
     object AcademicCalendar : Screen("academic_calendar", "Kalender Pendidikan")
     object EventDetail : Screen("event_detail/{eventId}", "Detail Agenda Sekolah") {
         fun createRoute(eventId: String) = "event_detail/$eventId"
     }
 
-    // Fase 35: SPMB / PPDB Mobile
+    // SPMB / PPDB Mobile
     object SpmbMobile : Screen("spmb_mobile", "SPMB & PPDB")
     object SpmbInfo : Screen("spmb_info", "Informasi SPMB")
     object SpmbRegistration : Screen("spmb_registration", "Pendaftaran Calon Siswa")
@@ -172,19 +172,19 @@ sealed class Screen(val route: String, val title: String = "") {
         fun createRoute(regNumber: String? = null) = if (!regNumber.isNullOrBlank()) "spmb_tracking?regNumber=$regNumber" else "spmb_tracking"
     }
 
-    // Fase 37: UKS Digital & Buku Kesehatan Siswa
+    // UKS Digital & Buku Kesehatan Siswa
     object UksVisit : Screen("uks_visit", "Kunjungan UKS & Pelayanan Medis")
     object HealthHistory : Screen("health_history?studentId={studentId}", "Riwayat Medis Siswa") {
         fun createRoute(studentId: String? = null) = if (!studentId.isNullOrBlank()) "health_history?studentId=$studentId" else "health_history"
     }
 
-    // Fase 38: Jurnal Guru & Agenda Mengajar Harian
+    // Jurnal Guru & Agenda Mengajar Harian
     object TeachingJournalMobile : Screen("teaching_journal_mobile", "Jurnal KBM Harian")
     object JournalForm : Screen("journal_form/{scheduleId}", "Catat Jurnal Mengajar") {
         fun createRoute(scheduleId: String) = "journal_form/$scheduleId"
     }
 
-    // Fase 39 - 48: Notifikasi & Parent Experience
+    // Notifikasi & Parent Experience
     object NotificationSettings : Screen("notification_settings", "Preferensi & Saluran Notifikasi")
     // The child is optional so a menu can open the feed; the dashboard passes
     // the chosen child so a parent of two sees the right one.
@@ -193,7 +193,7 @@ sealed class Screen(val route: String, val title: String = "") {
             if (!studentUuid.isNullOrBlank()) "child_activity_feed?studentUuid=$studentUuid" else "child_activity_feed"
     }
 
-    // FASE 77: Sesi Kelas Hidup & Presensi Per-Mapel
+    // Sesi Kelas Hidup & Presensi Per-Mapel
     object TeacherTodaySessions : Screen("teacher_today_sessions", "Sesi Kelas Hari Ini")
     object TeacherActiveSession : Screen("teacher_active_session/{sessionId}", "Sesi Kelas Aktif") {
         fun createRoute(sessionId: Long) = "teacher_active_session/$sessionId"

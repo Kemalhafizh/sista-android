@@ -6,7 +6,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /**
- * Automated Unit Test Suite untuk FASE 55: Adaptive Layout — Tablet & Foldable.
+ * Automated Unit Test Suite untuk Adaptive Layout — Tablet & Foldable.
  * Memverifikasi breakpoint deteksi lebar layar, resolusi kolom grid responsif,
  * pemetaan komponen navigasi adaptif, serta arsitektur dual-pane scaffold.
  */
