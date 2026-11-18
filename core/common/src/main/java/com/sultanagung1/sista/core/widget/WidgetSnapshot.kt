@@ -22,7 +22,8 @@ data class WidgetSnapshot(
      * saved as "attendance" is not read back.
      */
     val lessonAttendance: LessonAttendanceSnapshot? = null,
-    val billing: BillingSnapshot? = null
+    val billing: BillingSnapshot? = null,
+    val prayerTimes: PrayerTimesSnapshot? = null
 )
 
 /** One lesson from GET student/schedule. [day] is the backend's Indonesian day name ("Senin"). */
@@ -87,5 +88,21 @@ data class BillingSnapshot(
     val unpaidCount: Int,
     val unpaidTotal: Double?,
     val invoiceCount: Int?,
+    val fetchedAt: Long
+)
+
+/**
+ * Today's prayer schedule from GET prayer-times, or null when school
+ * coordinates are not configured on the backend yet.
+ */
+data class PrayerTimesSnapshot(
+    val date: String,
+    val timezone: String? = null,
+    val location: String? = null,
+    val subuh: String,
+    val dzuhur: String,
+    val ashar: String,
+    val maghrib: String,
+    val isya: String,
     val fetchedAt: Long
 )

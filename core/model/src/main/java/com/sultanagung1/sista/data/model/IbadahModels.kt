@@ -56,3 +56,18 @@ data class PrayerSchedule(
     val nextPrayerName: String,
     val nextPrayerCountdown: String
 )
+
+data class PrayerTimesResponse(
+    @SerializedName("date") val date: String,
+    @SerializedName("timezone") val timezone: String = "Asia/Jakarta",
+    @SerializedName("location") val location: String? = null,
+    @SerializedName("times") val times: PrayerScheduleTimes
+)
+
+data class PrayerScheduleTimes(
+    @SerializedName("subuh") val subuh: String,
+    @SerializedName("dzuhur") val dzuhur: String,
+    @SerializedName("ashar") val ashar: String,
+    @SerializedName("maghrib") val maghrib: String,
+    @SerializedName("isya") val isya: String
+)

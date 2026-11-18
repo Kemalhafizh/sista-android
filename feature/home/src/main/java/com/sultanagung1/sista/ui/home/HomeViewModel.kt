@@ -193,6 +193,12 @@ class HomeViewModel @Inject constructor(
                     }
                 }
             } catch (_: Exception) {}
+
+            viewModelScope.launch {
+                try {
+                    studentRepository.getPrayerTimes().collect {}
+                } catch (_: Exception) {}
+            }
         }
     }
 }

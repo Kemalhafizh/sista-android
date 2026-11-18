@@ -13,7 +13,7 @@ import java.time.ZonedDateTime
 
 /**
  * Re-renders the data-backed widgets after [com.sultanagung1.sista.core.widget.WidgetSnapshotStore]
- * changes. The prayer widget has no data source yet, so it is not refreshed here.
+ * changes.
  */
 class SulaoneWidgetRefresher(context: Context) : WidgetRefresher {
 
@@ -24,6 +24,7 @@ class SulaoneWidgetRefresher(context: Context) : WidgetRefresher {
         ScheduleWidgetProvider.render(appContext, manager, idsOf(manager, ScheduleWidgetProvider::class.java))
         AttendanceWidgetProvider.render(appContext, manager, idsOf(manager, AttendanceWidgetProvider::class.java))
         SppWidgetProvider.render(appContext, manager, idsOf(manager, SppWidgetProvider::class.java))
+        PrayerTimeWidgetProvider.render(appContext, manager, idsOf(manager, PrayerTimeWidgetProvider::class.java))
     }
 
     private fun idsOf(manager: AppWidgetManager, provider: Class<*>): IntArray =

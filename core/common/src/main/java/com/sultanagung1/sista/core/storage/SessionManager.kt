@@ -1,6 +1,8 @@
 package com.sultanagung1.sista.core.storage
 
 import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
@@ -9,14 +11,111 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
+import java.security.KeyStore
+import java.util.Base64
 import java.util.UUID
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "sulaone_session_prefs")
 
-class SessionManager(private val context: Context) {
+interface TokenCipher {
+    fun encrypt(plainToken: String): String?
+    fun decrypt(encryptedToken: String): String?
+}
+
+class AndroidKeyStoreTokenCipher : TokenCipher {
+
+    companion object {
+        private const val ANDROID_KEYSTORE = "AndroidKeyStore"
+        const val KEY_ALIAS = "sista_auth_token_key"
+        private const val TRANSFORMATION = "AES/GCM/NoPadding"
+        private const val GCM_IV_LENGTH = 12
+        private const val GCM_TAG_LENGTH = 128
+    }
+
+    private val jvmFallbackKey: SecretKey by lazy {
+        KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
+    }
+
+    private fun getOrCreateSecretKey(): SecretKey {
+        return try {
+            val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
+            val existing = keyStore.getKey(KEY_ALIAS, null) as? SecretKey
+            if (existing != null) {
+                existing
+            } else {
+                val keyGenerator = KeyGenerator.getInstance(
+                    KeyProperties.KEY_ALGORITHM_AES,
+                    ANDROID_KEYSTORE
+                )
+                val spec = KeyGenParameterSpec.Builder(
+                    KEY_ALIAS,
+                    KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+                )
+                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                    .setKeySize(256)
+                    .build()
+                keyGenerator.init(spec)
+                keyGenerator.generateKey()
+            }
+        } catch (_: Exception) {
+            jvmFallbackKey
+        }
+    }
+
+    override fun encrypt(plainToken: String): String? {
+        if (plainToken.isEmpty()) return null
+        return try {
+            val secretKey = getOrCreateSecretKey()
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey)
+            val iv = cipher.iv
+            val encryptedBytes = cipher.doFinal(plainToken.toByteArray(Charsets.UTF_8))
+            val combined = ByteArray(iv.size + encryptedBytes.size)
+            System.arraycopy(iv, 0, combined, 0, iv.size)
+            System.arraycopy(encryptedBytes, 0, combined, iv.size, encryptedBytes.size)
+            Base64.getEncoder().encodeToString(combined)
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    override fun decrypt(encryptedToken: String): String? {
+        if (encryptedToken.isBlank()) return null
+        return try {
+            val combined = Base64.getDecoder().decode(encryptedToken)
+            if (combined.size <= GCM_IV_LENGTH) return null
+            val iv = combined.copyOfRange(0, GCM_IV_LENGTH)
+            val cipherBytes = combined.copyOfRange(GCM_IV_LENGTH, combined.size)
+            val secretKey = getOrCreateSecretKey()
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            val spec = GCMParameterSpec(GCM_TAG_LENGTH, iv)
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, spec)
+            val decrypted = cipher.doFinal(cipherBytes)
+            String(decrypted, Charsets.UTF_8)
+        } catch (_: Exception) {
+            null
+        }
+    }
+}
+
+class SessionManager(
+    private val dataStore: DataStore<Preferences>,
+    private val tokenCipher: TokenCipher = AndroidKeyStoreTokenCipher()
+) {
+
+    constructor(
+        context: Context,
+        tokenCipher: TokenCipher = AndroidKeyStoreTokenCipher()
+    ) : this(context.dataStore, tokenCipher)
 
     companion object {
         val KEY_AUTH_TOKEN = stringPreferencesKey("auth_token")
+        val KEY_AUTH_TOKEN_ENCRYPTED = stringPreferencesKey("auth_token_encrypted")
         val KEY_USER_ID = stringPreferencesKey("user_id")
         val KEY_USER_ROLE = stringPreferencesKey("user_role")
         val KEY_USER_NAME = stringPreferencesKey("user_name")
@@ -40,19 +139,65 @@ class SessionManager(private val context: Context) {
         val KEY_CAPABILITIES = stringPreferencesKey("capabilities_json")
     }
 
-    val authTokenFlow: Flow<String?> = context.dataStore.data
+    val authTokenFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
-        .map { preferences -> preferences[KEY_AUTH_TOKEN] }
+        .map { preferences ->
+            val encrypted = preferences[KEY_AUTH_TOKEN_ENCRYPTED]
+            if (!encrypted.isNullOrBlank()) {
+                val decrypted = try {
+                    tokenCipher.decrypt(encrypted)
+                } catch (_: Exception) {
+                    null
+                }
+                if (!decrypted.isNullOrBlank()) {
+                    decrypted
+                } else {
+                    runCatching {
+                        dataStore.edit { mutable ->
+                            mutable.remove(KEY_AUTH_TOKEN_ENCRYPTED)
+                            mutable.remove(KEY_AUTH_TOKEN)
+                            mutable[KEY_IS_LOGGED_IN] = false
+                        }
+                    }
+                    null
+                }
+            } else {
+                val plain = preferences[KEY_AUTH_TOKEN]
+                if (!plain.isNullOrBlank()) {
+                    val newlyEncrypted = try {
+                        tokenCipher.encrypt(plain)
+                    } catch (_: Exception) {
+                        null
+                    }
+                    runCatching {
+                        dataStore.edit { mutable ->
+                            mutable.remove(KEY_AUTH_TOKEN)
+                            if (!newlyEncrypted.isNullOrBlank()) {
+                                mutable[KEY_AUTH_TOKEN_ENCRYPTED] = newlyEncrypted
+                            } else {
+                                mutable.remove(KEY_AUTH_TOKEN_ENCRYPTED)
+                                mutable[KEY_IS_LOGGED_IN] = false
+                            }
+                        }
+                    }
+                    if (!newlyEncrypted.isNullOrBlank()) plain else null
+                } else {
+                    null
+                }
+            }
+        }
 
-    val userIdFlow: Flow<String?> = context.dataStore.data
+    suspend fun getAuthToken(): String? = authTokenFlow.first()
+
+    val userIdFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_USER_ID] }
 
-    val userRoleFlow: Flow<String?> = context.dataStore.data
+    val userRoleFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
@@ -61,80 +206,80 @@ class SessionManager(private val context: Context) {
         // What an account may open comes from the server (CapabilitiesRepository).
         .map { preferences -> com.sultanagung1.sista.ui.navigation.UserRoles.normalize(preferences[KEY_USER_ROLE]) }
 
-    val userNameFlow: Flow<String?> = context.dataStore.data
+    val userNameFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_USER_NAME] }
 
-    val userIdentifierFlow: Flow<String?> = context.dataStore.data
+    val userIdentifierFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_USER_IDENTIFIER] }
 
-    val userClassroomFlow: Flow<String?> = context.dataStore.data
+    val userClassroomFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_USER_CLASSROOM] }
 
-    val isLoggedInFlow: Flow<Boolean> = context.dataStore.data
+    val isLoggedInFlow: Flow<Boolean> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_IS_LOGGED_IN] ?: false }
 
-    val isBiometricEnabledFlow: Flow<Boolean> = context.dataStore.data
+    val isBiometricEnabledFlow: Flow<Boolean> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_BIOMETRIC_ENABLED] ?: false }
 
-    val isSensitiveProtectionEnabledFlow: Flow<Boolean> = context.dataStore.data
+    val isSensitiveProtectionEnabledFlow: Flow<Boolean> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_SENSITIVE_PROTECTION_ENABLED] ?: true }
 
-    val rememberedIdentifierFlow: Flow<String?> = context.dataStore.data
+    val rememberedIdentifierFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_REMEMBERED_IDENTIFIER] }
 
     /** Survives logout (unlike [userIdFlow]) so biometric quick-login keeps working after sign-out. */
-    val rememberedUserIdFlow: Flow<String?> = context.dataStore.data
+    val rememberedUserIdFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_REMEMBERED_USER_ID] }
 
-    val appLanguageFlow: Flow<String> = context.dataStore.data
+    val appLanguageFlow: Flow<String> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_APP_LANGUAGE] ?: "id" }
 
-    val appThemeFlow: Flow<String> = context.dataStore.data
+    val appThemeFlow: Flow<String> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_APP_THEME] ?: "SYSTEM" }
 
-    val fontScaleFlow: Flow<Float> = context.dataStore.data
+    val fontScaleFlow: Flow<Float> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_FONT_SCALE] ?: 1.0f }
 
-    val isDyslexicModeFlow: Flow<Boolean> = context.dataStore.data
+    val isDyslexicModeFlow: Flow<Boolean> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_DYSLEXIC_MODE] ?: false }
 
-    val isHighContrastFlow: Flow<Boolean> = context.dataStore.data
+    val isHighContrastFlow: Flow<Boolean> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
@@ -149,14 +294,25 @@ class SessionManager(private val context: Context) {
         userId: String? = null,
         classroom: String? = null
     ) {
-        context.dataStore.edit { preferences ->
-            preferences[KEY_AUTH_TOKEN] = token
+        val encrypted = try {
+            tokenCipher.encrypt(token)
+        } catch (_: Exception) {
+            null
+        }
+        dataStore.edit { preferences ->
+            preferences.remove(KEY_AUTH_TOKEN)
+            if (!encrypted.isNullOrBlank()) {
+                preferences[KEY_AUTH_TOKEN_ENCRYPTED] = encrypted
+                preferences[KEY_IS_LOGGED_IN] = true
+            } else {
+                preferences.remove(KEY_AUTH_TOKEN_ENCRYPTED)
+                preferences[KEY_IS_LOGGED_IN] = false
+            }
             preferences[KEY_USER_ROLE] = role
             preferences[KEY_USER_NAME] = name
             preferences[KEY_USER_EMAIL] = email
             preferences[KEY_USER_IDENTIFIER] = identifier
             preferences[KEY_REMEMBERED_IDENTIFIER] = identifier
-            preferences[KEY_IS_LOGGED_IN] = true
             if (!userId.isNullOrBlank()) {
                 preferences[KEY_USER_ID] = userId
                 preferences[KEY_REMEMBERED_USER_ID] = userId
@@ -173,90 +329,90 @@ class SessionManager(private val context: Context) {
      * and persisted — not derived from ANDROID_ID to avoid cross-app tracking.
      */
     suspend fun getOrCreateDeviceId(): String {
-        val existing = context.dataStore.data.first()[KEY_DEVICE_ID]
+        val existing = dataStore.data.first()[KEY_DEVICE_ID]
         if (!existing.isNullOrBlank()) return existing
         val generated = UUID.randomUUID().toString()
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_DEVICE_ID] = generated
         }
         return generated
     }
 
     suspend fun setBiometricEnabled(enabled: Boolean) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_BIOMETRIC_ENABLED] = enabled
         }
     }
 
     suspend fun setSensitiveProtectionEnabled(enabled: Boolean) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_SENSITIVE_PROTECTION_ENABLED] = enabled
         }
     }
 
     suspend fun saveRememberedIdentifier(identifier: String) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_REMEMBERED_IDENTIFIER] = identifier
         }
     }
 
     suspend fun saveLanguagePreference(languageCode: String) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_APP_LANGUAGE] = languageCode
         }
     }
 
     suspend fun saveThemePreference(themeMode: String) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_APP_THEME] = themeMode
         }
     }
 
     suspend fun saveFontScalePreference(scale: Float) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_FONT_SCALE] = scale
         }
     }
 
     suspend fun saveDyslexicModePreference(enabled: Boolean) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_DYSLEXIC_MODE] = enabled
         }
     }
 
     suspend fun saveHighContrastPreference(enabled: Boolean) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_HIGH_CONTRAST] = enabled
         }
     }
 
-    val refreshRateModeFlow: Flow<String?> = context.dataStore.data
+    val refreshRateModeFlow: Flow<String?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_REFRESH_RATE_MODE] }
 
     suspend fun saveRefreshRateMode(mode: String) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_REFRESH_RATE_MODE] = mode
         }
     }
 
-    val favoriteModuleIdsFlow: Flow<Set<String>> = context.dataStore.data
+    val favoriteModuleIdsFlow: Flow<Set<String>> = dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
         .map { preferences -> preferences[KEY_FAVORITE_MODULE_IDS] ?: emptySet() }
 
     suspend fun toggleFavoriteModule(moduleId: String) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             val current = preferences[KEY_FAVORITE_MODULE_IDS] ?: emptySet()
             preferences[KEY_FAVORITE_MODULE_IDS] = if (moduleId in current) current - moduleId else current + moduleId
         }
     }
 
     /** The saved capability list, or null (never saved / signed out). */
-    suspend fun readCapabilitiesJson(): String? = context.dataStore.data
+    suspend fun readCapabilitiesJson(): String? = dataStore.data
         .catch { exception -> if (exception is IOException) emit(emptyPreferences()) else throw exception }
         .first()[KEY_CAPABILITIES]
 
@@ -266,16 +422,17 @@ class SessionManager(private val context: Context) {
      * login, so the app never runs on a stale or guessed role.
      */
     suspend fun saveCapabilities(json: String, role: String) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[KEY_CAPABILITIES] = json
             if (role.isNotBlank()) preferences[KEY_USER_ROLE] = role
         }
     }
 
     suspend fun clearSession() {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences.remove(KEY_CAPABILITIES)
             preferences.remove(KEY_AUTH_TOKEN)
+            preferences.remove(KEY_AUTH_TOKEN_ENCRYPTED)
             preferences.remove(KEY_USER_ID)
             preferences.remove(KEY_USER_ROLE)
             preferences.remove(KEY_USER_NAME)

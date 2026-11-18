@@ -2,6 +2,7 @@ package com.sultanagung1.sista.widget
 
 import com.sultanagung1.sista.core.widget.BillingSnapshot
 import com.sultanagung1.sista.core.widget.LessonAttendanceSnapshot
+import com.sultanagung1.sista.core.widget.PrayerTimesSnapshot
 import com.sultanagung1.sista.core.widget.ScheduleSnapshot
 import com.sultanagung1.sista.core.widget.WidgetLesson
 import com.sultanagung1.sista.core.widget.WidgetLessonAttendance
@@ -309,5 +310,55 @@ class WidgetTextMapperTest {
         val content = WidgetTextMapper.schedule(snapshot, sundayMorning)
         assertEquals("0 sesi", render(content.count))
         assertEquals(listOf("Tidak ada pelajaran hari ini"), content.lines.map(::render))
+    }
+
+    // ---------------------------------------------------------------- prayer
+
+    @Test
+    fun prayerWithoutDataShowsUnavailableAndNoSource() {
+        for (snapshot in listOf(null, student)) {
+            val content = WidgetTextMapper.prayer(snapshot, sundayMorning)
+            assertEquals("Jadwal salat belum tersedia", render(content.title))
+            assertEquals("Belum ada sumber jadwal resmi di aplikasi", render(content.body))
+            assertNull(content.updated)
+        }
+    }
+
+    @Test
+    fun prayerWithTodaysScheduleShowsNextPrayerAndFullSummary() {
+        val prayer = PrayerTimesSnapshot(
+            date = "2026-09-27",
+            timezone = "Asia/Jakarta",
+            location = "Semarang",
+            subuh = "04:25",
+            dzuhur = "11:45",
+            ashar = "15:02",
+            maghrib = "17:48",
+            isya = "18:58",
+            fetchedAt = millis(27, 7, 15)
+        )
+        val content = WidgetTextMapper.prayer(student.copy(prayerTimes = prayer), sundayMorning)
+        assertEquals("Dzuhur 11:45", render(content.title))
+        assertEquals(
+            "Subuh 04:25 • Dzuhur 11:45 • Ashar 15:02 • Maghrib 17:48 • Isya 18:58",
+            render(content.body)
+        )
+        assertEquals("Diperbarui 07:15", render(content.updated))
+    }
+
+    @Test
+    fun prayerFromAnotherDayShowsUnavailableInsteadOfStaleTimes() {
+        val stale = PrayerTimesSnapshot(
+            date = "2026-09-26",
+            subuh = "04:25",
+            dzuhur = "11:45",
+            ashar = "15:02",
+            maghrib = "17:48",
+            isya = "18:58",
+            fetchedAt = millis(26, 19, 0)
+        )
+        val content = WidgetTextMapper.prayer(student.copy(prayerTimes = stale), sundayMorning)
+        assertEquals("Jadwal salat belum tersedia", render(content.title))
+        assertEquals("Buka Sulaone untuk memuat data", render(content.body))
     }
 }

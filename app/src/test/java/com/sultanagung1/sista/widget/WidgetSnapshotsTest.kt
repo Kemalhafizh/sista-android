@@ -13,8 +13,11 @@ import com.sultanagung1.sista.data.model.ChildSummaryStatistics
 import com.sultanagung1.sista.data.model.ChildSummaryStudent
 import com.sultanagung1.sista.data.model.LessonAttendanceDay
 import com.sultanagung1.sista.data.model.LessonAttendanceItem
+import com.sultanagung1.sista.data.model.PrayerScheduleTimes
+import com.sultanagung1.sista.data.model.PrayerTimesResponse
 import com.sultanagung1.sista.data.model.ScheduleItem
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -182,5 +185,34 @@ class WidgetSnapshotsTest {
         val snapshot = com.google.gson.Gson().fromJson(old, WidgetSnapshot::class.java)
         assertEquals("12", snapshot.ownerUserId)
         assertNull(snapshot.lessonAttendance)
+    }
+
+    @Test
+    fun prayerTimesMapsValidResponseAndRejectsIncompleteTimes() {
+        val valid = PrayerTimesResponse(
+            date = "2026-09-27",
+            timezone = "Asia/Jakarta",
+            location = "Semarang",
+            times = PrayerScheduleTimes(
+                subuh = "04:25",
+                dzuhur = "11:45",
+                ashar = "15:02",
+                maghrib = "17:48",
+                isya = "18:58"
+            )
+        )
+        val snapshot = WidgetSnapshots.prayerTimes(valid, fetchedAt = 42L)
+        assertNotNull(snapshot)
+        assertEquals("2026-09-27", snapshot!!.date)
+        assertEquals("Semarang", snapshot.location)
+        assertEquals("04:25", snapshot.subuh)
+        assertEquals("11:45", snapshot.dzuhur)
+        assertEquals("15:02", snapshot.ashar)
+        assertEquals("17:48", snapshot.maghrib)
+        assertEquals("18:58", snapshot.isya)
+        assertEquals(42L, snapshot.fetchedAt)
+
+        val invalid = valid.copy(times = valid.times.copy(maghrib = ""))
+        assertNull(WidgetSnapshots.prayerTimes(invalid, fetchedAt = 42L))
     }
 }
