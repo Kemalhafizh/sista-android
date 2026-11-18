@@ -138,7 +138,7 @@ fun AcademicCalendarContent(
     )
     val activeTypes = remember(uiState.events, uiState.selectedCategory) {
         EventType.entries.filter { type ->
-            uiState.events.any { it.type == type } || it == uiState.selectedCategory
+            uiState.events.any { it.type == type } || type == uiState.selectedCategory
         }
     }
     val categoryOptions = remember(activeTypes) {

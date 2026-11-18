@@ -302,6 +302,7 @@ private fun MutabaahSummaryCard(
                 .clip(SistaTheme.shapes.extraSmall),
             color = SistaTheme.colors.primary,
             trackColor = SistaTheme.colors.surfaceContainerHigh,
+            drawStopIndicator = {},
         )
 
         if (log.tadarusPages > 0) {

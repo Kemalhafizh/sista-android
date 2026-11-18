@@ -612,7 +612,7 @@ private fun NewConsultationModal(
 
                         else -> FilterChipFlowRow(
                             options = children,
-                            selected = selectedChild,
+                            selected = selectedChild ?: children.first(),
                             onSelect = { child ->
                                 haptics.tapLight()
                                 selectedChild = child
