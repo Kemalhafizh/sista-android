@@ -1,5 +1,6 @@
 package com.sultanagung1.sista.core.ui.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.res.stringResource
 import com.sultanagung1.sista.core.ui.R
@@ -59,17 +60,26 @@ fun SistaButton(
         .semantics { if (loading) stateDescription = processing }
     val padding = PaddingValues(horizontal = size.horizontalPadding.dp)
     val click = { if (!loading) onClick() }
+    val shape = SistaTheme.shapes.small
     val label: @Composable () -> Unit = { ButtonLabel(text, leadingIcon, loading) }
 
     when (variant) {
-        ButtonVariant.Primary -> Button(click, sized, enabled, contentPadding = padding) { label() }
-        ButtonVariant.Secondary -> FilledTonalButton(click, sized, enabled, contentPadding = padding) { label() }
-        ButtonVariant.Outlined -> OutlinedButton(click, sized, enabled, contentPadding = padding) { label() }
-        ButtonVariant.Text -> TextButton(click, sized, enabled, contentPadding = padding) { label() }
+        ButtonVariant.Primary -> Button(click, sized, enabled, shape = shape, contentPadding = padding) { label() }
+        ButtonVariant.Secondary -> FilledTonalButton(click, sized, enabled, shape = shape, contentPadding = padding) { label() }
+        ButtonVariant.Outlined -> OutlinedButton(
+            onClick = click,
+            modifier = sized,
+            enabled = enabled,
+            shape = shape,
+            border = BorderStroke(1.dp, if (enabled) SistaTheme.colors.outline else SistaTheme.colors.outlineVariant),
+            contentPadding = padding,
+        ) { label() }
+        ButtonVariant.Text -> TextButton(click, sized, enabled, shape = shape, contentPadding = padding) { label() }
         ButtonVariant.Danger -> Button(
             onClick = click,
             modifier = sized,
             enabled = enabled,
+            shape = shape,
             contentPadding = padding,
             colors = ButtonDefaults.buttonColors(
                 containerColor = SistaTheme.colors.error,

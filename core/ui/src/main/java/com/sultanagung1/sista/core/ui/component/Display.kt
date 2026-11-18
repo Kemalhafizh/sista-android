@@ -1,6 +1,8 @@
 package com.sultanagung1.sista.core.ui.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.res.stringResource
 import com.sultanagung1.sista.core.ui.R
 import androidx.compose.foundation.clickable
@@ -47,6 +49,7 @@ import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
 import com.sultanagung1.sista.core.ui.theme.colors
+import com.sultanagung1.sista.core.ui.theme.tabular
 
 /** Small status label: "Hadir", "Terlambat", "Lunas", "Belum dinilai"… */
 @Composable
@@ -57,18 +60,26 @@ fun StatusPill(
     icon: ImageVector? = null,
 ) {
     val colors = tone.colors()
+    val shape = SistaTheme.shapes.extraSmall
     Row(
         modifier = modifier
-            .clip(CircleShape)
+            .clip(shape)
             .background(colors.container)
-            .padding(horizontal = 10.dp, vertical = Spacing.xs),
+            .border(1.dp, colors.content.copy(alpha = 0.16f), shape)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = colors.onContainer, modifier = Modifier.size(14.dp))
+            Icon(icon, contentDescription = null, tint = colors.onContainer, modifier = Modifier.size(13.dp))
             Spacer(Modifier.width(Spacing.xs))
         }
-        Text(text, style = SistaTheme.typography.labelMedium, color = colors.onContainer, maxLines = 1)
+        Text(
+            text,
+            style = SistaTheme.typography.labelMedium.tabular(),
+            color = colors.onContainer,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -128,7 +139,13 @@ fun SistaListItem(
         }
         Column(Modifier.weight(1f)) {
             if (overline != null) {
-                Text(overline, style = SistaTheme.typography.labelSmall, color = SistaTheme.colors.onSurfaceVariant, maxLines = 1)
+                Text(
+                    overline,
+                    style = SistaTheme.typography.labelSmall.tabular(),
+                    color = SistaTheme.colors.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             Text(
                 headline,
@@ -163,11 +180,13 @@ fun IconBadge(
     size: Dp = 40.dp,
 ) {
     val colors = tone.colors()
+    val shape = SistaTheme.shapes.small
     Box(
         modifier = modifier
             .size(size)
-            .clip(SistaTheme.shapes.medium)
-            .background(colors.container),
+            .clip(shape)
+            .background(colors.container)
+            .border(1.dp, colors.content.copy(alpha = 0.12f), shape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = colors.onContainer, modifier = Modifier.size(size * 0.5f))
@@ -189,7 +208,8 @@ fun Avatar(
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(colors.container),
+            .background(colors.container)
+            .border(1.dp, colors.content.copy(alpha = 0.18f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(initials, color = colors.onContainer, style = SistaTheme.typography.labelLarge.copy(fontSize = (size.value * 0.36f).sp))
@@ -207,23 +227,47 @@ fun StatTile(
     tone: StatusTone = StatusTone.Neutral,
     onClick: (() -> Unit)? = null,
 ) {
+    val accent = if (tone == StatusTone.Neutral) SistaTheme.colors.onSurfaceVariant else tone.colors().content
     SistaCard(modifier = modifier, onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                label,
+                style = SistaTheme.typography.labelMedium,
+                color = SistaTheme.colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
             if (icon != null) {
-                IconBadge(icon, tone = if (tone == StatusTone.Neutral) StatusTone.Brand else tone, size = 32.dp)
-                Spacer(Modifier.width(Spacing.sm))
+                Spacer(Modifier.width(Spacing.xs))
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(16.dp),
+                )
             }
-            Text(label, style = SistaTheme.typography.labelMedium, color = SistaTheme.colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Spacer(Modifier.size(Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             value,
-            style = SistaTheme.typography.headlineSmall,
+            style = SistaTheme.typography.headlineSmall.tabular(),
             color = if (tone == StatusTone.Neutral) SistaTheme.colors.onSurface else tone.colors().content,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         if (supporting != null) {
-            Text(supporting, style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant, maxLines = 2)
+            Spacer(Modifier.height(Spacing.xxs))
+            Text(
+                supporting,
+                style = SistaTheme.typography.bodySmall.tabular(),
+                color = SistaTheme.colors.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -246,7 +290,13 @@ fun InlineBanner(
         StatusTone.Danger -> Icons.Outlined.ErrorOutline
         else -> Icons.Outlined.Info
     }
-    Surface(modifier = modifier.fillMaxWidth(), shape = SistaTheme.shapes.medium, color = colors.container, contentColor = colors.onContainer) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = SistaTheme.shapes.medium,
+        color = colors.container,
+        contentColor = colors.onContainer,
+        border = BorderStroke(1.dp, colors.content.copy(alpha = 0.18f)),
+    ) {
         Row(Modifier.padding(start = Spacing.lg, end = Spacing.xs, top = Spacing.md, bottom = Spacing.md)) {
             Icon(icon, contentDescription = null, modifier = Modifier.padding(top = 2.dp).size(20.dp))
             Spacer(Modifier.width(Spacing.md))
@@ -290,13 +340,13 @@ fun FeatureTile(
 ) {
     SistaCard(
         modifier = modifier
-            .heightIn(min = 112.dp)
+            .heightIn(min = 84.dp)
             .semantics(mergeDescendants = true) {},
         onClick = onClick,
         contentPadding = PaddingValues(Spacing.md),
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            IconBadge(icon, tone = tone, size = 40.dp)
+            IconBadge(icon, tone = tone, size = 34.dp)
             Spacer(Modifier.weight(1f))
             if (hints.isNotEmpty()) {
                 Row(
@@ -309,7 +359,7 @@ fun FeatureTile(
                 }
             }
         }
-        Spacer(Modifier.height(Spacing.md))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             title,
             style = SistaTheme.typography.titleSmall,

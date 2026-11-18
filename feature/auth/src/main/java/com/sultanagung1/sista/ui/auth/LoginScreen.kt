@@ -2,6 +2,7 @@ package com.sultanagung1.sista.ui.auth
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -166,7 +167,7 @@ fun LoginContent(
                         .padding(horizontal = Spacing.xl, vertical = Spacing.xxl),
                 ) {
                     SchoolHeader()
-                    Spacer(Modifier.height(Spacing.xxxl))
+                    Spacer(Modifier.height(Spacing.xl))
 
                     Text(
                         stringResource(R.string.login_title),
@@ -262,7 +263,8 @@ private fun SchoolHeader() {
             modifier = Modifier
                 .size(56.dp)
                 .clip(SistaTheme.shapes.large)
-                .background(SistaTheme.colors.primaryContainer)
+                .background(SistaTheme.colors.surfaceContainerLowest)
+                .border(1.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.large)
                 .padding(Spacing.sm),
             contentAlignment = Alignment.Center,
         ) {

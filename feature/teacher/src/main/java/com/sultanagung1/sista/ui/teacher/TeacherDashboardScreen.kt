@@ -1,6 +1,8 @@
 package com.sultanagung1.sista.ui.teacher
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -39,8 +42,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.LifecycleStartStopEffect
@@ -63,6 +68,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.core.util.DateUtils
 import com.sultanagung1.sista.data.model.TeacherScheduleSlot
 import com.sultanagung1.sista.data.model.TeachingJournalEntry
@@ -267,14 +273,31 @@ private fun TodayTeaching(
 
 @Composable
 private fun ScheduleRow(slot: TeacherScheduleSlot, isNow: Boolean, onAttendance: () -> Unit, onJournal: () -> Unit) {
+    val barColor = if (isNow) SistaTheme.colors.primary else SistaTheme.colors.outlineVariant
     Column(Modifier.padding(vertical = Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.width(52.dp)) {
-                Text(clock(slot.sessionStart), style = SistaTheme.typography.titleSmall)
-                Text(clock(slot.sessionEnd), style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant)
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .height(34.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(barColor),
+            )
+            Spacer(Modifier.width(Spacing.sm))
+            Column(Modifier.width(48.dp)) {
+                Text(clock(slot.sessionStart), style = SistaTheme.typography.labelLarge.tabular())
+                Text(clock(slot.sessionEnd), style = SistaTheme.typography.labelSmall.tabular(), color = SistaTheme.colors.onSurfaceVariant)
             }
+            Spacer(Modifier.width(Spacing.sm))
             Column(Modifier.weight(1f)) {
-                Text(slot.subjectName ?: stringResource(R.string.th_subject_unknown), style = SistaTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    slot.subjectName ?: stringResource(R.string.th_subject_unknown),
+                    style = SistaTheme.typography.bodyLarge.copy(
+                        fontWeight = if (isNow) FontWeight.SemiBold else FontWeight.Normal,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     listOfNotNull(slot.classroomName?.let { stringResource(R.string.th_class, it) }, slot.roomName).joinToString(" · "),
                     style = SistaTheme.typography.bodySmall,
@@ -283,9 +306,12 @@ private fun ScheduleRow(slot: TeacherScheduleSlot, isNow: Boolean, onAttendance:
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (isNow) StatusPill(stringResource(R.string.th_now), StatusTone.Success)
+            if (isNow) {
+                Spacer(Modifier.width(Spacing.sm))
+                StatusPill(stringResource(R.string.th_now), StatusTone.Success)
+            }
         }
-        Row(Modifier.padding(start = 52.dp), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Row(Modifier.padding(start = 59.dp), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             SistaButton(stringResource(R.string.th_attendance), onAttendance, variant = ButtonVariant.Secondary, leadingIcon = Icons.Outlined.CheckCircle)
             SistaButton(stringResource(R.string.th_journal), onJournal, variant = ButtonVariant.Outlined, leadingIcon = Icons.Outlined.EditNote)
         }
@@ -324,14 +350,14 @@ private fun RecentJournals(journals: List<TeachingJournalEntry>, onOpen: () -> U
                         )
                         Text(
                             listOfNotNull(journal.teachingDate?.let { journalDate(it) }, journal.topic?.takeIf { it.isNotBlank() }).joinToString(" · "),
-                            style = SistaTheme.typography.bodySmall,
+                            style = SistaTheme.typography.bodySmall.tabular(),
                             color = SistaTheme.colors.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             stringResource(R.string.th_present_absent, journal.studentsPresent, journal.studentsAbsent),
-                            style = SistaTheme.typography.bodySmall,
+                            style = SistaTheme.typography.bodySmall.tabular(),
                             color = SistaTheme.colors.onSurfaceVariant,
                         )
                     }

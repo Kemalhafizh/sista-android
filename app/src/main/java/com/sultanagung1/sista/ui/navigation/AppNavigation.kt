@@ -259,22 +259,29 @@ fun AppNavigation(
                 ?.takeIf { capabilityState.canOpen(it.targetRoute) }
             if (fabAction != null && isTabRoute) {
                 val fabHaptics = rememberHapticFeedbackHelper()
-                ExtendedFloatingActionButton(
-                    onClick = {
-                        fabHaptics.tapLight()
-                        navController.navigate(fabAction.targetRoute) { launchSingleTop = true }
-                    },
-                    icon = { Icon(imageVector = fabAction.icon(), contentDescription = null) },
-                    text = {
-                        Text(
-                            text = fabAction.label,
-                            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
-                        )
-                    },
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.testTag("contextual_fab")
-                )
+                ShellTheme {
+                    ExtendedFloatingActionButton(
+                        onClick = {
+                            fabHaptics.tapLight()
+                            navController.navigate(fabAction.targetRoute) { launchSingleTop = true }
+                        },
+                        icon = { Icon(imageVector = fabAction.icon(), contentDescription = null) },
+                        text = {
+                            Text(
+                                text = fabAction.label,
+                                style = com.sultanagung1.sista.core.ui.theme.SistaTheme.typography.labelLarge,
+                            )
+                        },
+                        shape = com.sultanagung1.sista.core.ui.theme.SistaTheme.shapes.medium,
+                        containerColor = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.primary,
+                        contentColor = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.onPrimary,
+                        elevation = FloatingActionButtonDefaults.elevation(
+                            defaultElevation = 1.dp,
+                            pressedElevation = 2.dp,
+                        ),
+                        modifier = Modifier.testTag("contextual_fab")
+                    )
+                }
             }
         }
     ) { innerPadding ->
@@ -290,11 +297,11 @@ fun AppNavigation(
                         selectedKey = currentRoute,
                         onSelect = { entry -> onNavigateTab(entry.key) },
                     )
+                    VerticalDivider(
+                        color = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.outlineVariant,
+                        thickness = 1.dp
+                    )
                 }
-                VerticalDivider(
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                    thickness = 0.5.dp
-                )
             }
 
             Box(

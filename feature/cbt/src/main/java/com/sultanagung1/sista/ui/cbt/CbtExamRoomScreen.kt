@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -30,6 +29,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -72,6 +72,7 @@ import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
 import com.sultanagung1.sista.core.ui.theme.colors
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.CbtQuestionItem
 import com.sultanagung1.sista.feature.cbt.R
 import com.sultanagung1.sista.ui.cbt.components.CbtImageViewer
@@ -474,7 +475,7 @@ private fun QuestionStrip(questions: List<CbtQuestionItem>, current: Int, answer
             )
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = if (answered) colors.primary else colors.surface,
+                color = if (answered) colors.primary else colors.surfaceContainerLowest,
                 contentColor = if (answered) colors.onPrimary else colors.onSurface,
                 border = BorderStroke(if (isCurrent) 2.dp else 1.dp, if (isCurrent) colors.primary else colors.outlineVariant),
                 modifier = Modifier
@@ -482,7 +483,7 @@ private fun QuestionStrip(questions: List<CbtQuestionItem>, current: Int, answer
                     .clickable(onClickLabel = label) { onGoTo(i) },
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("${i + 1}", style = SistaTheme.typography.labelLarge)
+                    Text("${i + 1}", style = SistaTheme.typography.labelLarge.tabular())
                 }
             }
         }
@@ -503,9 +504,9 @@ private fun QuestionBody(question: CbtQuestionItem, selected: String?, onSelect:
         val checked = selected == option.key
         val colors = SistaTheme.colors
         Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = if (checked) StatusTone.Brand.colors().container else colors.surface,
-            border = BorderStroke(if (checked) 2.dp else 1.dp, if (checked) colors.primary else colors.outlineVariant),
+            shape = SistaTheme.shapes.medium,
+            color = if (checked) StatusTone.Brand.colors().container else colors.surfaceContainerLowest,
+            border = BorderStroke(if (checked) 1.5.dp else 1.dp, if (checked) colors.primary else colors.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
                 // per-option automation hook keyed on the real answer key.
@@ -516,12 +517,12 @@ private fun QuestionBody(question: CbtQuestionItem, selected: String?, onSelect:
                 Box(
                     modifier = Modifier
                         .size(34.dp)
-                        .background(if (checked) colors.primary else colors.surfaceVariant, CircleShape),
+                        .background(if (checked) colors.primary else colors.surfaceContainerLow, RoundedCornerShape(8.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         option.key,
-                        style = SistaTheme.typography.labelLarge,
+                        style = SistaTheme.typography.labelLarge.tabular(),
                         color = if (checked) colors.onPrimary else colors.onSurfaceVariant,
                     )
                 }
@@ -539,40 +540,43 @@ private fun QuestionBody(question: CbtQuestionItem, selected: String?, onSelect:
 
 @Composable
 private fun NavigationBar(isFirst: Boolean, isLast: Boolean, onPrevious: () -> Unit, onNext: () -> Unit, onSubmit: () -> Unit) {
-    Surface(color = SistaTheme.colors.surface, tonalElevation = 2.dp) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = Spacing.screen, vertical = Spacing.sm),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-        ) {
-            SistaButton(
-                stringResource(R.string.cbt_previous),
-                onPrevious,
-                variant = ButtonVariant.Secondary,
-                leadingIcon = Icons.AutoMirrored.Outlined.ArrowBack,
-                enabled = !isFirst,
-                modifier = Modifier.weight(1f),
-            )
-            if (isLast) {
+    Column {
+        HorizontalDivider(thickness = 1.dp, color = SistaTheme.colors.outlineVariant)
+        Surface(color = SistaTheme.colors.surfaceContainerLowest, tonalElevation = 0.dp) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
                 SistaButton(
-                    stringResource(R.string.cbt_collect),
-                    onSubmit,
-                    leadingIcon = Icons.Outlined.Check,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("cbt_collect_button"),
+                    stringResource(R.string.cbt_previous),
+                    onPrevious,
+                    variant = ButtonVariant.Secondary,
+                    leadingIcon = Icons.AutoMirrored.Outlined.ArrowBack,
+                    enabled = !isFirst,
+                    modifier = Modifier.weight(1f),
                 )
-            } else {
-                SistaButton(
-                    stringResource(R.string.cbt_next),
-                    onNext,
-                    leadingIcon = Icons.AutoMirrored.Outlined.ArrowForward,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("cbt_next_button"),
-                )
+                if (isLast) {
+                    SistaButton(
+                        stringResource(R.string.cbt_collect),
+                        onSubmit,
+                        leadingIcon = Icons.Outlined.Check,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("cbt_collect_button"),
+                    )
+                } else {
+                    SistaButton(
+                        stringResource(R.string.cbt_next),
+                        onNext,
+                        leadingIcon = Icons.AutoMirrored.Outlined.ArrowForward,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("cbt_next_button"),
+                    )
+                }
             }
         }
     }

@@ -1,7 +1,8 @@
 package com.sultanagung1.sista.ui.ibadah
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,69 +14,74 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Mosque
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Mosque
+import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sultanagung1.sista.core.designsystem.AccentBlue
-import com.sultanagung1.sista.core.designsystem.Emerald100
-import com.sultanagung1.sista.core.designsystem.Emerald50
-import com.sultanagung1.sista.core.designsystem.Emerald600
-import com.sultanagung1.sista.core.designsystem.Emerald700
-import com.sultanagung1.sista.core.designsystem.Emerald800
-import com.sultanagung1.sista.core.designsystem.Emerald900
-import com.sultanagung1.sista.core.designsystem.Gold100
-import com.sultanagung1.sista.core.designsystem.Gold400
-import com.sultanagung1.sista.core.designsystem.Gold800
-import com.sultanagung1.sista.core.designsystem.ModernBentoCard
-import com.sultanagung1.sista.core.designsystem.Slate200
-import com.sultanagung1.sista.core.designsystem.Slate300
-import com.sultanagung1.sista.core.designsystem.Slate50
-import com.sultanagung1.sista.core.designsystem.Slate500
-import com.sultanagung1.sista.core.designsystem.Slate800
-import com.sultanagung1.sista.core.designsystem.Slate900
-import com.sultanagung1.sista.core.designsystem.SulaoneBadge
-import com.sultanagung1.sista.core.designsystem.SulaoneCard
-import com.sultanagung1.sista.core.designsystem.SulaoneEmptyState
-import com.sultanagung1.sista.core.designsystem.SulaoneErrorBanner
-import com.sultanagung1.sista.core.designsystem.SulaoneGradientCard
-import com.sultanagung1.sista.core.designsystem.SulaoneTopBar
+import com.sultanagung1.sista.core.ui.R as CoreUiR
+import com.sultanagung1.sista.core.ui.component.EmptyState
+import com.sultanagung1.sista.core.ui.component.ErrorState
+import com.sultanagung1.sista.core.ui.component.InlineBanner
+import com.sultanagung1.sista.core.ui.component.SectionHeader
+import com.sultanagung1.sista.core.ui.component.SistaCard
+import com.sultanagung1.sista.core.ui.component.SistaTopBar
+import com.sultanagung1.sista.core.ui.component.SkeletonList
+import com.sultanagung1.sista.core.ui.component.StatusPill
+import com.sultanagung1.sista.core.ui.theme.ShellTheme
+import com.sultanagung1.sista.core.ui.theme.SistaTheme
+import com.sultanagung1.sista.core.ui.theme.Spacing
+import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.MutabaahLogItem
+import com.sultanagung1.sista.feature.ibadah.R
 
-private data class MutabaahRow(val label: String, val category: String, val isDone: (MutabaahLogItem) -> Boolean)
+private enum class MutabaahCategory(
+    @param:StringRes val labelRes: Int,
+    val tone: StatusTone,
+) {
+    FARDHU(R.string.mutabaah_cat_fardhu, StatusTone.Brand),
+    SUNNAH(R.string.mutabaah_cat_sunnah, StatusTone.Warning),
+    ADAB(R.string.mutabaah_cat_adab, StatusTone.Info),
+}
+
+private data class MutabaahRow(
+    @param:StringRes val labelRes: Int,
+    val category: MutabaahCategory,
+    val isDone: (MutabaahLogItem) -> Boolean,
+)
 
 private val MUTABAAH_ROWS = listOf(
-    MutabaahRow("Salat Tahajud", "SUNNAH") { it.sholatTahajud },
-    MutabaahRow("Salat Subuh Berjamaah", "FARDHU") { it.sholatSubuh },
-    MutabaahRow("Salat Dhuha", "SUNNAH") { it.sholatDhuha },
-    MutabaahRow("Salat Dzuhur Berjamaah", "FARDHU") { it.sholatDzuhur },
-    MutabaahRow("Salat Ashar Berjamaah", "FARDHU") { it.sholatAshar },
-    MutabaahRow("Salat Maghrib Berjamaah", "FARDHU") { it.sholatMaghrib },
-    MutabaahRow("Salat Isya Berjamaah", "FARDHU") { it.sholatIsya },
-    MutabaahRow("Puasa Sunnah", "SUNNAH") { it.puasaSunnah },
-    MutabaahRow("Sedekah", "ADAB") { it.sedekah },
-    MutabaahRow("Dzikir Pagi", "ADAB") { it.dzikirPagi },
-    MutabaahRow("Dzikir Sore", "ADAB") { it.dzikirSore }
+    MutabaahRow(R.string.mutabaah_tahajud, MutabaahCategory.SUNNAH) { it.sholatTahajud },
+    MutabaahRow(R.string.mutabaah_subuh, MutabaahCategory.FARDHU) { it.sholatSubuh },
+    MutabaahRow(R.string.mutabaah_dhuha, MutabaahCategory.SUNNAH) { it.sholatDhuha },
+    MutabaahRow(R.string.mutabaah_dzuhur, MutabaahCategory.FARDHU) { it.sholatDzuhur },
+    MutabaahRow(R.string.mutabaah_ashar, MutabaahCategory.FARDHU) { it.sholatAshar },
+    MutabaahRow(R.string.mutabaah_maghrib, MutabaahCategory.FARDHU) { it.sholatMaghrib },
+    MutabaahRow(R.string.mutabaah_isya, MutabaahCategory.FARDHU) { it.sholatIsya },
+    MutabaahRow(R.string.mutabaah_puasa, MutabaahCategory.SUNNAH) { it.puasaSunnah },
+    MutabaahRow(R.string.mutabaah_sedekah, MutabaahCategory.ADAB) { it.sedekah },
+    MutabaahRow(R.string.mutabaah_dzikir_pagi, MutabaahCategory.ADAB) { it.dzikirPagi },
+    MutabaahRow(R.string.mutabaah_dzikir_sore, MutabaahCategory.ADAB) { it.dzikirSore },
 )
 
 /**
@@ -87,206 +93,288 @@ private val MUTABAAH_ROWS = listOf(
 @Composable
 fun MutabaahScreen(
     viewModel: IbadahViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val isDark = isSystemInDarkTheme()
+    MutabaahContent(
+        uiState = uiState,
+        onRetry = viewModel::loadMutabaah,
+        onNavigateBack = onNavigateBack,
+    )
+}
+
+/** Stateless Mutabaah view for previews and screenshot testing. */
+@Composable
+fun MutabaahContent(
+    uiState: IbadahUiState,
+    onRetry: () -> Unit,
+    onNavigateBack: (() -> Unit)? = null,
+) {
     val latest = uiState.latestLog
     val completedCount = latest?.let { log -> MUTABAAH_ROWS.count { it.isDone(log) } } ?: 0
     val totalCount = MUTABAAH_ROWS.size
 
-    Scaffold(
-        topBar = {
-            SulaoneTopBar(
-                title = "Mutabaah Yaumiyah",
-                subtitle = "Pembiasaan Karakter Islami Sultan Agung",
-                onNavigateBack = onNavigateBack
+    ShellTheme {
+        val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+        Scaffold(
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            topBar = {
+                SistaTopBar(
+                    title = stringResource(R.string.mutabaah_title),
+                    subtitle = stringResource(R.string.mutabaah_subtitle),
+                    onBack = onNavigateBack,
+                    scrollBehavior = scrollBehavior,
+                )
+            },
+            containerColor = SistaTheme.colors.background,
+        ) { padding ->
+            when {
+                uiState.isLoading && uiState.mutabaahLogs.isEmpty() -> {
+                    SkeletonList(
+                        rows = 5,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding)
+                            .padding(top = Spacing.sm),
+                    )
+                }
+
+                uiState.errorMessage != null && uiState.mutabaahLogs.isEmpty() -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        ErrorState(
+                            title = stringResource(R.string.mutabaah_error_title),
+                            body = uiState.errorMessage,
+                            onRetry = onRetry,
+                        )
+                    }
+                }
+
+                latest == null -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        EmptyState(
+                            title = stringResource(R.string.mutabaah_empty_title),
+                            body = stringResource(R.string.mutabaah_empty_body),
+                            icon = Icons.Outlined.Mosque,
+                        )
+                    }
+                }
+
+                else -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding),
+                        contentPadding = PaddingValues(
+                            start = Spacing.screen,
+                            end = Spacing.screen,
+                            top = Spacing.sm,
+                            bottom = Spacing.xxl,
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                    ) {
+                        uiState.errorMessage?.let { error ->
+                            item(key = "banner") {
+                                InlineBanner(
+                                    message = error,
+                                    tone = StatusTone.Warning,
+                                    actionLabel = stringResource(CoreUiR.string.core_reload),
+                                    onAction = onRetry,
+                                )
+                            }
+                        }
+
+                        item(key = "summary") {
+                            MutabaahSummaryCard(
+                                log = latest,
+                                completedCount = completedCount,
+                                totalCount = totalCount,
+                            )
+                        }
+
+                        latest.catatanHarian?.takeIf { it.isNotBlank() }?.let { note ->
+                            item(key = "teacher_note") {
+                                SistaCard(modifier = Modifier.fillMaxWidth()) {
+                                    Text(
+                                        text = stringResource(R.string.mutabaah_teacher_note),
+                                        style = SistaTheme.typography.labelLarge,
+                                        color = SistaTheme.colors.onSurfaceVariant,
+                                    )
+                                    Spacer(modifier = Modifier.height(Spacing.xs))
+                                    Text(
+                                        text = note,
+                                        style = SistaTheme.typography.bodyMedium,
+                                        color = SistaTheme.colors.onSurface,
+                                    )
+                                }
+                            }
+                        }
+
+                        item(key = "header") {
+                            SectionHeader(title = stringResource(R.string.mutabaah_practices_header))
+                        }
+
+                        item(key = "checklist") {
+                            SistaCard(
+                                modifier = Modifier.fillMaxWidth(),
+                                contentPadding = PaddingValues(0.dp),
+                            ) {
+                                MUTABAAH_ROWS.forEachIndexed { index, row ->
+                                    if (index > 0) {
+                                        HorizontalDivider(color = SistaTheme.colors.outlineVariant)
+                                    }
+                                    MutabaahPracticeRow(
+                                        label = stringResource(row.labelRes),
+                                        categoryLabel = stringResource(row.category.labelRes),
+                                        categoryTone = row.category.tone,
+                                        done = row.isDone(latest),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MutabaahSummaryCard(
+    log: MutabaahLogItem,
+    completedCount: Int,
+    totalCount: Int,
+) {
+    val ratio = if (totalCount > 0) (completedCount.toFloat() / totalCount).coerceIn(0f, 1f) else 0f
+    SistaCard(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Mosque,
+                    contentDescription = null,
+                    tint = SistaTheme.colors.primary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = stringResource(R.string.mutabaah_latest),
+                    style = SistaTheme.typography.labelMedium,
+                    color = SistaTheme.colors.primary,
+                )
+            }
+            Text(
+                text = log.date,
+                style = SistaTheme.typography.labelMedium.tabular(),
+                color = SistaTheme.colors.onSurfaceVariant,
             )
         }
-    ) { paddingValues ->
-        when {
-            uiState.isLoading && uiState.mutabaahLogs.isEmpty() -> {
-                Box(
-                    modifier = Modifier.fillMaxSize().padding(paddingValues),
-                    contentAlignment = Alignment.Center
-                ) { CircularProgressIndicator(color = Emerald700) }
-            }
-            uiState.errorMessage != null && uiState.mutabaahLogs.isEmpty() -> {
-                Box(
-                    modifier = Modifier.fillMaxSize().padding(paddingValues).padding(24.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    SulaoneErrorBanner(
-                        message = uiState.errorMessage ?: "",
-                        onRetry = { viewModel.loadMutabaah() }
-                    )
-                }
-            }
-            latest == null -> {
-                Box(
-                    modifier = Modifier.fillMaxSize().padding(paddingValues).padding(24.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    SulaoneEmptyState(
-                        title = "Belum Ada Catatan Mutaba'ah",
-                        description = "Guru/wali kelas belum mencatat amalan harian Anda. Catatan akan muncul di sini setelah direkam oleh sekolah.",
-                        icon = Icons.Default.Mosque
-                    )
-                }
-            }
-            else -> {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(if (isDark) MaterialTheme.colorScheme.background else Slate50)
-                        .padding(paddingValues)
-                        .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp)
-                ) {
-                    item {
-                        SulaoneGradientCard(
-                            brush = Brush.linearGradient(listOf(Emerald900, Emerald700)),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Default.Mosque,
-                                        contentDescription = null,
-                                        tint = Gold400,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "CATATAN TERAKHIR",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Gold400
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = latest.date,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = Emerald100
-                                )
-                                Spacer(modifier = Modifier.height(12.dp))
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = "$completedCount dari $totalCount Amalan",
-                                            style = MaterialTheme.typography.titleLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = Color.White
-                                        )
-                                        if (latest.tadarusPages > 0) {
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(
-                                                text = "Tadarus: ${latest.tadarusPages} halaman",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = Emerald100
-                                            )
-                                        }
-                                    }
-                                    Spacer(modifier = Modifier.width(16.dp))
-                                    Box(contentAlignment = Alignment.Center) {
-                                        CircularProgressIndicator(
-                                            progress = { if (totalCount > 0) completedCount.toFloat() / totalCount else 0f },
-                                            modifier = Modifier.size(64.dp),
-                                            color = Gold400,
-                                            trackColor = Emerald900,
-                                            strokeWidth = 6.dp
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
 
-                    items(MUTABAAH_ROWS, key = { it.label }) { row ->
-                        val isDone = row.isDone(latest)
-                        val cardBg = if (isDone) {
-                            if (isDark) Emerald900.copy(alpha = 0.2f) else Emerald50
-                        } else {
-                            if (isDark) MaterialTheme.colorScheme.surface else Color.White
-                        }
-                        val borderColor = if (isDark) Slate800 else Slate200
+        Spacer(modifier = Modifier.height(Spacing.sm))
 
-                        ModernBentoCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            backgroundColor = cardBg,
-                            borderColor = borderColor,
-                            elevation = 0.dp,
-                            shape = RoundedCornerShape(16.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .background(if (isDone) Emerald600 else Slate300.copy(alpha = 0.3f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = if (isDone) Icons.Default.Check else Icons.Default.Close,
-                                        contentDescription = null,
-                                        tint = if (isDone) Color.White else Slate500,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(16.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = row.label,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (isDark) MaterialTheme.colorScheme.onSurface else Slate900
-                                    )
-                                }
-                                SulaoneBadge(
-                                    text = row.category,
-                                    containerColor = when (row.category) {
-                                        "FARDHU" -> if (isDark) Emerald800 else Emerald100
-                                        "SUNNAH" -> if (isDark) Gold800 else Gold100
-                                        else -> if (isDark) AccentBlue else AccentBlue.copy(alpha = 0.15f)
-                                    },
-                                    contentColor = when (row.category) {
-                                        "FARDHU" -> if (isDark) Color.White else Emerald800
-                                        "SUNNAH" -> if (isDark) Color.White else Gold800
-                                        else -> if (isDark) Color.White else AccentBlue
-                                    }
-                                )
-                            }
-                        }
-                    }
+        Text(
+            text = stringResource(R.string.mutabaah_progress, completedCount, totalCount),
+            style = SistaTheme.typography.headlineSmall.tabular(),
+            color = SistaTheme.colors.onSurface,
+        )
 
-                    val catatan = latest.catatanHarian
-                    if (!catatan.isNullOrBlank()) {
-                        item {
-                            SulaoneCard(modifier = Modifier.fillMaxWidth()) {
-                                Column(modifier = Modifier.padding(16.dp)) {
-                                    Text(
-                                        text = "Catatan Guru",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(text = catatan, style = MaterialTheme.typography.bodyMedium)
-                                }
-                            }
-                        }
-                    }
-                }
+        Spacer(modifier = Modifier.height(Spacing.sm))
+
+        LinearProgressIndicator(
+            progress = { ratio },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+                .clip(SistaTheme.shapes.extraSmall),
+            color = SistaTheme.colors.primary,
+            trackColor = SistaTheme.colors.surfaceContainerHigh,
+            drawStopIndicator = {},
+        )
+
+        if (log.tadarusPages > 0) {
+            Spacer(modifier = Modifier.height(Spacing.md))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.MenuBook,
+                    contentDescription = null,
+                    tint = SistaTheme.colors.tertiary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = stringResource(R.string.mutabaah_tadarus, log.tadarusPages),
+                    style = SistaTheme.typography.bodyMedium.tabular(),
+                    color = SistaTheme.colors.onSurfaceVariant,
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun MutabaahPracticeRow(
+    label: String,
+    categoryLabel: String,
+    categoryTone: StatusTone,
+    done: Boolean,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(CircleShape)
+                .background(
+                    if (done) SistaTheme.colors.primaryContainer
+                    else SistaTheme.colors.surfaceContainer,
+                )
+                .border(
+                    width = 1.dp,
+                    color = if (done) SistaTheme.colors.primary.copy(alpha = 0.25f) else SistaTheme.colors.outlineVariant,
+                    shape = CircleShape,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = if (done) Icons.Outlined.Check else Icons.Outlined.Remove,
+                contentDescription = null,
+                tint = if (done) SistaTheme.colors.onPrimaryContainer else SistaTheme.colors.onSurfaceVariant,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+
+        Text(
+            text = label,
+            style = SistaTheme.typography.bodyLarge.copy(
+                fontWeight = if (done) FontWeight.Medium else FontWeight.Normal,
+            ),
+            color = if (done) SistaTheme.colors.onSurface else SistaTheme.colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+
+        StatusPill(text = categoryLabel, tone = categoryTone)
     }
 }

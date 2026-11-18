@@ -29,11 +29,13 @@ import com.sultanagung1.sista.core.util.DateUtils
 import com.sultanagung1.sista.feature.home.R
 import com.sultanagung1.sista.core.ui.R as CoreUiR
 import com.sultanagung1.sista.data.model.ActiveClassSessionDto
+import com.sultanagung1.sista.data.model.PrayerSchedule
 import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.ui.common.SyncStatusHeader
 import com.sultanagung1.sista.ui.home.sections.HomeHeader
 import com.sultanagung1.sista.ui.home.sections.HomeQuickAccess
 import com.sultanagung1.sista.ui.home.sections.HomeTodayCard
+import com.sultanagung1.sista.ui.home.sections.PrayerTimesStrip
 import com.sultanagung1.sista.ui.home.sections.QuickItem
 import com.sultanagung1.sista.ui.home.sections.STUDENT_QUICK_ITEMS
 import com.sultanagung1.sista.core.ui.component.greetingFor
@@ -98,6 +100,7 @@ fun HomeScreen(
         },
         onResetUsage = viewModel::resetFeatureUsage,
         syncHeader = syncManager?.let { manager -> { SyncStatusHeader(syncManager = manager) } },
+        prayerSchedule = uiState.prayerSchedule,
     )
 }
 
@@ -123,6 +126,7 @@ fun HomeContent(
     onOpenQuickItem: (QuickItem) -> Unit,
     onResetUsage: () -> Unit,
     syncHeader: (@Composable () -> Unit)? = null,
+    prayerSchedule: PrayerSchedule? = null,
 ) {
     ShellTheme {
         Surface(color = SistaTheme.colors.background) {
@@ -173,6 +177,9 @@ fun HomeContent(
                             onRetry = onRefresh,
                             onOpenSchedule = { onOpenRoute(Screen.Schedule.route) },
                         )
+                    }
+                    if (prayerSchedule != null) {
+                        item(key = "prayer_times") { PrayerTimesStrip(prayerSchedule, nowMinutes) }
                     }
                     item(key = "quick_actions") {
                         HomeQuickAccess(

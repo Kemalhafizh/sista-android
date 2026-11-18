@@ -59,10 +59,10 @@ fun GreetingHeader(
             .padding(start = Spacing.screen, end = Spacing.xs, top = Spacing.lg, bottom = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(name = name, size = 48.dp, modifier = avatarModifier)
+        Avatar(name = name, size = 44.dp, modifier = avatarModifier)
         Spacer(Modifier.width(Spacing.md))
         Column(Modifier.weight(1f)) {
-            Text(greeting, style = SistaTheme.typography.bodyMedium, color = SistaTheme.colors.onSurfaceVariant)
+            Text(greeting, style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant)
             Text(
                 name,
                 style = SistaTheme.typography.titleLarge,
@@ -85,7 +85,7 @@ fun GreetingHeader(
         }
         IconButton(onClick = onOpenNotifications) {
             val label = if (unreadCount > 0) stringResource(R.string.core_notifications_unread, unreadCount) else stringResource(R.string.core_notifications)
-            BadgedBox(badge = { if (unreadCount > 0) Badge { Text(if (unreadCount > 99) "99+" else "$unreadCount") } }) {
+            BadgedBox(badge = { if (unreadCount > 0) Badge { Text(if (unreadCount > 99) "99+" else "$unreadCount", style = SistaTheme.typography.labelSmall) } }) {
                 Icon(Icons.Outlined.Notifications, contentDescription = label)
             }
         }

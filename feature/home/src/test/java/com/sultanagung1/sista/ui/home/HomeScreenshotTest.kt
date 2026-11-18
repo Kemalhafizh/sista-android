@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.sultanagung1.sista.data.model.ActiveClassSessionDto
+import com.sultanagung1.sista.data.model.PrayerSchedule
 import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.ui.home.sections.STUDENT_QUICK_ITEMS
 import org.junit.Rule
@@ -35,6 +36,17 @@ class HomeScreenshotTest {
         ScheduleItem(3, "Senin", "10:15:00", "11:45:00", "Bahasa Indonesia", "Bu Sari", "XI MIPA 2", "R. 2.03"),
     )
 
+    private val samplePrayer = PrayerSchedule(
+        fajr = "04:18",
+        dhuhr = "11:42",
+        asr = "14:56",
+        maghrib = "17:45",
+        isha = "18:55",
+        currentPrayer = "",
+        nextPrayerName = "",
+        nextPrayerCountdown = "",
+    )
+
     private fun capture(
         name: String,
         schedules: List<ScheduleItem> = today,
@@ -44,6 +56,7 @@ class HomeScreenshotTest {
         error: String? = null,
         dark: Boolean = false,
         greeting: String = "Selamat pagi",
+        prayer: PrayerSchedule? = null,
     ) {
         compose.setContent {
             // The app's manifest sets supportsRtl; this module's test manifest doesn't,
@@ -70,6 +83,7 @@ class HomeScreenshotTest {
                         onOpenRoute = {},
                         onOpenQuickItem = {},
                         onResetUsage = {},
+                        prayerSchedule = prayer,
                     )
                 }
             }
@@ -80,6 +94,8 @@ class HomeScreenshotTest {
     @Test fun morning() = capture("morning")
 
     @Test fun morningDark() = capture("morning_dark", dark = true)
+
+    @Test fun withPrayerTimes() = capture("prayer_times", prayer = samplePrayer)
 
     @Test fun classRunning() = capture(
         "class_running",
@@ -95,8 +111,8 @@ class HomeScreenshotTest {
 
     // Names, subjects and rooms come from the server as they are; only the app's own text changes.
     @Test @Config(qualifiers = "en-w400dp-h1000dp-xhdpi")
-    fun english() = capture("en", greeting = "Good morning", activeClass = ActiveClassSessionDto(sessionId = 7, subjectName = "Fisika", canScanQr = true))
+    fun english() = capture("en", greeting = "Good morning", activeClass = ActiveClassSessionDto(sessionId = 7, subjectName = "Fisika", canScanQr = true), prayer = samplePrayer)
 
     @Test @Config(qualifiers = "ar-ldrtl-w400dp-h1000dp-xhdpi")
-    fun arabic() = capture("ar", greeting = "صباح الخير", usage = mapOf("student.billing" to 6, "student.grades" to 4))
+    fun arabic() = capture("ar", greeting = "صباح الخير", usage = mapOf("student.billing" to 6, "student.grades" to 4), prayer = samplePrayer)
 }

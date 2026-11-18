@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
@@ -61,8 +62,7 @@ import com.sultanagung1.sista.core.motion.sulaoneSharedElement
 import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.core.ui.component.Avatar
 import com.sultanagung1.sista.core.ui.component.ButtonVariant
-import com.sultanagung1.sista.core.ui.component.FilterChipRow
-import com.sultanagung1.sista.core.ui.component.IconBadge
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.SectionHeader
 import com.sultanagung1.sista.core.ui.component.SistaButton
@@ -75,6 +75,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.MeProfile
 import com.sultanagung1.sista.data.model.SchoolIdentity
 import com.sultanagung1.sista.ui.navigation.LocalCapabilityState
@@ -190,14 +191,19 @@ fun ProfileContent(
                             Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.sm),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            IconBadge(Icons.Outlined.Palette, tone = StatusTone.Brand)
-                            Spacer(Modifier.width(Spacing.lg))
-                            Text(stringResource(R.string.profile_theme), style = SistaTheme.typography.bodyLarge)
+                            Icon(
+                                Icons.Outlined.Palette,
+                                contentDescription = null,
+                                tint = SistaTheme.colors.primary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Spacer(Modifier.width(Spacing.md))
+                            Text(stringResource(R.string.profile_theme), style = SistaTheme.typography.titleSmall)
                         }
                         // High contrast is set under Aksesibilitas; show it as chosen there.
                         val themeOptions = if (themeMode in PROFILE_THEMES) PROFILE_THEMES else PROFILE_THEMES + themeMode
                         val themeNames = themeOptions.associateWith { stringResource(themeLabel(it)) }
-                        FilterChipRow(
+                        FilterChipFlowRow(
                             options = themeOptions,
                             selected = themeMode,
                             onSelect = onThemeMode,
@@ -304,7 +310,14 @@ private fun MenuRow(entry: MenuEntry, onClick: () -> Unit) {
     SistaListItem(
         headline = stringResource(entry.title),
         supporting = entry.subtitleText?.asString() ?: entry.subtitle?.let { stringResource(it) },
-        leading = { IconBadge(entry.icon, tone = StatusTone.Neutral) },
+        leading = {
+            Icon(
+                entry.icon,
+                contentDescription = null,
+                tint = SistaTheme.colors.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+        },
         trailing = { Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant) },
         onClick = onClick,
     )
@@ -381,7 +394,7 @@ private fun InfoLine(row: InfoRow) {
             color = SistaTheme.colors.onSurfaceVariant,
             modifier = Modifier.width(112.dp),
         )
-        Text(row.value, style = SistaTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Text(row.value, style = SistaTheme.typography.bodyMedium.tabular(), modifier = Modifier.weight(1f))
     }
 }
 

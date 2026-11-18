@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mutabaah_title">Mutabaah Yaumiyah</string>
+    <string name="mutabaah_subtitle">Pembiasaan ibadah harian siswa</string>
+    <string name="mutabaah_latest">Catatan terakhir</string>
+    <string name="mutabaah_progress">%1$d dari %2$d amalan</string>
+    <string name="mutabaah_tadarus">Tadarus %1$d halaman</string>
+    <string name="mutabaah_practices_header">Daftar amalan</string>
+    <string name="mutabaah_empty_title">Belum ada catatan mutaba\'ah</string>
+    <string name="mutabaah_empty_body">Guru atau wali kelas belum mencatat amalan harian Anda. Catatan akan muncul setelah direkam oleh sekolah.</string>
+    <string name="mutabaah_error_title">Mutabaah belum bisa dimuat</string>
+    <string name="mutabaah_teacher_note">Catatan guru</string>
+    <string name="mutabaah_cat_fardhu">Fardhu</string>
+    <string name="mutabaah_cat_sunnah">Sunnah</string>
+    <string name="mutabaah_cat_adab">Adab</string>
+    <string name="mutabaah_tahajud">Salat Tahajud</string>
+    <string name="mutabaah_subuh">Salat Subuh Berjamaah</string>
+    <string name="mutabaah_dhuha">Salat Dhuha</string>
+    <string name="mutabaah_dzuhur">Salat Dzuhur Berjamaah</string>
+    <string name="mutabaah_ashar">Salat Ashar Berjamaah</string>
+    <string name="mutabaah_maghrib">Salat Maghrib Berjamaah</string>
+    <string name="mutabaah_isya">Salat Isya Berjamaah</string>
+    <string name="mutabaah_puasa">Puasa Sunnah</string>
+    <string name="mutabaah_sedekah">Sedekah</string>
+    <string name="mutabaah_dzikir_pagi">Dzikir Pagi</string>
+    <string name="mutabaah_dzikir_sore">Dzikir Sore</string>
+</resources>

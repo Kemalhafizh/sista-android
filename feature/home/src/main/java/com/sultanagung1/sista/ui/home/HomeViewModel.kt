@@ -13,6 +13,9 @@ import com.sultanagung1.sista.data.model.ActiveClassSessionDto
 import com.sultanagung1.sista.data.model.ClassSessionErrorKind
 import com.sultanagung1.sista.data.model.ClassSessionResult
 import com.sultanagung1.sista.data.model.ClassSessionRules
+import com.sultanagung1.sista.core.util.DateUtils
+import com.sultanagung1.sista.core.widget.WidgetSnapshots
+import com.sultanagung1.sista.data.model.PrayerTimesResponse
 import com.sultanagung1.sista.data.repository.ClassSessionRepository
 import com.sultanagung1.sista.data.repository.FeatureUsageRepository
 import com.sultanagung1.sista.data.repository.StudentRepository
@@ -23,8 +26,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.util.Calendar
-import java.util.Locale
 
 data class HomeUiState(
     val isLoading: Boolean = false,
@@ -35,7 +36,7 @@ data class HomeUiState(
     val studentClass: String? = null,
     val todaySchedules: List<ScheduleItem> = emptyList(),
     val contextualPayload: com.sultanagung1.sista.data.model.ContextualHomePayload? = null,
-    /** Null until a real prayer-time source is wired — sistem-terpadu has no JSON API for this yet. */
+    /** From GET prayer-times when the backend returns valid times; null when unavailable. */
     val prayerSchedule: PrayerSchedule? = null,
     val unreadNotificationsCount: Int = 0,
     /** feature key → how often this account opened it from Home (local only). */
@@ -43,16 +44,6 @@ data class HomeUiState(
     val errorMessage: String? = null,
     /** the student's class that is running right now, if any. */
     val activeClassSession: ActiveClassSessionDto? = null
-)
-
-private val INDONESIAN_DAY_NAMES = mapOf(
-    Calendar.MONDAY to "Senin",
-    Calendar.TUESDAY to "Selasa",
-    Calendar.WEDNESDAY to "Rabu",
-    Calendar.THURSDAY to "Kamis",
-    Calendar.FRIDAY to "Jumat",
-    Calendar.SATURDAY to "Sabtu",
-    Calendar.SUNDAY to "Minggu"
 )
 
 @HiltViewModel
@@ -148,12 +139,12 @@ class HomeViewModel @Inject constructor(
     }
 
     fun loadHomeData() {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
+        _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
 
+        viewModelScope.launch {
             // The backend returns the whole week's schedule (no day filter param),
             // so "today's" classes must be filtered client-side.
-            val todayName = INDONESIAN_DAY_NAMES[Calendar.getInstance().get(Calendar.DAY_OF_WEEK)]
+            val todayName = DateUtils.todayDayNameIndonesian()
             studentRepository.getSchedule().collect { result ->
                 when (result) {
                     is NetworkResult.Loading -> Unit
@@ -170,22 +161,24 @@ class HomeViewModel @Inject constructor(
                     }
                 }
             }
+        }
 
-            // Home has no attendance card; this load only feeds the attendance
-            // home-screen widget (today's per-lesson QR attendance).
-            viewModelScope.launch {
-                classSessionRepository.getMyLessonAttendance()
-            }
+        // Home has no attendance card; this load only feeds the attendance
+        // home-screen widget (today's per-lesson QR attendance).
+        viewModelScope.launch {
+            classSessionRepository.getMyLessonAttendance()
+        }
 
-            viewModelScope.launch {
-                studentRepository.getUnreadNotificationCount().collect { result ->
-                    if (result is NetworkResult.Success) {
-                        _uiState.value = _uiState.value.copy(unreadNotificationsCount = result.data)
-                    }
+        viewModelScope.launch {
+            studentRepository.getUnreadNotificationCount().collect { result ->
+                if (result is NetworkResult.Success) {
+                    _uiState.value = _uiState.value.copy(unreadNotificationsCount = result.data)
                 }
             }
+        }
 
-            // Load Contextual Home Payload 
+        // Load Contextual Home Payload
+        viewModelScope.launch {
             try {
                 studentRepository.getContextualHome().collect { result ->
                     if (result is NetworkResult.Success && result.data != null) {
@@ -193,12 +186,37 @@ class HomeViewModel @Inject constructor(
                     }
                 }
             } catch (_: Exception) {}
-
-            viewModelScope.launch {
-                try {
-                    studentRepository.getPrayerTimes().collect {}
-                } catch (_: Exception) {}
-            }
         }
+
+        viewModelScope.launch {
+            try {
+                studentRepository.getPrayerTimes().collect { result ->
+                    if (result is NetworkResult.Success) {
+                        _uiState.value = _uiState.value.copy(
+                            prayerSchedule = result.data?.let(::toPrayerSchedule),
+                        )
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun toPrayerSchedule(response: PrayerTimesResponse): PrayerSchedule? {
+        val t = response.times
+        val fajr = WidgetSnapshots.clock(t.subuh) ?: return null
+        val dhuhr = WidgetSnapshots.clock(t.dzuhur) ?: return null
+        val asr = WidgetSnapshots.clock(t.ashar) ?: return null
+        val maghrib = WidgetSnapshots.clock(t.maghrib) ?: return null
+        val isha = WidgetSnapshots.clock(t.isya) ?: return null
+        return PrayerSchedule(
+            fajr = fajr,
+            dhuhr = dhuhr,
+            asr = asr,
+            maghrib = maghrib,
+            isha = isha,
+            currentPrayer = "",
+            nextPrayerName = "",
+            nextPrayerCountdown = "",
+        )
     }
 }

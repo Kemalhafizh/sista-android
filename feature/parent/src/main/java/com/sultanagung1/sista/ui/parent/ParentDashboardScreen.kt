@@ -48,7 +48,7 @@ import com.sultanagung1.sista.core.ui.component.Avatar
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
 import com.sultanagung1.sista.core.ui.component.FeatureTile
-import com.sultanagung1.sista.core.ui.component.FilterChipRow
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
 import com.sultanagung1.sista.core.ui.component.GreetingHeader
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.OnResume
@@ -62,6 +62,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.core.util.DateUtils
 import com.sultanagung1.sista.feature.parent.R
 import com.sultanagung1.sista.core.ui.R as CoreUiR
@@ -195,7 +196,7 @@ fun ParentHomeContent(
                     }
                     if (state.children.size > 1 && child != null) {
                         item(key = "children") {
-                            FilterChipRow(
+                            FilterChipFlowRow(
                                 options = state.children,
                                 selected = child,
                                 onSelect = onSelectChild,
@@ -363,7 +364,7 @@ private fun WeekDigest(digest: WeeklyDigest?, loading: Boolean) {
 @Composable
 private fun DigestNumber(label: String, value: String?, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value ?: "–", style = SistaTheme.typography.titleLarge)
+        Text(value ?: "–", style = SistaTheme.typography.titleLarge.tabular())
         Text(label, style = SistaTheme.typography.labelMedium, color = SistaTheme.colors.onSurfaceVariant)
     }
 }
@@ -409,11 +410,11 @@ private fun ClassComparison(rows: List<ChildVsClassComparison>) {
                             Text(row.subject, style = SistaTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
                                 stringResource(R.string.comparison_class, decimal(row.classAverage, locale)),
-                                style = SistaTheme.typography.bodySmall,
+                                style = SistaTheme.typography.bodySmall.tabular(),
                                 color = SistaTheme.colors.onSurfaceVariant,
                             )
                         }
-                        Text(decimal(row.childScore, locale), style = SistaTheme.typography.titleMedium)
+                        Text(decimal(row.childScore, locale), style = SistaTheme.typography.titleMedium.tabular())
                         row.classAverage?.let { average ->
                             val diff = row.childScore - average
                             Spacer(Modifier.width(Spacing.sm))
