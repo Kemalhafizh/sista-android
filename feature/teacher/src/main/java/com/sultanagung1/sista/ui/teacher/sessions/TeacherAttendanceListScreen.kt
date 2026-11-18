@@ -68,7 +68,7 @@ import com.sultanagung1.sista.feature.teacher.R
 import com.sultanagung1.sista.core.designsystem.ClassSessionText
 
 /**
- * FASE 77.4: "Daftar Hadir" — who scanned, who did not, and manual marks.
+ * "Daftar Hadir" — who scanned, who did not, and manual marks.
  * Marks are kept on the phone until "Simpan" sends them in one request; the
  * list is read-only once the session has ended (corrections go through
  * Waka Kurikulum/TU).

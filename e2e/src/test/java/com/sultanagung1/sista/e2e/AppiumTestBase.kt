@@ -8,8 +8,8 @@ import java.net.URL
 import java.time.Duration
 
 /**
- * FASE 74.1: shared Appium/ADB plumbing for the E2E scenarios (CBT offline
- * resilience; the GPS attendance flow went with FASE 78). Requires, on the
+ * shared Appium/ADB plumbing for the E2E scenarios (CBT offline
+ * resilience; the GPS attendance flow was removed). Requires, on the
  * machine actually running this suite (not this sandbox — see e2e/README.md):
  *  - An Appium server reachable at APPIUM_URL (default http://127.0.0.1:4723)
  *  - A running emulator/device with the debug APK already installed

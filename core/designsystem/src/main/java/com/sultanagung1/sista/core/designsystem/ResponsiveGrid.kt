@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Konfigurasi jumlah kolom responsif berdasarkan WindowWidthSizeClass (FASE 55.2).
+ * Konfigurasi jumlah kolom responsif berdasarkan WindowWidthSizeClass.
  */
 data class ResponsiveGridColumns(
     val compact: Int = 1,
@@ -42,7 +42,7 @@ fun calculateResponsiveColumns(
 
 /**
  * ResponsiveGrid yang secara otomatis menyesuaikan jumlah kolom berdasarkan lebar kontainer
- * atau WindowWidthSizeClass perangkat (FASE 55.2).
+ * atau WindowWidthSizeClass perangkat.
  */
 @Composable
 fun ResponsiveGrid(

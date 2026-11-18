@@ -23,7 +23,7 @@ val PlusJakartaSansFontFamily = FontFamily(
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.Medium),
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.SemiBold),
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.Bold),
-    // FASE 76.1 Part B: added for SulaoneEmphasizedTypography below — the
+    // added for SulaoneEmphasizedTypography below — the
     // roles that were already at Bold (display/headline/titleLarge) had no
     // weight headroom left to express Material 3 Expressive's "emphasized"
     // tier without this.
@@ -176,7 +176,7 @@ val SulaoneTypography = Typography(
 )
 
 /**
- * FASE 76.1 Part B — Material 3 Expressive "emphasized" typography tier.
+ * Material 3 Expressive "emphasized" typography tier.
  *
  * This is NOT a blanket font-size increase. Real M3 Expressive documentation
  * (m3.material.io) defines "emphasized" as a *parallel* style set with the
@@ -304,7 +304,7 @@ val SulaoneEmphasizedTypography = Typography(
 )
 
 /**
- * FASE 76.2 — theme-aware emphasis. Shared components must use this rather
+ * theme-aware emphasis. Shared components must use this rather
  * than referencing [SulaoneEmphasizedTypography] directly: that object is
  * pinned to Plus Jakarta Sans, so using it inside a component would silently
  * override SulaoneTheme's Dyslexic-friendly mode (which swaps the whole

@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
 
 /*
- * FASE 76.2 — Bento primitives that are safe to use INSIDE a LazyColumn.
+ * Bento primitives that are safe to use INSIDE a LazyColumn.
  *
  * Every dashboard in this app is a LazyColumn. The pre-existing
  * ResponsiveBentoGrid (ResponsiveGrid.kt) is a LazyVerticalGrid, and nesting

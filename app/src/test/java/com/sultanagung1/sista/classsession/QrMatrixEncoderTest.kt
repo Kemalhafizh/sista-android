@@ -12,7 +12,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * FASE 77.3: the teacher's QR must actually scan. The docs used to say
+ * the teacher's QR must actually scan. The docs used to say
  * DynamicQrScreen already drew one with ZXing; it drew an icon, and ZXing was
  * not a dependency. This renders the matrix the way SulaoneQrCode does (with
  * the quiet zone, a few pixels per module) and reads it back with a real

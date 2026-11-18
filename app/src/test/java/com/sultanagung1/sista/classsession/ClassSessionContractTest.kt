@@ -29,7 +29,7 @@ import com.sultanagung1.sista.core.designsystem.R as DsR
 import java.util.Locale
 
 /**
- * FASE 77 ↔ backend FASE 117 as merged in sistem-terpadu, through the real
+ * Sesi Kelas Hidup as merged in sistem-terpadu, through the real
  * Retrofit/OkHttp/Gson stack against a loopback server. The bodies are what
  * ClassSessionResource, SessionAttendanceResource, ClassSessionService and the
  * RespondsForClassSessions envelope produce (sistem-terpadu

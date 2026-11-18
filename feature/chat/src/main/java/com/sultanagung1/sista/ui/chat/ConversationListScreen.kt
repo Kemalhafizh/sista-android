@@ -1,5 +1,5 @@
 /**
- * FASE 67: Overhauled Percakapan & Konsultasi Ortu ↔ Guru Screen.
+ * Overhauled Percakapan & Konsultasi Ortu ↔ Guru Screen.
  * Modern messaging portal: Slate50 off-white canvas, flat 0dp cards, 0.5dp hairline borders,
  * WCAG 2.2 AA typography, Emerald600 accents, and tactile haptic interactions.
  */
@@ -89,7 +89,7 @@ fun ConversationListScreen(
         }
     }
 
-    // FASE 76.2: the list scrolls under a see-through top bar; the hairline
+    // the list scrolls under a see-through top bar; the hairline
     // appears once content is actually passing beneath it.
     val listState = rememberLazyListState()
     val listScrolled by remember {

@@ -39,7 +39,7 @@ object WidgetTextMapper {
     private val DAY_TIME = DateTimeFormatter.ofPattern("dd/MM HH:mm")
 
     /**
-     * Today's per-lesson QR attendance (FASE 117). Counts only what the server
+     * Today's per-lesson QR attendance. Counts only what the server
      * has recorded; a running class the student has not scanned yet reads
      * "belum absen", not "alpa".
      */

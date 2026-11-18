@@ -24,10 +24,10 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
- * FASE 77 ↔ backend FASE 117 (Sesi Kelas Hidup). Contract: android_implementation.md
- * → "77.0 Kontrak API". Paths sit under the existing `api/v1` base URL and the
+ * Sesi Kelas Hidup & Presensi QR Per-Mapel (lihat CONTRIBUTING.md).
+ * Paths sit under the existing `api/v1` base URL and the
  * backend's role groups: `teacher/…` (guru, bk), `student/…` (student, siswa),
- * `admin/class-sessions/…` (see the contract for the exact roles).
+ * `admin/class-sessions/…`.
  *
  * A manual mark for one student is a bulk request with one row, so the app
  * does not need the single-student `attendance/manual` route.

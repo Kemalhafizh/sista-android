@@ -28,7 +28,7 @@ import com.sultanagung1.sista.core.designsystem.ClassSessionText
 import com.sultanagung1.sista.core.designsystem.R as DsR
 import java.util.Locale
 
-/** FASE 77.8.1: the rules the class-session screens are built on. */
+/** the rules the class-session screens are built on. */
 class ClassSessionRulesTest {
 
     private fun slot(

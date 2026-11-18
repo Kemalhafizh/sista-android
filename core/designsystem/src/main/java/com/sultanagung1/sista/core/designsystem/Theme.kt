@@ -21,8 +21,8 @@ import com.sultanagung1.sista.core.accessibility.*
 import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
 
 /**
- * FASE 76.1: MaterialTheme.shapes formally sourced from [SulaoneRadiusTokens]
- * (which existed since FASE 70.1 but, like several other tokens in that
+ * MaterialTheme.shapes formally sourced from [SulaoneRadiusTokens]
+ * (which already existed but, like several other tokens in that
  * file, had zero real call sites anywhere in the app until now). Only
  * `small`/`medium`/`large` are overridden — those three happen to already
  * equal Compose's own M3 defaults (8dp/12dp/16dp), so this is a genuine

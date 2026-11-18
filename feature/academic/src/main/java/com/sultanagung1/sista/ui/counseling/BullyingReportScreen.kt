@@ -61,7 +61,7 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
 /**
- * "Lapor Perundungan" (FASE 78.2): a plain report to the school's
+ * "Lapor Perundungan": a plain report to the school's
  * counsellors, anonymous unless the reporter says otherwise. It replaced a
  * "SOS" button whose countdown never reached anyone.
  */

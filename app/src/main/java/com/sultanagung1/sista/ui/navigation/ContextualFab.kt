@@ -1,7 +1,7 @@
 package com.sultanagung1.sista.ui.navigation
 
 /**
- * FASE 76.3: the one primary action the root Scaffold's floating button offers
+ * the one primary action the root Scaffold's floating button offers
  * on a role's home tab. Pure data (no Compose types) so the routing rules are
  * unit-testable; AppNavigation maps each action to its icon.
  *

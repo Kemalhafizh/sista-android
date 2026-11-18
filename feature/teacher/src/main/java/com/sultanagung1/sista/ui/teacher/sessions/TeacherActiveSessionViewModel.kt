@@ -69,7 +69,7 @@ sealed interface TeacherActiveSessionEffect : UiEffect {
 }
 
 /**
- * FASE 77.3: the running class. While the screen is visible it
+ * the running class. While the screen is visible it
  * - refetches the QR whenever the server says the current one expires
  *   (backing off 5 s → 30 s on failure),
  * - ticks the session timer every second (server-corrected clock),

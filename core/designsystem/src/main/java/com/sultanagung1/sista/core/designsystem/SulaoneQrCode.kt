@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 /**
- * FASE 77.3: a real, scannable QR code for [payload].
+ * a real, scannable QR code for [payload].
  *
  * Always black on white, whatever the app theme: a camera reads dark modules
  * on a light background, and dark mode or AMOLED black must not invert it.

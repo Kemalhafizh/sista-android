@@ -40,7 +40,7 @@ object LoadingTierTiming {
 }
 
 /**
- * FASE 76.5 tiered first-load indicator: nothing for the first 300 ms, a small
+ * Tiered first-load indicator: nothing for the first 300 ms, a small
  * spinner until 1 s, then [skeletonContent] (which should mirror the real
  * layout of the screen).
  *

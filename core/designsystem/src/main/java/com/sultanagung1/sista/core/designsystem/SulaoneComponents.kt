@@ -38,7 +38,7 @@ import com.sultanagung1.sista.core.haptics.rememberHapticFeedbackHelper
 import com.sultanagung1.sista.core.motion.springPressable
 
 /**
- * @param translucent FASE 76.2 — for long lists: the bar is see-through
+ * @param translucent for long lists: the bar is see-through
  *   (surface at 88% opacity, no tonal elevation) so the list visibly scrolls
  *   underneath it. The screen must then let its list run under the bar: put
  *   the Scaffold's top inset into the list's contentPadding instead of padding
@@ -188,14 +188,14 @@ fun SulaoneGradientCard(
     }
 }
 
-/** FASE 70.2 — the 4 variants [SulaoneButton] supports, matching the roadmap's atomic button spec. */
+/** The 4 variants [SulaoneButton] supports. */
 enum class SulaoneButtonVariant { Primary, SecondaryOutlined, GhostText, DestructiveRose }
 
 /**
- * FASE 70.2 — Sulaone's single atomic button, 4 variants, integrated loading
+ * Sulaone's single atomic button, 4 variants, integrated loading
  * spinner, WCAG 48dp+ touch target (default height 52dp), and micro-haptics
  * on every tap. [containerColor]/[contentColor] still override [variant]
- * when passed explicitly, so every pre-FASE-70 call site keeps working unchanged.
+ * when passed explicitly.
  */
 @Composable
 fun SulaoneButton(
@@ -335,8 +335,7 @@ fun SulaoneEmptyState(
     description: String,
     icon: ImageVector = Icons.Default.Inbox,
     modifier: Modifier = Modifier,
-    // FASE 70.2 — optional recovery CTA (e.g. "Coba Lagi", "Muat Ulang"). Null by
-    // default so all 14 pre-FASE-70 call sites keep rendering exactly as before.
+    // Optional recovery CTA (e.g. "Coba Lagi", "Muat Ulang").
     ctaLabel: String? = null,
     ctaIcon: ImageVector? = Icons.Default.Refresh,
     onCtaClick: (() -> Unit)? = null
@@ -438,7 +437,7 @@ fun SulaoneErrorBanner(
 @Composable
 fun ModernBentoCard(
     modifier: Modifier = Modifier,
-    // FASE 76.1: sourced from SulaoneRadiusTokens.xl (also 20.dp) instead of
+    // sourced from SulaoneRadiusTokens.xl (also 20.dp) instead of
     // a local magic number — same rendered value, now centrally controlled.
     shape: RoundedCornerShape = RoundedCornerShape(SulaoneRadiusTokens.xl),
     backgroundColor: Color = MaterialTheme.colorScheme.surface,

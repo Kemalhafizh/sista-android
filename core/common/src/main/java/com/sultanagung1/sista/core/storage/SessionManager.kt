@@ -56,7 +56,7 @@ class SessionManager(private val context: Context) {
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception
         }
-        // FASE 76.3: backend aliases (orang_tua, kepala_sekolah, siswa) folded
+        // backend aliases (orang_tua, kepala_sekolah, siswa) folded
         // into the app's role vocabulary for the screens that still read it.
         // What an account may open comes from the server (CapabilitiesRepository).
         .map { preferences -> com.sultanagung1.sista.ui.navigation.UserRoles.normalize(preferences[KEY_USER_ROLE]) }

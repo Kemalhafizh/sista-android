@@ -1,4 +1,4 @@
-// FASE 74.1: kept as a standalone Gradle project (own settings.gradle),
+// kept as a standalone Gradle project (own settings.gradle),
 // deliberately NOT included from the root ../settings.gradle. Appium E2E
 // tests need a running emulator/device plus a live Appium server — pulling
 // appium-java-client/selenium onto the main app's build classpath would add

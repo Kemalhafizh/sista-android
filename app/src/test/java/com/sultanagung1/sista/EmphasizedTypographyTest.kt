@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * FASE 76.1 Part B — verifies SulaoneEmphasizedTypography is a genuine
+ * verifies SulaoneEmphasizedTypography is a genuine
  * Material 3 Expressive "emphasized" tier: identical size/line-height/
  * letter-spacing to the baseline (the property that makes it safe to ship
  * without an emulator pass — nothing that affects layout changes), with a

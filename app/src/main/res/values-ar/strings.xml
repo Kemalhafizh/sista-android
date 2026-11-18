@@ -99,7 +99,7 @@
     <string name="settings_biometric">أمان بصمة الإصبع المصرفي</string>
     <string name="settings_about">حول مدرسة السلطان أجونج 1</string>
 
-    <!-- Home-screen widgets (FASE 14) -->
+    <!-- Home-screen widgets  -->
     <string name="widget_title_attendance">حضور اليوم</string>
     <string name="widget_title_spp">الرسوم المدرسية</string>
     <string name="widget_title_schedule">جدول اليوم</string>

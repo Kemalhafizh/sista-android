@@ -54,7 +54,7 @@ class SulaoneFirebaseMessagingService : FirebaseMessagingService() {
         val channel = message.data["channel"]
         val channelType = NotificationChannelType.values()
             .firstOrNull { it.channelId == channel }
-            // FASE 117 sends class-session pushes on "channel_class_session".
+            // The backend sends class-session pushes on "channel_class_session".
             ?: NotificationChannelType.ATTENDANCE.takeIf { channel == "channel_class_session" || message.data["type"]?.startsWith("class_session_") == true }
             ?: NotificationChannelType.GENERAL
         val deepLinkRoute = message.data["deep_link_route"]

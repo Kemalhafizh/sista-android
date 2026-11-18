@@ -7,7 +7,7 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 
 /**
- * FASE 77.3: text → QR modules, with no Android or Compose in it so it is
+ * text → QR modules, with no Android or Compose in it so it is
  * unit-tested by decoding the result back. [SulaoneQrCode] draws it.
  *
  * The matrix has no quiet zone; the composable adds one around it, since a

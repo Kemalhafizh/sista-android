@@ -1,4 +1,4 @@
-// FASE 74.1: plain JVM module — this is a black-box driver of the already-
+// plain JVM module — this is a black-box driver of the already-
 // built & installed app APK over Appium, not Android app code, so it needs
 // none of the Android Gradle plugin.
 plugins {

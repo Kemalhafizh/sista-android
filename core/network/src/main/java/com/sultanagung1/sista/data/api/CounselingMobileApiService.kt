@@ -26,7 +26,7 @@ interface CounselingMobileApiService {
     @GET("counseling/at-risk")
     suspend fun getAtRiskStudents(): Response<CounselingApiResponse<List<CounselingAtRiskStudentItem>>>
 
-    /** FASE 119: anyone signed in may report bullying; only BK and leadership may read the reports. */
+    /** anyone signed in may report bullying; only BK and leadership may read the reports. */
     @POST("counseling/bullying-reports")
     suspend fun reportBullying(@Body request: BullyingReportRequest): Response<ApiEnvelope<BullyingReportItem>>
 }

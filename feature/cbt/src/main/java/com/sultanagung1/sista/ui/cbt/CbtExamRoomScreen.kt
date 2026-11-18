@@ -80,7 +80,7 @@ import com.sultanagung1.sista.ui.cbt.components.CbtLatexMathView
 /**
  * The exam itself. The clock comes from the server (token answer, then the
  * questions' own `remaining_seconds`) and the answers are sent when it runs
- * out. Leaving the app closes the attempt (FASE 26); reaching the exam's
+ * out. Leaving the app closes the attempt ; reaching the exam's
  * violation limit locks it, and only the server's record counts: nothing on
  * the device can unlock it.
  */
@@ -146,7 +146,7 @@ fun CbtExamRoomScreen(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_PAUSE -> {
-                    // FASE 26: leaving, minimising or splitting the screen closes the exam.
+                    // leaving, minimising or splitting the screen closes the exam.
                     if (!hasExitedRef.value && !latestState.isOver) {
                         hasExitedRef.value = true
                         val reason = if (activity?.isInMultiWindowMode == true) "split_screen" else "app_minimized"
@@ -176,7 +176,7 @@ fun CbtExamRoomScreen(
         }
     }
 
-    // FASE 76.3: leaving is an explicit, confirmed action, never a side effect of
+    // leaving is an explicit, confirmed action, never a side effect of
     // a single back gesture (an edge swipe on gesture navigation is easy to make).
     val exitAndForceClose: (String) -> Unit = { reason ->
         if (!hasExitedRef.value && !uiState.isOver) {
@@ -194,7 +194,7 @@ fun CbtExamRoomScreen(
         onDispose { viewModel.pauseExamTimer() }
     }
 
-    // FASE 72.2: live proctoring and the liveness heartbeat; never pauses the clock.
+    // live proctoring and the liveness heartbeat; never pauses the clock.
     LaunchedEffect(examId, studentId) {
         viewModel.startLiveProctoring(examId, studentId)
     }
@@ -508,7 +508,7 @@ private fun QuestionBody(question: CbtQuestionItem, selected: String?, onSelect:
             border = BorderStroke(if (checked) 2.dp else 1.dp, if (checked) colors.primary else colors.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
-                // FASE 74.1: per-option automation hook keyed on the real answer key.
+                // per-option automation hook keyed on the real answer key.
                 .testTag("cbt_option_${option.key}")
                 .clickable { onSelect(question, option.key) },
         ) {

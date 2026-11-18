@@ -28,14 +28,14 @@ data class CounselingUiState(
     val sessionCreatedSuccess: Boolean = false,
     val appointmentRequestedSuccess: Boolean = false,
     val errorMessage: String? = null,
-    // FASE 69.1: an in-progress counseling note is sensitive, hard-to-recreate
+    // an in-progress counseling note is sensitive, hard-to-recreate
     // work — surviving process death instead of silently wiping it matters here.
     val draftStudentId: String = "",
     val draftCategory: String = "akademik",
     val draftNotes: String = "",
     val draftActionPlan: String = "",
     val draftIsConfidential: Boolean = true,
-    // FASE 69.2: a persisted draft from a PREVIOUS session (full app close, not just
+    // a persisted draft from a PREVIOUS session (full app close, not just
     // a process-death-and-restore) was found — the screen should offer to restore it.
     val restorableDraftAvailable: Boolean = false
 )

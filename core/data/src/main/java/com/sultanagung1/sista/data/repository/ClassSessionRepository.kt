@@ -39,11 +39,11 @@ import retrofit2.Response
 import java.io.IOException
 
 /**
- * FASE 77.1: every class-session call, returning [ClassSessionResult] instead
+ * every class-session call, returning [ClassSessionResult] instead
  * of the older `Flow<NetworkResult>` so a screen can tell *why* a call failed:
  * the server's own message, the business rule behind it
  * ([ClassSessionRules.rejectionOf]), and whether the route exists at all
- * ([ClassSessionErrorKind.NOT_DEPLOYED] on a server without FASE 117). The
+ * ([ClassSessionErrorKind.NOT_DEPLOYED] on a server without class-session endpoints). The
  * older repositories read only `response.body()`, which is null on any
  * non-2xx, so the server's own message never reached the user.
  */
@@ -197,7 +197,7 @@ class ClassSessionRepository(
         val data = json?.get("data")
             ?.takeIf { it.isJsonObject }
             ?.let { runCatching { gson.fromJson(it, ClassSessionErrorDataDto::class.java) }.getOrNull() }
-        // Every FASE 117 controller answers inside the { success, message, data }
+        // Every class-session controller answers inside the { success, message, data }
         // envelope. A 404 without it is Laravel's "route not found": this server
         // has no class-session routes.
         val inEnvelope = json?.has("success") == true

@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * FASE 61: Automated Verification Suite for Sync Engine Hardening & Data Consistency.
+ * Automated Verification Suite for Sync Engine Hardening & Data Consistency.
  *
  * Covers:
  * 1. IdempotencyInterceptor: Automatic UUIDv4 generation, stable ThreadLocal key preservation, GET bypassing.

@@ -1,7 +1,7 @@
 package com.sultanagung1.sista.ui.navigation
 
 /**
- * FASE 76.3: one place that decides which "home" a role belongs to.
+ * one place that decides which "home" a role belongs to.
  *
  * The backend sends `users.role` verbatim at login (MobileAuthController), and
  * its seeders use several spellings for the same person: `parent` and
@@ -18,8 +18,8 @@ enum class RoleGroup {
     PARENT,
     ADMIN,
     /**
-     * FASE 77.6: Waka Kurikulum and TU. They have no dashboard endpoint of
-     * their own (the admin one refuses them), but backend FASE 117 lets them
+     * Waka Kurikulum and TU. They have no dashboard endpoint of
+     * their own (the admin one refuses them), but backend class-session API lets them
      * run class-session management and attendance correction, so that is
      * their home. They used to land on the student Home, where every call 403s.
      */
@@ -68,7 +68,7 @@ object UserRoles {
     private val ACADEMIC_STAFF_ROLES = listOf("waka_kurikulum", "staf_tu")
 
     /**
-     * FASE 77.6: who may open class-session management and correct attendance.
+     * who may open class-session management and correct attendance.
      * Mirrors backend `admin/class-sessions` (`role:admin,superadmin,waka_kurikulum,staf_tu`);
      * the principal is not on that route.
      */

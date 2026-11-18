@@ -8,7 +8,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * FASE 76.1 — verifies the shape/motion token consolidation actually holds:
+ * verifies the shape/motion token consolidation actually holds:
  * the radius scale stays strictly ascending, the motion tiers use sane
  * spring parameters, and — the part that actually prevents regression —
  * no new ad hoc `spring(dampingRatio = ..., stiffness = ...)` call sneaks

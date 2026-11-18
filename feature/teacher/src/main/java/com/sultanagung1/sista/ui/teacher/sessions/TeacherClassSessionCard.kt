@@ -31,7 +31,7 @@ import androidx.compose.ui.res.stringResource
 import com.sultanagung1.sista.feature.teacher.R
 
 /**
- * FASE 77.7.2: the teacher home's class-session call to action —
+ * the teacher home's class-session call to action —
  * "Kembali ke kelas" while one is running, "Mulai kelas" when one can start,
  * otherwise when the next one opens. Hidden when there is nothing to do.
  */

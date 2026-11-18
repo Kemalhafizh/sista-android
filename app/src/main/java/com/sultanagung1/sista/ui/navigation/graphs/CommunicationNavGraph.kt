@@ -20,7 +20,7 @@ import com.sultanagung1.sista.ui.notifications.NotificationSettingsScreen
 import com.sultanagung1.sista.ui.notifications.NotificationViewModel
 
 /**
- * Sub-Navigation Graph untuk Modul Komunikasi, Chat Konsultasi & Notifikasi (FASE 53.2 & FASE 55.1).
+ * Sub-Navigation Graph untuk Modul Komunikasi, Chat Konsultasi & Notifikasi.
  */
 fun NavGraphBuilder.communicationNavGraph(
     navController: NavHostController

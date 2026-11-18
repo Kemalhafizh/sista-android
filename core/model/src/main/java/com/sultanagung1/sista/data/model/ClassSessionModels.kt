@@ -3,9 +3,9 @@ package com.sultanagung1.sista.data.model
 import com.google.gson.annotations.SerializedName
 
 /*
- * FASE 77 — Sesi Kelas Hidup & Presensi Per-Mapel.
+ * Sesi Kelas Hidup & Presensi Per-Mapel.
  *
- * Wire models for backend FASE 117 as merged in sistem-terpadu
+ * Wire models for backend class-session API as merged in sistem-terpadu
  * (ClassSessionResource, SessionAttendanceResource, ClassSessionService;
  * contract: sistem-terpadu docs/modules/class_sessions.md). Every field the
  * server may omit is nullable or has a default, so a partial response never
@@ -236,7 +236,7 @@ data class ClassSessionErrorDataDto(
 )
 
 enum class ClassSessionErrorKind {
-    /** HTTP 404 outside the API envelope: the route does not exist on this server (FASE 117 not deployed). */
+    /** HTTP 404 outside the API envelope: the route does not exist on this server (class-session endpoints not deployed). */
     NOT_DEPLOYED,
     NETWORK,
     UNAUTHORIZED,
@@ -249,7 +249,7 @@ enum class ClassSessionErrorKind {
     UNKNOWN
 }
 
-/** Business-rule refusals of backend FASE 117 the app reacts to. */
+/** Business-rule refusals of backend class-session API the app reacts to. */
 enum class ClassSessionRejection {
     OUTSIDE_SCHEDULE_WINDOW,
     NOT_YOUR_SCHEDULE,

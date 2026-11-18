@@ -60,7 +60,7 @@ import com.sultanagung1.sista.core.designsystem.ClassSessionText
 import com.sultanagung1.sista.feature.admin.R
 
 /**
- * FASE 77.6.1: "Manajemen Sesi Kelas" for admin, principal, Waka Kurikulum and TU.
+ * "Manajemen Sesi Kelas" for admin, principal, Waka Kurikulum and TU.
  */
 @Composable
 fun AdminSessionManagementScreen(

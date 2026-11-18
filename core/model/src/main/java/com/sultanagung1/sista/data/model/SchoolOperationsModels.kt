@@ -2,7 +2,7 @@ package com.sultanagung1.sista.data.model
 
 import com.google.gson.annotations.SerializedName
 
-// FASE 34: Kalender Akademik
+// Kalender Akademik
 data class AcademicCalendarEventItem(
     val id: Long,
     val title: String,
@@ -14,7 +14,7 @@ data class AcademicCalendarEventItem(
     @SerializedName("is_holiday") val isHoliday: Boolean = false
 )
 
-// FASE 35: SPMB / PPDB Mobile
+// SPMB / PPDB Mobile
 data class SpmbTrackItem(
     val id: Long,
     val name: String,
@@ -51,7 +51,7 @@ data class SpmbRegistrationStatus(
     val notes: String? = null
 )
 
-// FASE 37: Rekam Medis UKS
+// Rekam Medis UKS
 data class UksMedicineAdministered(
     val name: String,
     val dose: String

@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Breakpoint standar Material 3 untuk klasifikasi ukuran layar (FASE 55.1).
+ * Breakpoint standar Material 3 untuk klasifikasi ukuran layar.
  */
 object AdaptiveBreakpoints {
     const val COMPACT_MAX_WIDTH_DP = 600
@@ -88,7 +88,7 @@ fun rememberCurrentWindowWidthSizeClass(): WindowWidthSizeClass {
 }
 
 /**
- * Scaffold Adaptif yang menyesuaikan komponen navigasi utama berdasarkan WindowWidthSizeClass (FASE 55.3).
+ * Scaffold Adaptif yang menyesuaikan komponen navigasi utama berdasarkan WindowWidthSizeClass.
  * - Compact: Menampilkan bottom navigation bar di bawah layar.
  * - Medium: Menampilkan navigation rail di sisi kiri (leading side).
  * - Expanded: Menampilkan permanent navigation drawer / expanded rail di sisi kiri.
@@ -140,7 +140,7 @@ fun AdaptiveScaffold(
 }
 
 /**
- * Wrapper ListDetailPaneScaffold Canonical Sulaone (FASE 55.1).
+ * Wrapper ListDetailPaneScaffold Canonical Sulaone.
  * Mengatur tampilan dual-pane (Master-Detail side-by-side) pada tablet / foldable (Medium & Expanded),
  * dan single-pane dengan transisi navigasi halus pada smartphone (Compact).
  */

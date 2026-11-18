@@ -38,10 +38,10 @@ data class HomeUiState(
     /** Null until a real prayer-time source is wired — sistem-terpadu has no JSON API for this yet. */
     val prayerSchedule: PrayerSchedule? = null,
     val unreadNotificationsCount: Int = 0,
-    /** FASE 76.4: feature key → how often this account opened it from Home (local only). */
+    /** feature key → how often this account opened it from Home (local only). */
     val featureUsage: Map<String, Int> = emptyMap(),
     val errorMessage: String? = null,
-    /** FASE 77.5.3: the student's class that is running right now, if any. */
+    /** the student's class that is running right now, if any. */
     val activeClassSession: ActiveClassSessionDto? = null
 )
 
@@ -66,7 +66,7 @@ class HomeViewModel @Inject constructor(
     private var activeSessionJob: Job? = null
 
     /**
-     * FASE 77.5.3: checks `student/class-session/active` every 60 s while Home
+     * checks `student/class-session/active` every 60 s while Home
      * is visible (a class lasts ~45 min, so a minute is soon enough and cheap on
      * battery). Stops for good if the server has no class-session routes yet.
      */
@@ -133,7 +133,7 @@ class HomeViewModel @Inject constructor(
         loadHomeData()
     }
 
-    /** FASE 76.4: count one open of [featureKey] (a quick-action key or a service route). */
+    /** count one open of [featureKey] (a quick-action key or a service route). */
     fun recordFeatureUse(featureKey: String) {
         viewModelScope.launch {
             // Counting is a nicety; a storage hiccup must never block navigation.
@@ -185,7 +185,7 @@ class HomeViewModel @Inject constructor(
                 }
             }
 
-            // Load Contextual Home Payload (Fase 40)
+            // Load Contextual Home Payload 
             try {
                 studentRepository.getContextualHome().collect { result ->
                     if (result is NetworkResult.Success && result.data != null) {

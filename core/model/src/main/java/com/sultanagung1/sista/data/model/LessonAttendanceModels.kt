@@ -6,7 +6,7 @@ import com.google.gson.annotations.SerializedName
  * GET student/class-session/attendance and
  * GET parent/child/{uuid}/class-session-attendance (sistem-terpadu
  * ClassSessionService::dayAttendanceFor): one day's lessons and the
- * student's per-lesson QR attendance (FASE 117).
+ * student's per-lesson QR attendance.
  */
 data class LessonAttendanceDay(
     /** yyyy-MM-dd, the day the server answered for. */

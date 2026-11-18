@@ -35,7 +35,7 @@ data class TeacherUiState(
     val todaySchedules: List<TeacherScheduleSlot> = emptyList(),
     val recentJournals: List<TeachingJournalEntry> = emptyList(),
     val errorMessage: String? = null,
-    /** FASE 77.7.2: today's class sessions for the dashboard's "Mulai/Kembali ke Kelas" card. */
+    /** today's class sessions for the dashboard's "Mulai/Kembali ke Kelas" card. */
     val classSessions: List<ClassSessionDto> = emptyList(),
     /** False until loaded, and while the server has no class-session routes (the card hides). */
     val classSessionsAvailable: Boolean = false,
@@ -103,7 +103,7 @@ class TeacherViewModel @Inject constructor(
         }
     }
 
-    /** Separate from the rest: a missing FASE 117 backend must not fail the dashboard. */
+    /** Separate from the rest: a missing class-session backend must not fail the dashboard. */
     fun loadClassSessions() {
         viewModelScope.launch {
             when (val result = classSessionRepository.getTodaySessions()) {

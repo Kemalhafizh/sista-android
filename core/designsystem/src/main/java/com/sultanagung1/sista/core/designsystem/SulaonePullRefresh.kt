@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
 /**
- * Canonical Material 3 Pull-to-Refresh Component for Sulaone SuperApp (FASE 54.3).
+ * Canonical Material 3 Pull-to-Refresh Component for Sulaone SuperApp.
  * Menggantikan hand-rolled pull-to-refresh custom dengan Material 3 [PullToRefreshBox]
  * yang stabil, performan, dan berpenampilan konsisten dengan token warna Emerald600.
  */

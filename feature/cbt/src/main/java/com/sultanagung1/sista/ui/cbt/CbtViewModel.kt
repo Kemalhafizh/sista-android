@@ -61,17 +61,17 @@ data class CbtUiState(
     val isTimeUp: Boolean = false,
     val submitResult: CbtSubmitResponse? = null,
     val errorMessage: String? = null,
-    // === FASE 25: Enterprise CBT States ===
+    // === Enterprise CBT States ===
     val isPreFetched: Boolean = false,
     val isVaultDecrypted: Boolean = false,
     val proctorIntervention: ProctorCommand? = null,
     val lastSyncedAt: Long = 0L,
-    // === FASE 26: Token Gate & Force Close ===
+    // === Token Gate & Force Close ===
     val isForceClosedBySystem: Boolean = false,
     val forceCloseReason: String? = null,
     val tokenValidated: Boolean = false,
     val tokenValidationState: TokenValidationState = TokenValidationState.Idle,
-    // === FASE 72.2: Live Proctoring — the student's own numeric id, resolved
+    // === Live Proctoring — the student's own numeric id, resolved
     // once from validateExamToken()'s response, needed to subscribe to the
     // per-student private proctor-intervention channel. ===
     val studentId: Long? = null,
@@ -80,7 +80,7 @@ data class CbtUiState(
     val maxViolations: Int? = null,
     /** log-violation answered is_blocked: the server closed and graded the attempt. */
     val isBlockedByServer: Boolean = false,
-    // === FASE 69: Resilient submission — a true network failure (not a
+    // === Resilient submission — a true network failure (not a
     // server-side rejection) queues the submission offline instead of
     // just showing an error the student can do nothing about. ===
     val isQueuedOffline: Boolean = false
@@ -91,7 +91,7 @@ data class CbtUiState(
 
 
 /**
- * FASE 69.1: [savedStateHandle] survives process death (the LMK killing the
+ * [savedStateHandle] survives process death (the LMK killing the
  * app while a student briefly switches away during an exam):
  * currentQuestionIndex/selectedAnswers/remainingSeconds are restored instead
  * of resetting to a blank exam. The countdown lives here (a single tick
@@ -373,7 +373,7 @@ class CbtViewModel @Inject constructor(
     }
 
     /**
-     * FASE 72.2: subscribes to this student's private proctor-intervention
+     * subscribes to this student's private proctor-intervention
      * channel and starts listening for ProctorInterventionEvent, without
      * pausing the exam timer — interventions render as a dismissible
      * overlay, not a blocking gate. No-op if studentId isn't known yet or the
@@ -447,7 +447,7 @@ class CbtViewModel @Inject constructor(
                         )
                     }
                     is NetworkResult.Error -> {
-                        // FASE 69.3: a genuine connectivity failure (no HTTP code — the
+                        // a genuine connectivity failure (no HTTP code — the
                         // request never reached the server) queues the submission for
                         // automatic replay instead of stranding the student's answers.
                         // A real server-side rejection still surfaces as an error.
@@ -494,7 +494,7 @@ class CbtViewModel @Inject constructor(
         }
     }
 
-    // === FASE 26: Token Validation & Force Close Functions ===
+    // === Token Validation & Force Close Functions ===
 
     /** The server's reason is shown when a token is refused (wrong, expired, finished, locked...). */
     fun validateExamToken(examId: Long, token: String) {

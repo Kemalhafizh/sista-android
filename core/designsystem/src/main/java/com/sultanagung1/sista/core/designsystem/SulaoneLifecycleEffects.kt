@@ -43,7 +43,7 @@ fun LifecycleStartStopEffect(onStart: () -> Unit, onStop: () -> Unit) {
 }
 
 /**
- * FASE 77.3.5: while [enabled], the screen does not sleep and, with
+ * while [enabled], the screen does not sleep and, with
  * [maxBrightness], runs at full brightness so students can scan the QR from
  * the back of the class. Both are undone when the screen leaves.
  */

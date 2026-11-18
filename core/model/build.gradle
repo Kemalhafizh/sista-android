@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
-// FASE 73.1: Pure data classes (User, Grade, Attendance, Exam, ...) — zero
+// Pure data classes (User, Grade, Attendance, Exam,...) — zero
 // Android framework dependency by design, so every other module (including
 // :app itself) can see these types without pulling in Compose/Retrofit/Room.
 android {

@@ -4,7 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 
 /**
- * FASE 76.4: how often this account opened a feature from Home, on this device.
+ * how often this account opened a feature from Home, on this device.
  * Keyed by user as well as feature, so a phone shared between a parent's and a
  * child's account keeps two separate orderings. Nothing here leaves the device.
  */

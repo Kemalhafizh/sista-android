@@ -53,7 +53,7 @@ interface AdminApiService {
     @GET("mobile/admin/kpi")
     suspend fun getSchoolKpi(): Response<com.sultanagung1.sista.core.network.ApiEnvelope<SchoolKpiSummary>>
 
-    // FASE 71.4 follow-up: real list backing "Persetujuan Menunggu Tindakan"
+    // real list backing "Persetujuan Menunggu Tindakan"
     // — previously only the count from getAdminDashboard() existed.
     @GET("mobile/admin/approvals")
     suspend fun getPendingApprovals(): Response<com.sultanagung1.sista.core.network.ApiEnvelope<List<PendingApprovalItem>>>
@@ -65,7 +65,7 @@ interface AdminApiService {
         @Query("notes") notes: String? = null
     ): Response<Map<String, Any>>
 
-    // FASE 71.4 "Tombol Siaran Darurat" — pushes an EmergencyBroadcastEvent to
+    // "Tombol Siaran Darurat" — pushes an EmergencyBroadcastEvent to
     // every connected mobile app over the campus.emergency WebSocket channel.
     @POST("mobile/admin/emergency-broadcast")
     suspend fun broadcastEmergency(

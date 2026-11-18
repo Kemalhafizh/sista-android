@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FASE 74.1 helper: flip wifi + mobile data for the "offline resilience"
+# flip wifi + mobile data for the "offline resilience"
 # scenario (CbtOfflineResilienceE2ETest). Mirrors
 # AppiumTestBase.setNetworkEnabled() for use outside the JVM test process
 # (e.g. manual reproduction, or a CI step log for humans reading the run).

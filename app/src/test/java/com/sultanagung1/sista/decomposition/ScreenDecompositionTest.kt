@@ -12,7 +12,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * FASE 76.2 repair: every source path here pointed at the pre-FASE-73
+ * every source path here pointed at the pre-multi-module
  * single-module layout inside :app, which no longer exists — Home and the
  * design system moved to feature/home and core/designsystem. The TopAppBar
  * scan still "passed" on paper by scanning app/src/main/java, but that folder
@@ -96,9 +96,9 @@ class ScreenDecompositionTest {
         val newComponents = listOf(
             "SulaoneTextField.kt",
             "SulaoneDropdown.kt",
-            "SulaoneModalBottomSheet.kt", // FASE 70.2: renamed from SulaoneBottomSheet.kt
+            "SulaoneModalBottomSheet.kt", // renamed from SulaoneBottomSheet.kt
             "SulaoneDatePicker.kt",
-            "SulaoneSegmentedFilter.kt" // FASE 70.2: renamed from SulaoneSegmentedButton.kt (which had zero real callers)
+            "SulaoneSegmentedFilter.kt" // renamed from SulaoneSegmentedButton.kt (which had zero real callers)
         )
 
         for (comp in newComponents) {
@@ -114,7 +114,7 @@ class ScreenDecompositionTest {
     @Test
     fun testNoRawTopAppBarInAppCodebase() {
         // Traverse the main sources of every module (app, core/*, feature/*) —
-        // after FASE 73 the screens live in feature/*, not app/src/main/java.
+        // after the multi-module split the screens live in feature/*, not app/src/main/java.
         val repoRoot = listOf(File(".."), File(".")).first { File(it, "settings.gradle").exists() }
         val sourceRoots = listOf(File(repoRoot, "app/src/main/java")) +
             listOf("core", "feature").flatMap { group ->

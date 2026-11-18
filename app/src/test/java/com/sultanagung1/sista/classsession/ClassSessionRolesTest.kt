@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * FASE 77.6.3 / backend 117.6 rule 8: who reaches class-session management,
+ * who reaches class-session management,
  * and who may correct attendance. Mirrors the route middleware in the contract.
  */
 class ClassSessionRolesTest {
@@ -59,7 +59,7 @@ class ClassSessionRolesTest {
         assertNull(DeepLinkRouter.classSessionRoute(null))
     }
 
-    /** Backend FASE 117 pushes (`data.type`, `data.session_id`). */
+    /** Backend class-session pushes (`data.type`, `data.session_id`). */
     @Test
     fun classSessionPushesOpenTheRightScreen() {
         assertEquals(Screen.StudentSessionQrScan.route, DeepLinkRouter.classSessionPushRoute("class_session_started", "45"))

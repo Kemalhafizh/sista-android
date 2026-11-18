@@ -18,7 +18,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * FASE 61: Hardened Sync Engine.
+ * Hardened Sync Engine.
  *
  * Coordinates offline action replay (FIFO with Idempotency), delta updates,
  * tombstone purge (anti-ghost data), and WebSocket catch-up upon app resume.
@@ -140,7 +140,7 @@ class SyncManager(
     }
 
     /**
-     * FASE 61.3: WebSocket Catch-Up Request.
+     * WebSocket Catch-Up Request.
      * Invoked when the application resumes from background or recovers connection.
      * Fetches missed stream events since [lastEventId].
      */

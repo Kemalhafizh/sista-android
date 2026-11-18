@@ -28,7 +28,7 @@ data class TeacherTodaySessionsState(
     val isLoading: Boolean = true,
     val isRefreshing: Boolean = false,
     val errorMessage: UiText? = null,
-    /** FASE 117 routes are missing on the server. */
+    /** Class-session routes are missing on the server. */
     val notDeployed: Boolean = false,
     val startingScheduleId: Long? = null,
     /** Minutes of day (server-corrected); drives the "Mulai Kelas" windows. */
@@ -51,7 +51,7 @@ sealed interface TeacherTodaySessionsEffect : UiEffect {
 }
 
 /**
- * FASE 77.2: today's teaching slots. Polls every 30 s while the screen is
+ * today's teaching slots. Polls every 30 s while the screen is
  * visible (a session can be started on another device or auto-closed by the
  * server) and re-evaluates the start windows every 15 s.
  */

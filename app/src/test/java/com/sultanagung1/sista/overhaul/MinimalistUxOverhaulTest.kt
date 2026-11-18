@@ -71,7 +71,7 @@ class MinimalistUxOverhaulTest {
         val appNavFile = findSourceFile("src/main/java/com/sultanagung1/sista/ui/navigation/AppNavigation.kt")
         assertTrue(appNavFile.exists())
         val content = appNavFile.readText()
-        assertTrue("Must contain FASE 60.3 comment", content.contains("FASE 60.3: Consolidated 4-Tab System"))
+        assertTrue("Must contain Consolidated 4-Tab System comment", content.contains("Consolidated 4-Tab System"))
         // One tab list for every account, built from the server's capability
         // list — no branch per role any more.
         assertTrue(content.contains("ShellTabs.entries(homeRoute, capabilityState, tabLabels)"))

@@ -61,7 +61,7 @@ fun GlassmorphicCard(
 }
 
 /**
- * FASE 76.2 — true once the item with [itemKey] has fully scrolled out of
+ * true once the item with [itemKey] has fully scrolled out of
  * the viewport (and the list has laid out at least once, so the very first
  * frame — before any layout pass — never reports "scrolled off").
  */
@@ -75,7 +75,7 @@ fun rememberIsItemScrolledOff(listState: LazyListState, itemKey: Any): State<Boo
     }
 
 /**
- * FASE 76.2 — the one glassmorphism pattern the 2026 trend research found
+ * the one glassmorphism pattern the 2026 trend research found
  * genuinely durable: a sticky top bar that appears once a screen's big
  * header has scrolled away, with the content continuing to scroll visibly
  * underneath it. Overlay it at the top of the same Box as the LazyColumn and

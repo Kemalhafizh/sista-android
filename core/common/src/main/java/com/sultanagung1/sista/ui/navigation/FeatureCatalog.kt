@@ -87,7 +87,7 @@ object FeatureCatalog {
         put(Screen.AchievementUpload, "achievements")
         put(Screen.TeacherEvaluation, "student.evaluations")
         put(Screen.ChildActivityFeed, "activity.feed")
-        // Anyone signed in may report; the report goes to BK (FASE 119 PR 4).
+        // Anyone signed in may report; the report goes to BK.
         put(Screen.BullyingReport, "counseling.bullying_report")
 
         // Mengajar
@@ -176,7 +176,7 @@ object FeatureCatalog {
      * The features a menu lists, in the server's groups: only keys this
      * version of the app has a screen for. A key the app does not know (a
      * feature added on the server, or one whose screen was removed, as in
-     * FASE 78) is skipped, never an error, so the app and the server can be
+     * deprecated features) is skipped, never an error, so the app and the server can be
      * updated in either order. Two keys opening the same screen show once.
      */
     fun menuFeatures(capabilities: Capabilities, query: String = ""): List<Pair<FeatureGroup, List<AppFeature>>> {

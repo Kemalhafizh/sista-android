@@ -75,7 +75,7 @@ sealed interface AdminAttendanceOverrideEffect : UiEffect {
 }
 
 /**
- * FASE 77.6.2: correct a recorded attendance, one student at a time, always
+ * correct a recorded attendance, one student at a time, always
  * with a reason (audit log). The allowed transitions come from
  * [ClassSessionRules.overrideTargets]; the server enforces the same rule.
  */

@@ -106,7 +106,7 @@ class DesignSystemTokensTest {
 
     @Test
     fun testNoHardcodedColorsInUiScreens() {
-        // FASE 76.1 fix: since the FASE 73 multi-module split the real screens live
+        // since the multi-module split the real screens live
         // in feature/*/src/main, not app/.../ui (which now only holds navigation).
         // Scanning app/ alone checked an almost empty folder and always passed.
         val repoRoot = listOf(File(".."), File("."))

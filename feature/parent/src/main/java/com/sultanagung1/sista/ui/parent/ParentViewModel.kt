@@ -44,7 +44,7 @@ data class ParentUiState(
     val classComparison: List<ChildVsClassComparison> = emptyList(),
     /** A per-child section failed to load; the rest of the screen still shows. */
     val childErrorMessage: String? = null,
-    // FASE 71.3: a live gate check-in for the selected child, pushed over the
+    // a live gate check-in for the selected child, pushed over the
     // backend's AttendanceLoggedEvent broadcast — null until one arrives.
     val liveGateStatus: WebSocketEvent.LiveAttendanceRecorded? = null,
     val unreadNotifications: Int = 0,

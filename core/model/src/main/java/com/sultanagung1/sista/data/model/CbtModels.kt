@@ -145,7 +145,7 @@ data class CbtSubmitResponse(
     @SerializedName("submitted_at") val submittedAt: String
 )
 
-// === FASE 25: CBT Enterprise Maximization Models ===
+// === CBT Enterprise Maximization Models ===
 
 data class CbtEncryptedPayloadResponse(
     @SerializedName("exam_id") val examId: Long,
@@ -187,7 +187,7 @@ data class ProctorCommand(
     val timestamp: Long = System.currentTimeMillis()
 )
 
-// === FASE 26: Token-Gated & Force-Close Models ===
+// === Token-Gated & Force-Close Models ===
 
 data class CbtTokenValidationRequest(
     @SerializedName("token") val token: String
@@ -198,7 +198,7 @@ data class CbtTokenValidationResponse(
     @SerializedName("message") val message: String,
     @SerializedName("exam_id") val examId: Long? = null,
     @SerializedName("attempt_status") val attemptStatus: String? = null,
-    // FASE 72.2: the student's own numeric id, needed to subscribe to
+    // the student's own numeric id, needed to subscribe to
     // private-cbt.exam.{examId}.student.{studentId} for proctor interventions.
     @SerializedName("student_id") val studentId: Long? = null,
     // The exam's real lockout threshold — must drive CbtAntiCheatEngine's
@@ -248,7 +248,7 @@ data class CbtForceCloseResponse(
     @SerializedName("force_close_reason") val forceCloseReason: String? = null
 )
 
-// === FASE 87: Teacher Proctor — Live Token Distribution & Student Reset ===
+// === Teacher Proctor — Live Token Distribution & Student Reset ===
 
 data class CbtApiEnvelope<T>(
     @SerializedName("success") val success: Boolean = false,

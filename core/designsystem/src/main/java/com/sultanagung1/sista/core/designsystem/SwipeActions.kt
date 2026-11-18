@@ -32,7 +32,7 @@ fun SwipeableListItem(
     var offsetX by remember { mutableStateOf(0f) }
     val animatedOffset by animateFloatAsState(
         targetValue = offsetX,
-        // FASE 76.1: was SulaoneMotion.SpringDefault (damping 0.75f/stiffness
+        // was SulaoneMotion.SpringDefault (damping 0.75f/stiffness
         // 300f, Animations.kt — now removed, this was its only call site).
         // springSubtle uses the nearest named Spring constants
         // (DampingRatioLowBouncy=0.75f exact match, StiffnessMediumLow=400f

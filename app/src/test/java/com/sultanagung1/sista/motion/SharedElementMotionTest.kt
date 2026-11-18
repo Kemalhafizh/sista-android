@@ -8,8 +8,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Automated Unit Test Suite untuk FASE 54:
- * Shared Element Transitions & Motion Upgrade.
+ * Automated Unit Test Suite untuk  * Shared Element Transitions & Motion Upgrade.
  */
 class SharedElementMotionTest {
 
@@ -89,7 +88,7 @@ class SharedElementMotionTest {
     fun testPullToRefreshLegacyRemovedAndReplacedWithM3() {
         val legacyFile = findSourceFile("src/main/java/com/sultanagung1/sista/core/designsystem/PullToRefresh.kt")
         assertFalse(
-            "File custom hand-rolled PullToRefresh.kt harus sudah dihapus (FASE 54.3)",
+            "File custom hand-rolled PullToRefresh.kt harus sudah dihapus ",
             legacyFile.exists() && legacyFile.path.contains("PullToRefresh.kt") && !legacyFile.path.contains("SulaonePullRefresh.kt")
         )
 

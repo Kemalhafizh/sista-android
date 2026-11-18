@@ -9,7 +9,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 /**
- * FASE 61.3: WebSocket Catch-up & App Lifecycle Hooks.
+ * WebSocket Catch-up & App Lifecycle Hooks.
  *
  * Observes application lifecycle events. When the app returns from background
  * (ON_RESUME), it triggers a catch-up sync to fetch missed events while the app

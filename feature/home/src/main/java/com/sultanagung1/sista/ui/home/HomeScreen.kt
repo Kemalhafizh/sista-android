@@ -58,7 +58,7 @@ fun HomeScreen(
     val capabilities = LocalCapabilityState.current
     val coroutineScope = rememberCoroutineScope()
 
-    // FASE 77.5.3: poll for a running class only while Home is on screen.
+    // poll for a running class only while Home is on screen.
     LifecycleStartStopEffect(
         onStart = viewModel::startActiveClassPolling,
         onStop = viewModel::stopActiveClassPolling,
@@ -129,7 +129,7 @@ fun HomeContent(
             SulaonePullToRefreshBox(
                 isRefreshing = refreshing,
                 onRefresh = onRefresh,
-                // FASE 74.1: landing marker for E2E drivers.
+                // landing marker for E2E drivers.
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("home_screen_root"),

@@ -191,7 +191,7 @@ object RepositoryModule {
     fun provideTeachingJournalRepository(journalApi: TeachingJournalMobileApiService, messages: FallbackMessages): TeachingJournalRepository =
         TeachingJournalRepository(journalApi, messages)
 
-    // FASE 77: Sesi Kelas Hidup — guru, siswa, dan admin/Waka Kurikulum/TU.
+    // Sesi Kelas Hidup — guru, siswa, dan admin/Waka Kurikulum/TU.
     @Provides
     @Singleton
     fun provideClassSessionRepository(

@@ -11,7 +11,7 @@ import java.io.File
  * proctoring) is listed in [ALLOWED] with the reason. Random UUIDs for ids and
  * idempotency keys are fine and are not counted.
  *
- * See CLAUDE.md, "Tidak ada angka karangan".
+ * See CONTRIBUTING.md, "Sumber Data dari Server".
  */
 class NoFabricatedRandomnessTest {
 

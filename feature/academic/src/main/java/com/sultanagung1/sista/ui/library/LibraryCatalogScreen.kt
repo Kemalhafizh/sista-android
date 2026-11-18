@@ -169,7 +169,7 @@ fun LibraryCatalogScreen(
                             }
                         }
 
-                        // FASE 76.5: loading / error / empty used to render nothing here.
+                        // loading / error / empty used to render nothing here.
                         if (uiState.books.isEmpty()) {
                             item {
                                 when {

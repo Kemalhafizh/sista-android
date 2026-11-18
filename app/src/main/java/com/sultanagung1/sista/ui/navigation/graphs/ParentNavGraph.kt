@@ -12,7 +12,7 @@ import com.sultanagung1.sista.ui.navigation.Screen
 import com.sultanagung1.sista.ui.parent.*
 
 /**
- * Sub-Navigation Graph untuk Portal Wali Murid (FASE 53.2).
+ * Sub-Navigation Graph untuk Portal Wali Murid.
  */
 fun NavGraphBuilder.parentNavGraph(
     navController: NavHostController,

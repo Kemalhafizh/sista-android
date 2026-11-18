@@ -11,7 +11,7 @@ import java.lang.reflect.Method
 class RetrofitUrlNormalizationTest {
 
     private val allServiceInterfaces: List<Class<*>> = listOf(
-        // Services audited & fixed in Fase 49. SchoolOperationsApiService was
+        // Services audited & fixed. SchoolOperationsApiService was
         // listed here but no longer exists — the reference stopped this whole
         // test source set from compiling. listMatchesTheServicesInSource() now
         // keeps this list honest.
@@ -50,7 +50,7 @@ class RetrofitUrlNormalizationTest {
         TahsinApiService::class.java,
         ScannerMobileApiService::class.java,
         MobileConfigApiService::class.java,
-        // FASE 77: Sesi Kelas Hidup (backend FASE 117)
+        // Sesi Kelas Hidup 
         ClassSessionApiService::class.java
     )
 

@@ -49,7 +49,7 @@ interface CbtApiService {
         @Body request: CbtSubmitRequest
     ): Response<ApiEnvelope<CbtSubmitResponse>>
 
-    // === FASE 25: CBT Enterprise Maximization ===
+    // === CBT Enterprise Maximization ===
 
     @GET("student/cbt/exams/{id}/encrypted-payload")
     suspend fun getEncryptedPayload(
@@ -76,7 +76,7 @@ interface CbtApiService {
         @Part("student_notes") studentNotes: okhttp3.RequestBody?
     ): Response<Map<String, Any>>
 
-    // === FASE 26: Token Validation & Force Close ===
+    // === Token Validation & Force Close ===
 
     @POST("student/cbt/exams/{id}/validate-token")
     suspend fun validateExamToken(
@@ -90,7 +90,7 @@ interface CbtApiService {
         @Body request: CbtForceCloseRequest
     ): Response<Map<String, Any>>
 
-    // === FASE 72.2: Live Proctoring — liveness heartbeat ===
+    // === Live Proctoring — liveness heartbeat ===
 
     @POST("student/cbt/exams/{id}/heartbeat")
     suspend fun sendHeartbeat(
@@ -104,7 +104,7 @@ interface CbtApiService {
         @Field("type") type: String
     ): Response<Map<String, Any>>
 
-    // === FASE 87: Teacher Proctor — Live Token Distribution & Student Reset ===
+    // === Teacher Proctor — Live Token Distribution & Student Reset ===
 
     @GET("teacher/cbt/exams")
     suspend fun getTeacherProctorExams(): Response<CbtApiEnvelope<List<TeacherCbtExamItem>>>

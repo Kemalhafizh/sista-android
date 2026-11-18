@@ -10,9 +10,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 /**
- * FASE 76.4: local, per-account tap counts behind Home's "Sering Dipakai"
+ * local, per-account tap counts behind Home's "Sering Dipakai"
  * ordering. Feature modules reach the Room table only through this class
- * (FASE 73.2: :core:database stays behind :core:data).
+ * (:core:database stays behind :core:data).
  */
 class FeatureUsageRepository(
     private val dao: FeatureUsageDao,

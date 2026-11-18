@@ -14,7 +14,7 @@ import com.sultanagung1.sista.core.designsystem.*
 /**
  * Teacher's queue of Tahsin recordings routed to them (their homeroom
  * students) — the counterpart to the student's TahsinRecorderScreen, closing
- * the "guru menyimak serta memberi feedback" loop from the FASE 72.1 spec.
+ * the "guru menyimak serta memberi feedback" loop for teacher review.
  */
 @Composable
 fun TahsinTeacherReviewListScreen(

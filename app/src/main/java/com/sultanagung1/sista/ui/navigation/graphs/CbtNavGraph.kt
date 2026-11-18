@@ -20,7 +20,7 @@ import com.sultanagung1.sista.ui.cbt.CbtViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
 
 /**
- * The student CBT flow (FASE 53.2): exam list, token gate, exam room.
+ * The student CBT flow: exam list, token gate, exam room.
  */
 fun NavGraphBuilder.cbtNavGraph(
     navController: NavHostController,

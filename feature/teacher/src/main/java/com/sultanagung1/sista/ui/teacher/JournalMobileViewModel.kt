@@ -58,7 +58,7 @@ data class JournalMobileUiState(
     /** The server's message (as sent), or the form's own check. */
     val errorMessage: UiText? = null,
     val successMessage: UiText? = null,
-    // FASE 69.1: an in-progress KBM journal entry (materi/catatan/tindak lanjut)
+    // an in-progress KBM journal entry (materi/catatan/tindak lanjut)
     // survives process death instead of resetting to blank, keyed by scheduleId.
     val draftScheduleId: String = "",
     val draftMateriPokok: String = "",
@@ -69,7 +69,7 @@ data class JournalMobileUiState(
     val draftKompetensiTercapai: Boolean = true,
     val draftCatatan: String = "",
     val draftTindakLanjut: String = "",
-    // FASE 69.2: a persisted draft from a fully-closed previous session was found for
+    // a persisted draft from a fully-closed previous session was found for
     // the currently-open schedule slot — the screen should offer to restore it.
     val restorableDraftAvailable: Boolean = false
 ) : UiState {

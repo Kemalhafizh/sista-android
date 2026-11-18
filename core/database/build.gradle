@@ -4,7 +4,7 @@ plugins {
     id 'kotlin-kapt'
 }
 
-// FASE 73.1: Room database, DAOs, entities, and SulaoneLocalStore — the only
+// Room database, DAOs, entities, and SulaoneLocalStore — the only
 // module allowed to touch the local SQLite store directly (per 73.2, other
 // modules go through :core:data's repositories instead).
 android {
