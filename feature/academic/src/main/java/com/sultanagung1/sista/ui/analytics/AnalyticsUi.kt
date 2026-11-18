@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
 import com.sultanagung1.sista.core.ui.theme.colors
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.SubjectAverage
 
 /** Top bar, pull-to-refresh and a padded list: the frame of every analytics screen. */
@@ -79,11 +81,12 @@ internal fun AnalyticsScaffold(
 internal fun SubjectBar(subject: SubjectAverage, modifier: Modifier = Modifier) {
     val below = subject.average < subject.kkm
     val barColor = if (below) StatusTone.Danger.colors().content else SistaTheme.colors.primary
+    val trackShape = RoundedCornerShape(4.dp)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             Text(subject.name, style = SistaTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 1)
             if (below) StatusPill(text = "Di bawah KKM", tone = StatusTone.Danger)
-            Text(decimal(subject.average), style = SistaTheme.typography.titleMedium, color = if (below) barColor else SistaTheme.colors.onSurface)
+            Text(decimal(subject.average), style = SistaTheme.typography.titleMedium.tabular(), color = if (below) barColor else SistaTheme.colors.onSurface)
         }
         BoxWithConstraints(
             Modifier
@@ -94,15 +97,15 @@ internal fun SubjectBar(subject: SubjectAverage, modifier: Modifier = Modifier) 
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(8.dp)
-                    .clip(CircleShape)
+                    .height(7.dp)
+                    .clip(trackShape)
                     .background(SistaTheme.colors.surfaceVariant),
             ) {
                 Box(
                     Modifier
                         .fillMaxWidth((subject.average / 100).toFloat().coerceIn(0f, 1f))
                         .fillMaxHeight()
-                        .clip(CircleShape)
+                        .clip(trackShape)
                         .background(barColor),
                 )
             }
@@ -119,7 +122,7 @@ internal fun SubjectBar(subject: SubjectAverage, modifier: Modifier = Modifier) 
                 append("KKM ${decimal(subject.kkm)}")
                 if (subject.gradesCount > 0) append(" · ${subject.gradesCount} nilai")
             },
-            style = SistaTheme.typography.bodySmall,
+            style = SistaTheme.typography.bodySmall.tabular(),
             color = SistaTheme.colors.onSurfaceVariant,
         )
     }
@@ -172,7 +175,7 @@ internal fun AttendanceMonth(weeks: List<List<MonthCell?>>) {
                             ) {
                                 Text(
                                     cell.day.toString(),
-                                    style = SistaTheme.typography.labelMedium,
+                                    style = SistaTheme.typography.labelMedium.tabular(),
                                     color = when {
                                         filled -> SistaTheme.colors.surface
                                         mark == null -> SistaTheme.colors.outline
@@ -200,6 +203,6 @@ internal fun Legend(mark: DayMark, count: Int, modifier: Modifier = Modifier) {
             )
             Text(mark.label, style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant, maxLines = 1)
         }
-        Text(count.toString(), style = SistaTheme.typography.titleMedium)
+        Text(count.toString(), style = SistaTheme.typography.titleMedium.tabular())
     }
 }

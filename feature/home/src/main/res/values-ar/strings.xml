@@ -32,4 +32,11 @@
     <string name="lesson_ongoing">جارية</string>
     <string name="lesson_next">التالية</string>
     <string name="lesson_done">انتهت</string>
+    <string name="home_prayer_times">مواقيت الصلاة</string>
+    <string name="home_prayer_next">التالية: %1$s %2$s</string>
+    <string name="prayer_subuh">الفجر</string>
+    <string name="prayer_dzuhur">الظهر</string>
+    <string name="prayer_ashar">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isya">العشاء</string>
 </resources>

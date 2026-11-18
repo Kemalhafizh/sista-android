@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.TaskAlt
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -27,7 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
-import com.sultanagung1.sista.core.ui.component.FilterChipRow
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaTopBar
@@ -38,6 +39,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.BillingInvoice
 import com.sultanagung1.sista.feature.finance.R
 import java.time.LocalDate
@@ -156,7 +158,7 @@ private fun BillingList(
         }
         item(key = "filter") {
             val labels = BillingRules.Filter.entries.associateWith { filterLabel(it) }
-            FilterChipRow(
+            FilterChipFlowRow(
                 options = BillingRules.Filter.entries,
                 selected = state.filter,
                 onSelect = onFilter,
@@ -213,6 +215,8 @@ private fun InvoiceCard(invoice: BillingInvoice, today: LocalDate, locale: Local
             }
         }
 
+        HorizontalDivider(Modifier.padding(top = Spacing.md), color = SistaTheme.colors.outlineVariant)
+
         Row(Modifier.fillMaxWidth().padding(top = Spacing.md), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             Amount(stringResource(R.string.billing_amount), BillingRules.rupiah(invoice.amount, locale), Modifier.weight(1f))
             if (status != BillingRules.Status.PAID) {
@@ -223,7 +227,7 @@ private fun InvoiceCard(invoice: BillingInvoice, today: LocalDate, locale: Local
         BillingRules.dueDateText(invoice.dueDate, locale)?.let { due ->
             Text(
                 stringResource(R.string.billing_due, due),
-                style = SistaTheme.typography.bodySmall,
+                style = SistaTheme.typography.bodySmall.tabular(),
                 color = if (overdue) SistaTheme.colors.error else SistaTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
@@ -235,6 +239,6 @@ private fun InvoiceCard(invoice: BillingInvoice, today: LocalDate, locale: Local
 private fun Amount(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(label, style = SistaTheme.typography.labelSmall, color = SistaTheme.colors.onSurfaceVariant)
-        Text(value, style = SistaTheme.typography.titleMedium)
+        Text(value, style = SistaTheme.typography.titleMedium.tabular())
     }
 }

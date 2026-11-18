@@ -11,9 +11,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.PushPin
@@ -41,8 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.SulaonePullToRefreshBox
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
-import com.sultanagung1.sista.core.ui.component.FilterChipRow
-import com.sultanagung1.sista.core.ui.component.IconBadge
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaTextField
@@ -53,6 +55,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.AnnouncementItem
 import java.time.LocalDate
 import java.time.ZoneId
@@ -151,7 +154,7 @@ fun AnnouncementFeedContent(
                         )
                     }
                     item(key = "categories") {
-                        FilterChipRow(
+                        FilterChipFlowRow(
                             options = AnnouncementCategory.values().toList(),
                             selected = state.category,
                             onSelect = onCategory,
@@ -189,50 +192,84 @@ fun AnnouncementFeedContent(
 private fun AnnouncementCard(item: AnnouncementItem, today: LocalDate, onClick: () -> Unit) {
     val category = AnnouncementCategory.of(item.category)
     val unread = isUnread(item)
+    val urgent = isUrgent(item)
+    val stripColor = when {
+        urgent -> SistaTheme.colors.error
+        unread -> SistaTheme.colors.primary
+        else -> SistaTheme.colors.outlineVariant
+    }
+    val meta = listOfNotNull(
+        category.label,
+        publishedLabel(item, today).takeIf { it.isNotBlank() },
+        item.author.takeIf { it.isNotBlank() },
+    ).joinToString(" · ")
     SistaCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                IconBadge(icon = category.icon(), tone = if (isUrgent(item)) StatusTone.Danger else category.tone())
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        if (unread) {
-                            Box(
-                                Modifier
-                                    .size(8.dp)
-                                    .clip(CircleShape)
-                                    .background(SistaTheme.colors.primary),
-                            )
-                        }
-                        Text(
-                            item.title,
-                            style = SistaTheme.typography.titleSmall,
-                            fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Normal,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
+        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            Box(
+                Modifier
+                    .padding(top = Spacing.xxs)
+                    .width(3.dp)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(stripColor),
+            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    if (unread) {
+                        Box(
+                            Modifier
+                                .size(6.dp)
+                                .clip(CircleShape)
+                                .background(SistaTheme.colors.primary),
                         )
-                        if (item.isPinned) {
-                            Icon(Icons.Outlined.PushPin, contentDescription = "Disematkan", tint = SistaTheme.colors.primary, modifier = Modifier.size(16.dp))
-                        }
                     }
                     Text(
-                        listOfNotNull(item.author.takeIf { it.isNotBlank() }, publishedLabel(item, today).takeIf { it.isNotBlank() }).joinToString(" · "),
-                        style = SistaTheme.typography.bodySmall,
+                        meta,
+                        style = SistaTheme.typography.labelSmall.tabular(),
+                        color = if (urgent) SistaTheme.colors.error else SistaTheme.colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (item.isPinned) {
+                        Icon(
+                            Icons.Outlined.PushPin,
+                            contentDescription = "Disematkan",
+                            tint = SistaTheme.colors.primary,
+                            modifier = Modifier.size(15.dp),
+                        )
+                    }
+                }
+                Text(
+                    item.title,
+                    style = SistaTheme.typography.titleMedium,
+                    fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Medium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (item.summary.isNotBlank()) {
+                    Text(
+                        item.summary,
+                        style = SistaTheme.typography.bodyMedium,
                         color = SistaTheme.colors.onSurfaceVariant,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-            }
-            if (item.summary.isNotBlank()) {
-                Text(item.summary, style = SistaTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            }
-            val pills = buildList {
-                if (isUrgent(item)) add("Penting" to StatusTone.Danger)
-                if (needsAcknowledgement(item)) add("Perlu konfirmasi" to StatusTone.Warning)
-                add(category.label to StatusTone.Neutral)
-                item.audience?.takeIf { it.isNotBlank() && it != "Semua" }?.let { add(it to StatusTone.Neutral) }
-            }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                pills.forEach { (text, tone) -> StatusPill(text = text, tone = tone) }
+                val pills = buildList {
+                    if (urgent) add("Penting" to StatusTone.Danger)
+                    if (needsAcknowledgement(item)) add("Perlu konfirmasi" to StatusTone.Warning)
+                    item.audience?.takeIf { it.isNotBlank() && it != "Semua" }?.let { add(it to StatusTone.Neutral) }
+                }
+                if (pills.isNotEmpty()) {
+                    FlowRow(
+                        modifier = Modifier.padding(top = Spacing.xxs),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                    ) {
+                        pills.forEach { (text, tone) -> StatusPill(text = text, tone = tone) }
+                    }
+                }
             }
         }
     }

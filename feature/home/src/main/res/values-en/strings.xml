@@ -32,4 +32,11 @@
     <string name="lesson_ongoing">In progress</string>
     <string name="lesson_next">Next</string>
     <string name="lesson_done">Done</string>
+    <string name="home_prayer_times">Prayer times</string>
+    <string name="home_prayer_next">Next: %1$s %2$s</string>
+    <string name="prayer_subuh">Fajr</string>
+    <string name="prayer_dzuhur">Dhuhr</string>
+    <string name="prayer_ashar">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isha</string>
 </resources>

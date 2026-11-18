@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -17,6 +18,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 
 /**
@@ -31,6 +33,8 @@ fun SistaTopBar(
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
     large: Boolean = false,
+    translucent: Boolean = false,
+    showDivider: Boolean = false,
     scrollBehavior: TopAppBarScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
@@ -42,39 +46,42 @@ fun SistaTopBar(
         }
     }
     val colors = TopAppBarDefaults.topAppBarColors(
-        containerColor = SistaTheme.colors.surface,
-        scrolledContainerColor = SistaTheme.colors.surfaceContainer,
+        containerColor = if (translucent) SistaTheme.colors.surface.copy(alpha = 0.92f) else SistaTheme.colors.surface,
+        scrolledContainerColor = if (translucent) SistaTheme.colors.surfaceContainerLowest.copy(alpha = 0.95f) else SistaTheme.colors.surfaceContainerLowest,
     )
-    if (large) {
-        LargeTopAppBar(
-            title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            modifier = modifier,
-            navigationIcon = navIcon,
-            actions = actions,
-            colors = colors,
-            scrollBehavior = scrollBehavior,
-        )
-    } else {
-        TopAppBar(
-            title = {
-                Column {
-                    Text(title, style = SistaTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (subtitle != null) {
-                        Text(
-                            subtitle,
-                            style = SistaTheme.typography.bodySmall,
-                            color = SistaTheme.colors.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+    Column(modifier = modifier) {
+        if (large) {
+            LargeTopAppBar(
+                title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                navigationIcon = navIcon,
+                actions = actions,
+                colors = colors,
+                scrollBehavior = scrollBehavior,
+            )
+        } else {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(title, style = SistaTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (subtitle != null) {
+                            Text(
+                                subtitle,
+                                style = SistaTheme.typography.bodySmall,
+                                color = SistaTheme.colors.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
-                }
-            },
-            modifier = modifier,
-            navigationIcon = navIcon,
-            actions = actions,
-            colors = colors,
-            scrollBehavior = scrollBehavior,
-        )
+                },
+                navigationIcon = navIcon,
+                actions = actions,
+                colors = colors,
+                scrollBehavior = scrollBehavior,
+            )
+        }
+        if (showDivider) {
+            HorizontalDivider(thickness = 1.dp, color = SistaTheme.colors.outlineVariant)
+        }
     }
 }

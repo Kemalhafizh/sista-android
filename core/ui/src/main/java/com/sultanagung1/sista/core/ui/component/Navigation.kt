@@ -1,5 +1,6 @@
 package com.sultanagung1.sista.core.ui.component
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.ui.res.stringResource
 import com.sultanagung1.sista.core.ui.R
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -26,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
+import com.sultanagung1.sista.core.ui.theme.tabular
 
 /** One top-level destination of the app shell. */
 @Immutable
@@ -49,29 +52,31 @@ fun SistaNavigationBar(
     onSelect: (NavEntry) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    NavigationBar(
-        modifier = modifier,
-        containerColor = SistaTheme.colors.surfaceContainer,
-        contentColor = SistaTheme.colors.onSurfaceVariant,
-        tonalElevation = 0.dp,
-    ) {
-        entries.forEach { entry ->
-            val selected = entry.key == selectedKey
-            NavigationBarItem(
-                selected = selected,
-                onClick = { if (!selected) onSelect(entry) },
-                icon = { EntryIcon(entry, selected) },
-                label = {
-                    Text(entry.label, style = SistaTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = SistaTheme.colors.onSecondaryContainer,
-                    selectedTextColor = SistaTheme.colors.onSurface,
-                    indicatorColor = SistaTheme.colors.secondaryContainer,
-                    unselectedIconColor = SistaTheme.colors.onSurfaceVariant,
-                    unselectedTextColor = SistaTheme.colors.onSurfaceVariant,
-                ),
-            )
+    Column(modifier = modifier) {
+        HorizontalDivider(thickness = 1.dp, color = SistaTheme.colors.outlineVariant)
+        NavigationBar(
+            containerColor = SistaTheme.colors.surfaceContainerLowest,
+            contentColor = SistaTheme.colors.onSurfaceVariant,
+            tonalElevation = 0.dp,
+        ) {
+            entries.forEach { entry ->
+                val selected = entry.key == selectedKey
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { if (!selected) onSelect(entry) },
+                    icon = { EntryIcon(entry, selected) },
+                    label = {
+                        Text(entry.label, style = SistaTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = SistaTheme.colors.primary,
+                        selectedTextColor = SistaTheme.colors.primary,
+                        indicatorColor = SistaTheme.colors.primaryContainer,
+                        unselectedIconColor = SistaTheme.colors.onSurfaceVariant,
+                        unselectedTextColor = SistaTheme.colors.onSurfaceVariant,
+                    ),
+                )
+            }
         }
     }
 }
@@ -87,7 +92,7 @@ fun SistaNavigationRail(
 ) {
     NavigationRail(
         modifier = modifier.fillMaxHeight(),
-        containerColor = SistaTheme.colors.surfaceContainer,
+        containerColor = SistaTheme.colors.surfaceContainerLowest,
         header = header,
     ) {
         Spacer(Modifier.height(Spacing.sm))
@@ -99,9 +104,9 @@ fun SistaNavigationRail(
                 icon = { EntryIcon(entry, selected) },
                 label = { Text(entry.label, style = SistaTheme.typography.labelMedium, maxLines = 1) },
                 colors = NavigationRailItemDefaults.colors(
-                    selectedIconColor = SistaTheme.colors.onSecondaryContainer,
-                    selectedTextColor = SistaTheme.colors.onSurface,
-                    indicatorColor = SistaTheme.colors.secondaryContainer,
+                    selectedIconColor = SistaTheme.colors.primary,
+                    selectedTextColor = SistaTheme.colors.primary,
+                    indicatorColor = SistaTheme.colors.primaryContainer,
                     unselectedIconColor = SistaTheme.colors.onSurfaceVariant,
                     unselectedTextColor = SistaTheme.colors.onSurfaceVariant,
                 ),
@@ -118,7 +123,13 @@ private fun EntryIcon(entry: NavEntry, selected: Boolean) {
         val unreadLabel = stringResource(R.string.core_unread_count, text)
         BadgedBox(
             badge = {
-                Badge(Modifier.semantics { contentDescription = unreadLabel }) { Text(text) }
+                Badge(
+                    containerColor = SistaTheme.colors.error,
+                    contentColor = SistaTheme.colors.onError,
+                    modifier = Modifier.semantics { contentDescription = unreadLabel },
+                ) {
+                    Text(text, style = SistaTheme.typography.labelSmall.tabular())
+                }
             },
         ) { Icon(icon, contentDescription = null) }
     } else {

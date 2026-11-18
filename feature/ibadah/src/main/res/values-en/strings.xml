@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mutabaah_title">Daily Mutabaah</string>
+    <string name="mutabaah_subtitle">Daily worship &amp; character log</string>
+    <string name="mutabaah_latest">Latest record</string>
+    <string name="mutabaah_progress">%1$d of %2$d practices</string>
+    <string name="mutabaah_tadarus">Quran reading: %1$d pages</string>
+    <string name="mutabaah_practices_header">Daily practices</string>
+    <string name="mutabaah_empty_title">No mutabaah records yet</string>
+    <string name="mutabaah_empty_body">Your teacher has not logged any daily practices yet. Records appear here once recorded by the school.</string>
+    <string name="mutabaah_error_title">Couldn\'t load mutabaah</string>
+    <string name="mutabaah_teacher_note">Teacher\'s note</string>
+    <string name="mutabaah_cat_fardhu">Obligatory</string>
+    <string name="mutabaah_cat_sunnah">Sunnah</string>
+    <string name="mutabaah_cat_adab">Character</string>
+    <string name="mutabaah_tahajud">Tahajud Prayer</string>
+    <string name="mutabaah_subuh">Subuh Congregational Prayer</string>
+    <string name="mutabaah_dhuha">Dhuha Prayer</string>
+    <string name="mutabaah_dzuhur">Dzuhur Congregational Prayer</string>
+    <string name="mutabaah_ashar">Ashar Congregational Prayer</string>
+    <string name="mutabaah_maghrib">Maghrib Congregational Prayer</string>
+    <string name="mutabaah_isya">Isya Congregational Prayer</string>
+    <string name="mutabaah_puasa">Sunnah Fasting</string>
+    <string name="mutabaah_sedekah">Charity (Sedekah)</string>
+    <string name="mutabaah_dzikir_pagi">Morning Dhikr</string>
+    <string name="mutabaah_dzikir_sore">Evening Dhikr</string>
+</resources>

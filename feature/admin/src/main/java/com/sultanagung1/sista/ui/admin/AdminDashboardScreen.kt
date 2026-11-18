@@ -67,6 +67,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.core.util.DateUtils
 import com.sultanagung1.sista.data.model.PendingApprovalItem
 import com.sultanagung1.sista.data.model.SchoolKpiSummary
@@ -384,19 +385,19 @@ private fun SchoolFigures(kpi: SchoolKpiSummary?, error: String?) {
                                 if (index > 0) HorizontalDivider(color = SistaTheme.colors.outlineVariant)
                                 Column(Modifier.padding(vertical = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(row.academicYear, style = SistaTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                                        Text("${decimal(row.paidRatioPercent)}%", style = SistaTheme.typography.titleSmall)
+                                        Text(row.academicYear, style = SistaTheme.typography.bodyLarge.tabular(), modifier = Modifier.weight(1f))
+                                        Text("${decimal(row.paidRatioPercent)}%", style = SistaTheme.typography.titleSmall.tabular())
                                     }
                                     LinearProgressIndicator(
                                         progress = { (row.paidRatioPercent / 100).toFloat().coerceIn(0f, 1f) },
-                                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(SistaTheme.shapes.small),
+                                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(SistaTheme.shapes.extraSmall),
                                         color = SistaTheme.colors.primary,
-                                        trackColor = SistaTheme.colors.surfaceVariant,
+                                        trackColor = SistaTheme.colors.surfaceContainerHigh,
                                         drawStopIndicator = {},
                                     )
                                     Text(
                                         "${thousands(row.paidBillings)} dari ${thousands(row.totalBillings)} tagihan lunas",
-                                        style = SistaTheme.typography.bodySmall,
+                                        style = SistaTheme.typography.bodySmall.tabular(),
                                         color = SistaTheme.colors.onSurfaceVariant,
                                     )
                                 }

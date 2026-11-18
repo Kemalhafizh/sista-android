@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Inbox
@@ -84,12 +84,13 @@ private fun MessageState(
     ) {
         Box(
             Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(SistaTheme.colors.surfaceContainerHigh),
+                .size(64.dp)
+                .clip(SistaTheme.shapes.large)
+                .background(SistaTheme.colors.surfaceContainerLowest)
+                .border(1.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.large),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant, modifier = Modifier.size(32.dp))
+            Icon(icon, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant, modifier = Modifier.size(28.dp))
         }
         Spacer(Modifier.height(Spacing.lg))
         Text(title, style = SistaTheme.typography.titleMedium, color = SistaTheme.colors.onSurface, textAlign = TextAlign.Center)

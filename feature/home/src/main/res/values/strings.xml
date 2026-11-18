@@ -32,4 +32,11 @@
     <string name="lesson_ongoing">Berlangsung</string>
     <string name="lesson_next">Berikutnya</string>
     <string name="lesson_done">Selesai</string>
+    <string name="home_prayer_times">Jadwal Sholat</string>
+    <string name="home_prayer_next">Berikutnya: %1$s %2$s</string>
+    <string name="prayer_subuh">Subuh</string>
+    <string name="prayer_dzuhur">Dzuhur</string>
+    <string name="prayer_ashar">Ashar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isya</string>
 </resources>

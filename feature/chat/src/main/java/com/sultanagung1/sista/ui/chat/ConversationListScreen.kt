@@ -1,53 +1,101 @@
-/**
- * Overhauled Percakapan & Konsultasi Ortu ↔ Guru Screen.
- * Modern messaging portal: Slate50 off-white canvas, flat 0dp cards, 0.5dp hairline borders,
- * WCAG 2.2 AA typography, Emerald600 accents, and tactile haptic interactions.
- */
 package com.sultanagung1.sista.ui.chat
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.automirrored.outlined.Chat
+import androidx.compose.material.icons.outlined.AddComment
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Forum
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.sultanagung1.sista.core.accessibility.sulaoneInteractiveTouchTarget
-import com.sultanagung1.sista.core.designsystem.*
 import com.sultanagung1.sista.core.haptics.rememberHapticFeedbackHelper
-import com.sultanagung1.sista.core.motion.springPressable
+import com.sultanagung1.sista.core.ui.R as CoreUiR
+import com.sultanagung1.sista.core.ui.component.Avatar
+import com.sultanagung1.sista.core.ui.component.ButtonVariant
+import com.sultanagung1.sista.core.ui.component.CardVariant
+import com.sultanagung1.sista.core.ui.component.EmptyState
+import com.sultanagung1.sista.core.ui.component.ErrorState
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
+import com.sultanagung1.sista.core.ui.component.InlineBanner
+import com.sultanagung1.sista.core.ui.component.SistaButton
+import com.sultanagung1.sista.core.ui.component.SistaCard
+import com.sultanagung1.sista.core.ui.component.SistaTextField
+import com.sultanagung1.sista.core.ui.component.SistaTopBar
+import com.sultanagung1.sista.core.ui.component.SkeletonList
+import com.sultanagung1.sista.core.ui.theme.ShellTheme
+import com.sultanagung1.sista.core.ui.theme.SistaTheme
+import com.sultanagung1.sista.core.ui.theme.Spacing
+import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.ConversationItem
 import com.sultanagung1.sista.data.model.ParentChildItem
 import com.sultanagung1.sista.data.model.TeacherDirectoryItem
+import com.sultanagung1.sista.feature.chat.R
+
+enum class ConversationCategory(@param:StringRes val labelRes: Int) {
+    ALL(R.string.chat_cat_all),
+    HOMEROOM(R.string.chat_cat_homeroom),
+    COUNSELING(R.string.chat_cat_counseling),
+    ISLAMIC(R.string.chat_cat_islamic),
+    ADMINISTRATION(R.string.chat_cat_admin),
+}
 
 @Composable
 fun ConversationListScreen(
     viewModel: ChatViewModel,
     onNavigateToChatRoom: (String) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val isDark = isSystemInDarkTheme()
     val haptics = rememberHapticFeedbackHelper()
-
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf("Semua") }
     var showNewConsultationDialog by remember { mutableStateOf(false) }
 
     // A new consultation's ConversationItem only gets a real (numeric-backed)
@@ -67,216 +115,23 @@ fun ConversationListScreen(
         }
     }
 
-    val categories = listOf("Semua", "Wali Kelas", "Guru BK", "Tahfidz & PAI", "Tata Usaha")
-    val borderColor = if (isDark) Slate800 else Slate200
-    val cardBg = if (isDark) MaterialTheme.colorScheme.surface else Color.White
-
-    val filteredConversations = remember(uiState.conversations, searchQuery, selectedCategory) {
-        uiState.conversations.filter { item ->
-            val matchesQuery = searchQuery.isBlank() ||
-                    item.recipientName.contains(searchQuery, ignoreCase = true) ||
-                    item.recipientRole.contains(searchQuery, ignoreCase = true)
-
-            val matchesCategory = when (selectedCategory) {
-                "Wali Kelas" -> item.recipientRole.contains("Wali Kelas", ignoreCase = true)
-                "Guru BK" -> item.recipientRole.contains("BK", ignoreCase = true) || item.recipientRole.contains("Konseling", ignoreCase = true)
-                "Tahfidz & PAI" -> item.recipientRole.contains("Tahfidz", ignoreCase = true) || item.recipientRole.contains("Tahsin", ignoreCase = true) || item.recipientRole.contains("Arab", ignoreCase = true)
-                "Tata Usaha" -> item.recipientRole.contains("Tata Usaha", ignoreCase = true) || item.recipientRole.contains("Keuangan", ignoreCase = true)
-                else -> true
-            }
-
-            matchesQuery && matchesCategory
-        }
-    }
-
-    // the list scrolls under a see-through top bar; the hairline
-    // appears once content is actually passing beneath it.
-    val listState = rememberLazyListState()
-    val listScrolled by remember {
-        derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0 }
-    }
-
-    Scaffold(
-        topBar = {
-            SulaoneTopBar(
-                title = "Pesan & Konsultasi Ortu ↔ Guru",
-                subtitle = "SMA Islam Sultan Agung 1 Semarang",
-                onNavigateBack = onNavigateBack,
-                translucent = true,
-                showDivider = listScrolled
-            )
+    ConversationListContent(
+        conversations = uiState.conversations,
+        isLoading = uiState.isLoading,
+        isParentRole = uiState.isParentRole,
+        errorMessage = uiState.errorMessage,
+        onRetry = viewModel::loadConversations,
+        onOpenConversation = { conv ->
+            haptics.tapLight()
+            viewModel.openConversation(conv.id)
+            onNavigateToChatRoom(conv.id)
         },
-        floatingActionButton = {
-            // Starting a new consultation means picking a teacher AND a
-            // child — the child list only exists for a parent (parent/children
-            // is role:parent only), so a teacher/BK can only reply to threads
-            // a parent already started, not begin one.
-            if (uiState.isParentRole) {
-                ExtendedFloatingActionButton(
-                    onClick = {
-                        haptics.tapMedium()
-                        showNewConsultationDialog = true
-                    },
-                    containerColor = Emerald600,
-                    contentColor = Color.White,
-                    shape = RoundedCornerShape(16.dp),
-                    elevation = FloatingActionButtonDefaults.elevation(0.dp),
-                    icon = { Icon(Icons.Default.AddComment, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                    text = { Text("Konsultasi Baru", fontWeight = FontWeight.Bold, fontSize = 13.sp) }
-                )
-            }
-        }
-    ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(if (isDark) MaterialTheme.colorScheme.background else Slate50)
-                .padding(bottom = paddingValues.calculateBottomPadding())
-        ) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(top = paddingValues.calculateTopPadding(), bottom = 88.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                // 1. Search Bar & Category Filter Pills
-                item {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 10.dp)
-                    ) {
-                        OutlinedTextField(
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            placeholder = {
-                                Text(
-                                    "Cari Wali Kelas, Guru BK, Pembina Tahfidz...",
-                                    fontSize = 13.sp,
-                                    color = if (isDark) Slate500 else Slate400
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.Search,
-                                    contentDescription = null,
-                                    tint = if (isDark) Slate400 else Slate500
-                                )
-                            },
-                            trailingIcon = {
-                                if (searchQuery.isNotBlank()) {
-                                    IconButton(
-                                        onClick = { searchQuery = "" },
-                                        modifier = Modifier.size(24.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Clear,
-                                            contentDescription = "Hapus",
-                                            tint = if (isDark) Slate400 else Slate500
-                                        )
-                                    }
-                                }
-                            },
-                            singleLine = true,
-                            shape = RoundedCornerShape(14.dp),
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Emerald600,
-                                unfocusedBorderColor = borderColor,
-                                focusedContainerColor = cardBg,
-                                unfocusedContainerColor = cardBg
-                            )
-                        )
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        // Category Pills
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            items(categories) { cat ->
-                                val isSelected = selectedCategory == cat
-                                Box(
-                                    modifier = Modifier
-                                        .heightIn(min = 40.dp)
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(if (isSelected) Emerald600 else cardBg)
-                                        .border(
-                                            width = 0.5.dp,
-                                            color = if (isSelected) Emerald600 else borderColor,
-                                            shape = RoundedCornerShape(20.dp)
-                                        )
-                                        .springPressable {
-                                            haptics.tapLight()
-                                            selectedCategory = cat
-                                        }
-                                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = cat,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isSelected) Color.White else if (isDark) Slate300 else Slate700
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // 2. Count Header
-                item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "Daftar Percakapan Terbuka",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isDark) Slate100 else Slate900
-                        )
-                        Text(
-                            text = "${filteredConversations.size} Kontak",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (isDark) Slate400 else Slate500
-                        )
-                    }
-                }
-
-                // 3. Conversation Items or Empty State
-                if (filteredConversations.isEmpty()) {
-                    item {
-                        SulaoneEmptyState(
-                            icon = Icons.Default.ChatBubbleOutline,
-                            title = "Belum Ada Percakapan",
-                            description = "Percakapan dengan dewan guru atau konselor BK akan muncul di sini. Klik 'Konsultasi Baru' untuk memulai."
-                        )
-                    }
-                } else {
-                    items(filteredConversations, key = { it.id }) { conv ->
-                        ConversationCard(
-                            item = conv,
-                            isDark = isDark,
-                            borderColor = borderColor,
-                            cardBg = cardBg,
-                            onClick = {
-                                haptics.tapLight()
-                                viewModel.openConversation(conv.id)
-                                onNavigateToChatRoom(conv.id)
-                            }
-                        )
-                    }
-                }
-            }
-        }
-    }
+        onNewConsultation = {
+            haptics.tapMedium()
+            showNewConsultationDialog = true
+        },
+        onNavigateBack = onNavigateBack,
+    )
 
     if (showNewConsultationDialog) {
         LaunchedEffect(Unit) {
@@ -284,9 +139,6 @@ fun ConversationListScreen(
             viewModel.loadChildrenForConsultation()
         }
         NewConsultationModal(
-            isDark = isDark,
-            borderColor = borderColor,
-            cardBg = cardBg,
             teachers = uiState.availableTeachers,
             isLoadingTeachers = uiState.isLoadingTeachers,
             children = uiState.availableChildren,
@@ -298,124 +150,326 @@ fun ConversationListScreen(
                 viewModel.startConsultationWith(teacher, child)
                 viewModel.sendMessage(initialMessage)
                 showNewConsultationDialog = false
-            }
+            },
         )
+    }
+}
+
+/** Stateless conversation list for previews and screenshot tests. */
+@Composable
+fun ConversationListContent(
+    conversations: List<ConversationItem>,
+    isLoading: Boolean,
+    isParentRole: Boolean,
+    errorMessage: String?,
+    onRetry: () -> Unit,
+    onOpenConversation: (ConversationItem) -> Unit,
+    onNewConsultation: () -> Unit,
+    onNavigateBack: (() -> Unit)? = null,
+    initialSearchQuery: String = "",
+    initialCategory: ConversationCategory = ConversationCategory.ALL,
+) {
+    var searchQuery by rememberSaveable { mutableStateOf(initialSearchQuery) }
+    var selectedCategory by rememberSaveable { mutableStateOf(initialCategory) }
+
+    val filteredConversations = remember(conversations, searchQuery, selectedCategory) {
+        conversations.filter { item ->
+            val matchesQuery = searchQuery.isBlank() ||
+                item.recipientName.contains(searchQuery, ignoreCase = true) ||
+                item.recipientRole.contains(searchQuery, ignoreCase = true)
+
+            val matchesCategory = when (selectedCategory) {
+                ConversationCategory.HOMEROOM ->
+                    item.recipientRole.contains("Wali Kelas", ignoreCase = true)
+                ConversationCategory.COUNSELING ->
+                    item.recipientRole.contains("BK", ignoreCase = true) ||
+                        item.recipientRole.contains("Konseling", ignoreCase = true)
+                ConversationCategory.ISLAMIC ->
+                    item.recipientRole.contains("Tahfidz", ignoreCase = true) ||
+                        item.recipientRole.contains("Tahsin", ignoreCase = true) ||
+                        item.recipientRole.contains("Arab", ignoreCase = true)
+                ConversationCategory.ADMINISTRATION ->
+                    item.recipientRole.contains("Tata Usaha", ignoreCase = true) ||
+                        item.recipientRole.contains("Keuangan", ignoreCase = true)
+                ConversationCategory.ALL -> true
+            }
+
+            matchesQuery && matchesCategory
+        }
+    }
+
+    // The list scrolls beneath a translucent top bar; its divider appears once scrolled.
+    val listState = rememberLazyListState()
+    val listScrolled by remember {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+        }
+    }
+
+    ShellTheme {
+        Scaffold(
+            topBar = {
+                SistaTopBar(
+                    title = stringResource(R.string.chat_list_title),
+                    subtitle = stringResource(R.string.chat_list_subtitle),
+                    onBack = onNavigateBack,
+                    translucent = true,
+                    showDivider = listScrolled,
+                )
+            },
+            floatingActionButton = {
+                // Starting a new consultation picks both a teacher and a child
+                // (parent/children is parent-only), so teachers/counsellors only
+                // reply to existing threads.
+                if (isParentRole) {
+                    ExtendedFloatingActionButton(
+                        onClick = onNewConsultation,
+                        containerColor = SistaTheme.colors.primary,
+                        contentColor = SistaTheme.colors.onPrimary,
+                        shape = SistaTheme.shapes.large,
+                        elevation = FloatingActionButtonDefaults.elevation(0.dp),
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Outlined.AddComment,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
+                        text = {
+                            Text(
+                                text = stringResource(R.string.chat_new_consultation),
+                                style = SistaTheme.typography.labelLarge,
+                            )
+                        },
+                    )
+                }
+            },
+            containerColor = SistaTheme.colors.background,
+        ) { paddingValues ->
+            val categoryLabels = ConversationCategory.entries.associateWith { stringResource(it.labelRes) }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(bottom = paddingValues.calculateBottomPadding()),
+            ) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = Spacing.screen,
+                        end = Spacing.screen,
+                        top = paddingValues.calculateTopPadding() + Spacing.sm,
+                        bottom = 88.dp,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                ) {
+                    if (errorMessage != null && conversations.isNotEmpty()) {
+                        item(key = "error_banner") {
+                            InlineBanner(
+                                message = errorMessage,
+                                tone = StatusTone.Warning,
+                                actionLabel = stringResource(CoreUiR.string.core_reload),
+                                onAction = onRetry,
+                            )
+                        }
+                    }
+
+                    item(key = "filters") {
+                        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            SistaTextField(
+                                value = searchQuery,
+                                onValueChange = { searchQuery = it },
+                                label = stringResource(R.string.chat_search_label),
+                                placeholder = stringResource(R.string.chat_search_placeholder),
+                                leadingIcon = Icons.Outlined.Search,
+                                trailingIcon = if (searchQuery.isNotBlank()) {
+                                    {
+                                        IconButton(onClick = { searchQuery = "" }) {
+                                            Icon(
+                                                imageVector = Icons.Outlined.Close,
+                                                contentDescription = stringResource(R.string.chat_clear_search),
+                                            )
+                                        }
+                                    }
+                                } else null,
+                            )
+
+                            FilterChipFlowRow(
+                                options = ConversationCategory.entries,
+                                selected = selectedCategory,
+                                onSelect = { selectedCategory = it },
+                                label = { categoryLabels.getValue(it) },
+                                contentPadding = PaddingValues(0.dp),
+                            )
+                        }
+                    }
+
+                    when {
+                        conversations.isEmpty() && isLoading -> {
+                            item(key = "loading") {
+                                SkeletonList(rows = 5)
+                            }
+                        }
+
+                        conversations.isEmpty() && errorMessage != null -> {
+                            item(key = "error") {
+                                ErrorState(
+                                    title = stringResource(R.string.chat_error_title),
+                                    body = errorMessage,
+                                    onRetry = onRetry,
+                                )
+                            }
+                        }
+
+                        conversations.isEmpty() -> {
+                            item(key = "empty") {
+                                EmptyState(
+                                    title = stringResource(R.string.chat_empty_title),
+                                    body = stringResource(
+                                        if (isParentRole) R.string.chat_empty_body_parent
+                                        else R.string.chat_empty_body_teacher,
+                                    ),
+                                    icon = Icons.AutoMirrored.Outlined.Chat,
+                                )
+                            }
+                        }
+
+                        else -> {
+                            item(key = "count_header") {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = Spacing.xs),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.chat_section_open),
+                                        style = SistaTheme.typography.titleMedium,
+                                        color = SistaTheme.colors.onSurface,
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.chat_contact_count, filteredConversations.size),
+                                        style = SistaTheme.typography.labelMedium.tabular(),
+                                        color = SistaTheme.colors.onSurfaceVariant,
+                                    )
+                                }
+                            }
+
+                            if (filteredConversations.isEmpty()) {
+                                item(key = "no_match") {
+                                    EmptyState(
+                                        title = stringResource(R.string.chat_no_match_title),
+                                        body = stringResource(R.string.chat_no_match_body),
+                                        icon = Icons.Outlined.SearchOff,
+                                    )
+                                }
+                            } else {
+                                items(filteredConversations, key = { it.id }) { conv ->
+                                    ConversationCard(
+                                        item = conv,
+                                        onClick = { onOpenConversation(conv) },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
 @Composable
 private fun ConversationCard(
     item: ConversationItem,
-    isDark: Boolean,
-    borderColor: Color,
-    cardBg: Color,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .springPressable { onClick() },
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = cardBg),
-        elevation = CardDefaults.cardElevation(0.dp),
-        border = androidx.compose.foundation.BorderStroke(0.5.dp, borderColor)
+    val hasUnread = item.unreadCount > 0
+    SistaCard(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onClick,
+        contentPadding = PaddingValues(Spacing.md),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
-            // Avatar with Online indicator
             Box(contentAlignment = Alignment.BottomEnd) {
-                Box(
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(CircleShape)
-                        .background(if (isDark) Emerald900.copy(alpha = 0.4f) else Emerald50),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = item.recipientName.split(" ").take(2).mapNotNull { it.firstOrNull()?.uppercase() }.joinToString(""),
-                        color = Emerald700,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
-                    )
-                }
-
+                Avatar(name = item.recipientName, size = 48.dp)
                 if (item.isOnline) {
                     Box(
                         modifier = Modifier
-                            .size(14.dp)
+                            .size(13.dp)
                             .clip(CircleShape)
-                            .background(Emerald600)
-                            .border(2.dp, cardBg, CircleShape)
+                            .background(SistaTheme.colors.primary)
+                            .border(2.dp, SistaTheme.colors.surfaceContainerLowest, CircleShape),
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.width(14.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = item.recipientName,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDark) Slate100 else Slate900,
+                        style = SistaTheme.typography.titleSmall.copy(
+                            fontWeight = if (hasUnread) FontWeight.SemiBold else FontWeight.Medium,
+                        ),
+                        color = SistaTheme.colors.onSurface,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
+                    Spacer(modifier = Modifier.width(Spacing.sm))
                     Text(
                         text = item.lastMessageTime,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (isDark) Slate400 else Slate500,
-                        fontSize = 11.sp
+                        style = SistaTheme.typography.labelSmall.tabular(),
+                        color = if (hasUnread) SistaTheme.colors.primary else SistaTheme.colors.onSurfaceVariant,
                     )
                 }
 
-                Spacer(modifier = Modifier.height(2.dp))
-
                 Text(
                     text = item.recipientRole,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Emerald600,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 11.sp
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = item.lastMessage,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (isDark) Slate400 else Slate600,
-                    fontSize = 12.sp,
+                    style = SistaTheme.typography.labelMedium,
+                    color = SistaTheme.colors.primary,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
-            }
 
-            if (item.unreadCount > 0) {
-                Spacer(modifier = Modifier.width(8.dp))
-                Box(
-                    modifier = Modifier
-                        .size(22.dp)
-                        .clip(CircleShape)
-                        .background(Emerald600),
-                    contentAlignment = Alignment.Center
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                 ) {
                     Text(
-                        text = item.unreadCount.toString(),
-                        color = Color.White,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
+                        text = item.lastMessage,
+                        style = SistaTheme.typography.bodySmall,
+                        color = if (hasUnread) SistaTheme.colors.onSurface else SistaTheme.colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
+                    if (hasUnread) {
+                        Surface(
+                            shape = CircleShape,
+                            color = SistaTheme.colors.primary,
+                            contentColor = SistaTheme.colors.onPrimary,
+                        ) {
+                            Text(
+                                text = item.unreadCount.toString(),
+                                style = SistaTheme.typography.labelSmall.tabular(),
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -424,181 +478,181 @@ private fun ConversationCard(
 
 @Composable
 private fun NewConsultationModal(
-    isDark: Boolean,
-    borderColor: Color,
-    cardBg: Color,
     teachers: List<TeacherDirectoryItem>,
     isLoadingTeachers: Boolean,
     children: List<ParentChildItem>,
     isLoadingChildren: Boolean,
     onDismiss: () -> Unit,
-    onStartConsultation: (TeacherDirectoryItem, ParentChildItem, String) -> Unit
+    onStartConsultation: (TeacherDirectoryItem, ParentChildItem, String) -> Unit,
 ) {
     val haptics = rememberHapticFeedbackHelper()
-
+    val defaultMessage = stringResource(R.string.chat_modal_default_message)
     var selectedTeacher by remember(teachers) { mutableStateOf(teachers.firstOrNull()) }
     var selectedChild by remember(children) { mutableStateOf(children.firstOrNull()) }
-    var messageText by remember { mutableStateOf("Assalamu'alaikum Warahmatullahi Wabarakatuh Ustadz, mohon izin berkonsultasi mengenai ananda.") }
+    var messageText by remember { mutableStateOf(defaultMessage) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(20.dp),
-        containerColor = cardBg,
-        title = {
-            Text(
-                text = "💬 Konsultasi Baru Ortu ↔ Guru",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (isDark) Slate100 else Slate900
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = "Pilih Dewan Guru / Pendidik:",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isDark) Slate300 else Slate700
+    ShellTheme {
+        AlertDialog(
+            onDismissRequest = onDismiss,
+            shape = SistaTheme.shapes.extraLarge,
+            containerColor = SistaTheme.colors.surfaceContainerLowest,
+            icon = {
+                Icon(
+                    imageVector = Icons.Outlined.Forum,
+                    contentDescription = null,
+                    tint = SistaTheme.colors.primary,
                 )
-
-                when {
-                    isLoadingTeachers -> Box(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                        contentAlignment = Alignment.Center
-                    ) { CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Emerald600) }
-
-                    teachers.isEmpty() -> Text(
-                        text = "Gagal memuat daftar guru. Coba lagi nanti.",
-                        fontSize = 12.sp,
-                        color = if (isDark) Slate400 else Slate500
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.chat_modal_title),
+                    style = SistaTheme.typography.titleMedium,
+                    color = SistaTheme.colors.onSurface,
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                ) {
+                    Text(
+                        text = stringResource(R.string.chat_modal_pick_teacher),
+                        style = SistaTheme.typography.labelLarge,
+                        color = SistaTheme.colors.onSurfaceVariant,
                     )
 
-                    else -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        teachers.take(6).forEach { teacher ->
-                            val isSelected = selectedTeacher?.id == teacher.id
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (isSelected) {
-                                    if (isDark) Emerald900.copy(alpha = 0.4f) else Emerald50
-                                } else {
-                                    if (isDark) Slate850 else Slate100
-                                },
-                                border = androidx.compose.foundation.BorderStroke(
-                                    0.5.dp,
-                                    if (isSelected) Emerald600 else borderColor
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable {
+                    when {
+                        isLoadingTeachers -> Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = Spacing.md),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                color = SistaTheme.colors.primary,
+                            )
+                        }
+
+                        teachers.isEmpty() -> Text(
+                            text = stringResource(R.string.chat_modal_teachers_empty),
+                            style = SistaTheme.typography.bodySmall,
+                            color = SistaTheme.colors.onSurfaceVariant,
+                        )
+
+                        else -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            teachers.take(6).forEach { teacher ->
+                                val isSelected = selectedTeacher?.id == teacher.id
+                                SistaCard(
+                                    variant = if (isSelected) CardVariant.Highlighted else CardVariant.Outlined,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp),
+                                    onClick = {
                                         haptics.tapLight()
                                         selectedTeacher = teacher
+                                    },
+                                    contentPadding = PaddingValues(horizontal = Spacing.md, vertical = Spacing.sm),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                                    ) {
+                                        Icon(
+                                            imageVector = if (isSelected) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                                            contentDescription = null,
+                                            tint = if (isSelected) SistaTheme.colors.primary else SistaTheme.colors.onSurfaceVariant,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = teacher.name,
+                                                style = SistaTheme.typography.titleSmall,
+                                                color = SistaTheme.colors.onSurface,
+                                            )
+                                            Text(
+                                                text = teacher.subject,
+                                                style = SistaTheme.typography.bodySmall,
+                                                color = if (isSelected) SistaTheme.colors.onPrimaryContainer else SistaTheme.colors.onSurfaceVariant,
+                                            )
+                                        }
                                     }
-                            ) {
-                                Column(modifier = Modifier.padding(10.dp)) {
-                                    Text(
-                                        text = teacher.name,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (isDark) Slate100 else Slate900
-                                    )
-                                    Text(
-                                        text = teacher.subject,
-                                        fontSize = 11.sp,
-                                        color = if (isSelected) Emerald600 else if (isDark) Slate400 else Slate500
-                                    )
                                 }
                             }
                         }
                     }
-                }
 
-                Text(
-                    text = "Konsultasi Mengenai Ananda:",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isDark) Slate300 else Slate700
-                )
-
-                when {
-                    isLoadingChildren -> Box(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) { CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Emerald600) }
-
-                    children.isEmpty() -> Text(
-                        text = "Gagal memuat data anak. Coba lagi nanti.",
-                        fontSize = 12.sp,
-                        color = if (isDark) Slate400 else Slate500
+                    Text(
+                        text = stringResource(R.string.chat_modal_pick_child),
+                        style = SistaTheme.typography.labelLarge,
+                        color = SistaTheme.colors.onSurfaceVariant,
                     )
 
-                    else -> LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(children, key = { it.uuid }) { child ->
-                            val isSelected = selectedChild?.uuid == child.uuid
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (isSelected) {
-                                    if (isDark) Emerald900.copy(alpha = 0.4f) else Emerald50
-                                } else {
-                                    if (isDark) Slate850 else Slate100
-                                },
-                                border = androidx.compose.foundation.BorderStroke(
-                                    0.5.dp,
-                                    if (isSelected) Emerald600 else borderColor
-                                ),
-                                modifier = Modifier.clickable {
-                                    haptics.tapLight()
-                                    selectedChild = child
-                                }
-                            ) {
-                                Text(
-                                    text = "${child.name}${child.classroom?.let { " ($it)" } ?: ""}",
-                                    fontSize = 11.sp,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) Emerald600 else if (isDark) Slate300 else Slate700,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
-                                )
-                            }
+                    when {
+                        isLoadingChildren -> Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = Spacing.sm),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                color = SistaTheme.colors.primary,
+                            )
                         }
-                    }
-                }
 
-                OutlinedTextField(
-                    value = messageText,
-                    onValueChange = { messageText = it },
-                    label = { Text("Pesan Pembuka", fontSize = 11.sp) },
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = 3,
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Emerald600,
-                        unfocusedBorderColor = borderColor
-                    )
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val teacher = selectedTeacher
-                    val child = selectedChild
-                    if (messageText.isNotBlank() && teacher != null && child != null) {
-                        onStartConsultation(teacher, child, messageText)
+                        children.isEmpty() -> Text(
+                            text = stringResource(R.string.chat_modal_children_empty),
+                            style = SistaTheme.typography.bodySmall,
+                            color = SistaTheme.colors.onSurfaceVariant,
+                        )
+
+                        else -> FilterChipFlowRow(
+                            options = children,
+                            selected = selectedChild,
+                            onSelect = { child ->
+                                haptics.tapLight()
+                                selectedChild = child
+                            },
+                            label = { child ->
+                                listOfNotNull(child.name, child.classroom).joinToString(" · ")
+                            },
+                            contentPadding = PaddingValues(0.dp),
+                        )
                     }
-                },
-                enabled = selectedTeacher != null && selectedChild != null && messageText.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(containerColor = Emerald600),
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text("Mulai Chat", fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Batal", color = if (isDark) Slate400 else Slate500)
-            }
-        }
-    )
+
+                    SistaTextField(
+                        value = messageText,
+                        onValueChange = { messageText = it },
+                        label = stringResource(R.string.chat_modal_message_label),
+                        singleLine = false,
+                        minLines = 2,
+                    )
+                }
+            },
+            confirmButton = {
+                SistaButton(
+                    text = stringResource(R.string.chat_modal_start),
+                    onClick = {
+                        val teacher = selectedTeacher
+                        val child = selectedChild
+                        if (messageText.isNotBlank() && teacher != null && child != null) {
+                            onStartConsultation(teacher, child, messageText)
+                        }
+                    },
+                    enabled = selectedTeacher != null && selectedChild != null && messageText.isNotBlank(),
+                )
+            },
+            dismissButton = {
+                SistaButton(
+                    text = stringResource(R.string.chat_modal_cancel),
+                    onClick = onDismiss,
+                    variant = ButtonVariant.Text,
+                )
+            },
+        )
+    }
 }

@@ -4,11 +4,14 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.res.stringResource
 import com.sultanagung1.sista.core.ui.R
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -19,6 +22,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 
@@ -49,6 +54,7 @@ fun SistaTextField(
     helperText: String? = null,
     errorText: String? = null,
     leadingIcon: ImageVector? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
     isPassword: Boolean = false,
     enabled: Boolean = true,
     singleLine: Boolean = true,
@@ -77,7 +83,7 @@ fun SistaTextField(
                     )
                 }
             }
-        } else null,
+        } else trailingIcon,
         supportingText = (errorText ?: helperText)?.let { { Text(it) } },
         isError = isError,
         singleLine = singleLine,
@@ -87,8 +93,17 @@ fun SistaTextField(
             KeyboardOptions(keyboardType = KeyboardType.Password)
         } else keyboardOptions,
         keyboardActions = keyboardActions,
-        shape = SistaTheme.shapes.medium,
+        shape = SistaTheme.shapes.small,
         textStyle = SistaTheme.typography.bodyLarge,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = SistaTheme.colors.surfaceContainerLowest,
+            unfocusedContainerColor = SistaTheme.colors.surfaceContainerLowest,
+            disabledContainerColor = SistaTheme.colors.surfaceContainerLow,
+            errorContainerColor = SistaTheme.colors.surfaceContainerLowest,
+            unfocusedBorderColor = SistaTheme.colors.outlineVariant,
+            focusedBorderColor = SistaTheme.colors.primary,
+            errorBorderColor = SistaTheme.colors.error,
+        ),
     )
 }
 
@@ -110,16 +125,67 @@ fun <T> FilterChipRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         options.forEach { option ->
-            FilterChip(
+            SistaFilterChip(
                 selected = option == selected,
                 onClick = { onSelect(option) },
-                label = { Text(label(option), style = SistaTheme.typography.labelLarge) },
-                shape = SistaTheme.shapes.small,
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = SistaTheme.colors.primaryContainer,
-                    selectedLabelColor = SistaTheme.colors.onPrimaryContainer,
-                ),
+                text = label(option),
             )
         }
     }
+}
+
+/** Multi-line wrapping single-choice filter so chip labels never clip at screen edges. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun <T> FilterChipFlowRow(
+    options: List<T>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    label: (T) -> String,
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.screen),
+) {
+    FlowRow(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(contentPadding),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(0.dp),
+    ) {
+        options.forEach { option ->
+            SistaFilterChip(
+                selected = option == selected,
+                onClick = { onSelect(option) },
+                text = label(option),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SistaFilterChip(
+    selected: Boolean,
+    onClick: () -> Unit,
+    text: String,
+) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(text, style = SistaTheme.typography.labelLarge) },
+        shape = RoundedCornerShape(8.dp),
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = SistaTheme.colors.surfaceContainerLowest,
+            labelColor = SistaTheme.colors.onSurfaceVariant,
+            selectedContainerColor = SistaTheme.colors.primaryContainer,
+            selectedLabelColor = SistaTheme.colors.onPrimaryContainer,
+        ),
+        border = FilterChipDefaults.filterChipBorder(
+            enabled = true,
+            selected = selected,
+            borderColor = SistaTheme.colors.outlineVariant,
+            selectedBorderColor = SistaTheme.colors.primary.copy(alpha = 0.45f),
+            borderWidth = 1.dp,
+            selectedBorderWidth = 1.dp,
+        ),
+    )
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mutabaah_title">المتابعة اليومية</string>
+    <string name="mutabaah_subtitle">سجل العبادات والأخلاق اليومية</string>
+    <string name="mutabaah_latest">آخر سجل</string>
+    <string name="mutabaah_progress">%1$d من %2$d عبادة</string>
+    <string name="mutabaah_tadarus">تلاوة القرآن %1$d صفحة</string>
+    <string name="mutabaah_practices_header">قائمة العبادات</string>
+    <string name="mutabaah_empty_title">لا توجد سجلات متابعة بعد</string>
+    <string name="mutabaah_empty_body">لم يسجل المعلم عباداتك اليومية بعد. ستظهر السجلات هنا فور تسجيلها من المدرسة.</string>
+    <string name="mutabaah_error_title">تعذر تحميل المتابعة</string>
+    <string name="mutabaah_teacher_note">ملاحظة المعلم</string>
+    <string name="mutabaah_cat_fardhu">فرض</string>
+    <string name="mutabaah_cat_sunnah">سنّة</string>
+    <string name="mutabaah_cat_adab">أدب</string>
+    <string name="mutabaah_tahajud">صلاة التهجد</string>
+    <string name="mutabaah_subuh">صلاة الفجر جماعة</string>
+    <string name="mutabaah_dhuha">صلاة الضحى</string>
+    <string name="mutabaah_dzuhur">صلاة الظهر جماعة</string>
+    <string name="mutabaah_ashar">صلاة العصر جماعة</string>
+    <string name="mutabaah_maghrib">صلاة المغرب جماعة</string>
+    <string name="mutabaah_isya">صلاة العشاء جماعة</string>
+    <string name="mutabaah_puasa">صيام التطوع</string>
+    <string name="mutabaah_sedekah">الصدقة</string>
+    <string name="mutabaah_dzikir_pagi">أذكار الصباح</string>
+    <string name="mutabaah_dzikir_sore">أذكار المساء</string>
+</resources>

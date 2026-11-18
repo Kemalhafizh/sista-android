@@ -1,6 +1,8 @@
 package com.sultanagung1.sista.ui.academic
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.EventNote
@@ -27,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -39,7 +43,7 @@ import com.sultanagung1.sista.core.motion.sulaoneSharedBounds
 import com.sultanagung1.sista.core.ui.component.CardVariant
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
-import com.sultanagung1.sista.core.ui.component.FilterChipRow
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaTopBar
@@ -49,6 +53,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.core.util.DateUtils
 import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.data.model.ScheduleRules
@@ -141,13 +146,13 @@ fun ScheduleContent(
                     .fillMaxSize()
                     .padding(padding),
             ) {
-                FilterChipRow(
+                FilterChipFlowRow(
                     options = days,
                     selected = selectedDay,
                     onSelect = onSelectDay,
                     label = { day -> if (day == todayName) "${ScheduleRules.shortDay(day)} · Hari ini" else ScheduleRules.shortDay(day) },
                     modifier = Modifier
-                        .padding(vertical = Spacing.sm)
+                        .padding(vertical = Spacing.xs)
                         .testTag("schedule_day_chips"),
                 )
 
@@ -193,7 +198,7 @@ fun ScheduleContent(
                                 item {
                                     Text(
                                         if (lessons.isEmpty()) selectedDay else "$selectedDay · ${lessons.size} pelajaran",
-                                        style = SistaTheme.typography.titleMedium,
+                                        style = SistaTheme.typography.titleMedium.tabular(),
                                         color = SistaTheme.colors.onSurface,
                                         modifier = Modifier.padding(top = Spacing.xs),
                                     )
@@ -231,6 +236,12 @@ private fun LessonCard(lesson: ScheduleItem, status: LessonStatus, isNext: Boole
     val done = status == LessonStatus.DONE
     val start = ScheduleRules.displayTime(lesson.startTime)
     val end = ScheduleRules.displayTime(lesson.endTime)
+    val barColor = when {
+        ongoing -> SistaTheme.colors.primary
+        isNext -> SistaTheme.extendedColors.info
+        done -> SistaTheme.colors.outlineVariant.copy(alpha = 0.65f)
+        else -> SistaTheme.colors.outlineVariant
+    }
     SistaCard(
         variant = if (ongoing) CardVariant.Highlighted else CardVariant.Filled,
         modifier = Modifier
@@ -247,15 +258,24 @@ private fun LessonCard(lesson: ScheduleItem, status: LessonStatus, isNext: Boole
             },
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.width(56.dp)) {
-                Text(start, style = SistaTheme.typography.titleSmall)
+            Box(
+                Modifier
+                    .padding(top = 2.dp)
+                    .width(3.dp)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(barColor),
+            )
+            Spacer(Modifier.width(Spacing.sm))
+            Column(Modifier.width(52.dp)) {
+                Text(start, style = SistaTheme.typography.titleSmall.tabular())
                 Text(
                     end,
-                    style = SistaTheme.typography.bodySmall,
+                    style = SistaTheme.typography.bodySmall.tabular(),
                     color = if (ongoing) SistaTheme.colors.onPrimaryContainer else SistaTheme.colors.onSurfaceVariant,
                 )
             }
-            Spacer(Modifier.width(Spacing.md))
+            Spacer(Modifier.width(Spacing.sm))
             Column(Modifier.weight(1f)) {
                 Text(
                     ScheduleRules.subjectOf(lesson),

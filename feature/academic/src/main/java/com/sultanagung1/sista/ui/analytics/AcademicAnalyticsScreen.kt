@@ -34,6 +34,7 @@ import com.sultanagung1.sista.core.ui.component.StatusPill
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.SemesterTrendPoint
 import com.sultanagung1.sista.data.model.StudentAnalyticsData
 import com.sultanagung1.sista.data.model.SubjectAverage
@@ -171,7 +172,7 @@ private fun ReportCards(trends: List<SemesterTrendPoint>) {
                         trend.rankInClass?.takeIf { it > 0 }?.let {
                             Text(
                                 trend.totalStudents?.let { total -> "Peringkat $it dari $total" } ?: "Peringkat $it",
-                                style = SistaTheme.typography.bodySmall,
+                                style = SistaTheme.typography.bodySmall.tabular(),
                                 color = SistaTheme.colors.onSurfaceVariant,
                             )
                         }
@@ -179,7 +180,7 @@ private fun ReportCards(trends: List<SemesterTrendPoint>) {
                     change?.let {
                         StatusPill(text = signed(it.toDouble()), tone = if (it >= 0) StatusTone.Success else StatusTone.Warning)
                     }
-                    Text(decimal(trend.gpaScore.toDouble()), style = SistaTheme.typography.titleMedium)
+                    Text(decimal(trend.gpaScore.toDouble()), style = SistaTheme.typography.titleMedium.tabular())
                 }
             }
         }

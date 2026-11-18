@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.runtime.Composable
@@ -39,15 +38,23 @@ fun SistaCard(
             if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = border, content = body)
             else OutlinedCard(modifier, shape = shape, colors = colors, border = border, content = body)
         }
-        else -> {
+        CardVariant.Highlighted -> {
             val colors = CardDefaults.cardColors(
-                containerColor = if (variant == CardVariant.Highlighted) SistaTheme.colors.primaryContainer
-                else SistaTheme.colors.surfaceContainerLow,
-                contentColor = if (variant == CardVariant.Highlighted) SistaTheme.colors.onPrimaryContainer
-                else SistaTheme.colors.onSurface,
+                containerColor = SistaTheme.colors.primaryContainer,
+                contentColor = SistaTheme.colors.onPrimaryContainer,
             )
-            if (onClick != null) Card(onClick, modifier, shape = shape, colors = colors, content = body)
-            else Card(modifier, shape = shape, colors = colors, content = body)
+            val border = BorderStroke(1.dp, SistaTheme.colors.primary.copy(alpha = 0.28f))
+            if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = border, content = body)
+            else OutlinedCard(modifier, shape = shape, colors = colors, border = border, content = body)
+        }
+        CardVariant.Filled -> {
+            val colors = CardDefaults.cardColors(
+                containerColor = SistaTheme.colors.surfaceContainerLowest,
+                contentColor = SistaTheme.colors.onSurface,
+            )
+            val border = BorderStroke(1.dp, SistaTheme.colors.outlineVariant)
+            if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = border, content = body)
+            else OutlinedCard(modifier, shape = shape, colors = colors, border = border, content = body)
         }
     }
 }

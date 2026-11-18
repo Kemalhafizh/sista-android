@@ -23,6 +23,7 @@ import com.sultanagung1.sista.core.ui.component.IconBadge
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.core.ui.text.UiText
 import com.sultanagung1.sista.core.ui.text.displayLocale
 import com.sultanagung1.sista.core.ui.text.localDecimal
@@ -78,7 +79,7 @@ internal fun ActivityRow(event: ChildActivityEvent, nowMillis: Long, modifier: M
         Spacer(Modifier.width(Spacing.sm))
         Text(
             if (showDay) eventTimeLabel(event.timestamp, nowMillis, locale).asString() else clockOf(event.timestamp),
-            style = SistaTheme.typography.labelSmall,
+            style = SistaTheme.typography.labelSmall.tabular(),
             color = SistaTheme.colors.onSurfaceVariant,
         )
     }

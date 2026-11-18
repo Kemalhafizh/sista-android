@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.SulaonePullToRefreshBox
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
-import com.sultanagung1.sista.core.ui.component.FilterChipRow
+import com.sultanagung1.sista.core.ui.component.FilterChipFlowRow
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaTopBar
@@ -52,6 +52,7 @@ import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.GradeEntry
 import com.sultanagung1.sista.data.model.GradeRules
 
@@ -175,7 +176,7 @@ fun GradesContent(
                             }
                             if (types.size > 1) {
                                 item {
-                                    FilterChipRow(
+                                    FilterChipFlowRow(
                                         options = listOf<String?>(null) + types,
                                         selected = selectedType,
                                         onSelect = { selectedType = it },
@@ -214,12 +215,12 @@ private fun SubjectCard(subject: GradeRules.SubjectGrades) {
                 )
                 Text(
                     "${subject.entries.size} nilai",
-                    style = SistaTheme.typography.bodySmall,
+                    style = SistaTheme.typography.bodySmall.tabular(),
                     color = SistaTheme.colors.onSurfaceVariant,
                 )
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(average, style = SistaTheme.typography.headlineSmall, color = SistaTheme.colors.primary)
+                Text(average, style = SistaTheme.typography.headlineSmall.tabular(), color = SistaTheme.colors.primary)
                 Text("rata-rata", style = SistaTheme.typography.labelSmall, color = SistaTheme.colors.onSurfaceVariant)
             }
         }
@@ -254,8 +255,8 @@ private fun GradeRow(entry: GradeEntry) {
             if (description != null) {
                 Text(description, style = SistaTheme.typography.bodyMedium, color = SistaTheme.colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            Text(date, style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant)
+            Text(date, style = SistaTheme.typography.bodySmall.tabular(), color = SistaTheme.colors.onSurfaceVariant)
         }
-        Text(score, style = SistaTheme.typography.titleMedium, color = SistaTheme.colors.onSurface)
+        Text(score, style = SistaTheme.typography.titleMedium.tabular(), color = SistaTheme.colors.onSurface)
     }
 }

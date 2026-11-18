@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_list_title">الرسائل والاستشارات</string>
+    <string name="chat_list_subtitle">التواصل بين ولي الأمر والمعلم</string>
+    <string name="chat_search_label">ابحث في المحادثات</string>
+    <string name="chat_search_placeholder">مرشد الصف، الإرشاد، أو التحفيظ…</string>
+    <string name="chat_clear_search">مسح البحث</string>
+    <string name="chat_cat_all">الكل</string>
+    <string name="chat_cat_homeroom">مرشد الصف</string>
+    <string name="chat_cat_counseling">الإرشاد الطلابي</string>
+    <string name="chat_cat_islamic">التحفيظ والتربية</string>
+    <string name="chat_cat_admin">الشؤون الإدارية</string>
+    <string name="chat_section_open">المحادثات المفتوحة</string>
+    <string name="chat_contact_count">%1$d جهة اتصال</string>
+    <string name="chat_empty_title">لا توجد محادثات بعد</string>
+    <string name="chat_empty_body_parent">تظهر هنا المحادثات مع المعلمين أو المرشدين. اضغط على استشارة جديدة للبدء.</string>
+    <string name="chat_empty_body_teacher">تظهر هنا المحادثات التي يبدؤها أولياء الأمور.</string>
+    <string name="chat_no_match_title">لا توجد نتائج مطابقة</string>
+    <string name="chat_no_match_body">جرّب كلمة مفتاحية أو فئة أخرى.</string>
+    <string name="chat_error_title">تعذر تحميل المحادثات</string>
+    <string name="chat_new_consultation">استشارة جديدة</string>
+    <string name="chat_modal_title">استشارة جديدة مع المعلم</string>
+    <string name="chat_modal_pick_teacher">اختر المعلم</string>
+    <string name="chat_modal_teachers_empty">تعذر تحميل قائمة المعلمين. حاول لاحقًا.</string>
+    <string name="chat_modal_pick_child">الاستشارة بخصوص الطالب</string>
+    <string name="chat_modal_children_empty">تعذر تحميل بيانات الأبناء. حاول لاحقًا.</string>
+    <string name="chat_modal_message_label">الرسالة الافتتاحية</string>
+    <string name="chat_modal_default_message">السلام عليكم ورحمة الله وبركاته، أستأذن في الاستشارة بخصوص ابني/ابنتي.</string>
+    <string name="chat_modal_start">بدء المحادثة</string>
+    <string name="chat_modal_cancel">إلغاء</string>
+</resources>

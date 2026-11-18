@@ -23,6 +23,7 @@ import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
+import com.sultanagung1.sista.core.ui.theme.tabular
 import com.sultanagung1.sista.data.model.ClassSessionDto
 import com.sultanagung1.sista.data.model.ClassSessionRules
 import com.sultanagung1.sista.data.model.ClassSessionRules.DashboardAction
@@ -76,7 +77,7 @@ fun TeacherClassSessionCard(
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.tc_time_to_teach), style = SistaTheme.typography.labelMedium, color = SistaTheme.colors.onSurfaceVariant)
                             Text(title(s), style = SistaTheme.typography.titleMedium)
-                            Text(ClassSessionRules.timeRange(s.scheduledStart, s.scheduledEnd), style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant)
+                            Text(ClassSessionRules.timeRange(s.scheduledStart, s.scheduledEnd), style = SistaTheme.typography.bodySmall.tabular(), color = SistaTheme.colors.onSurfaceVariant)
                         }
                     }
                     SistaButton(stringResource(R.string.ts_start), onOpenSessions, leadingIcon = Icons.Outlined.PlayArrow, fullWidth = true)
@@ -86,7 +87,7 @@ fun TeacherClassSessionCard(
                     Spacer(Modifier.width(Spacing.md))
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.tc_next, title(action.session)), style = SistaTheme.typography.titleSmall)
-                        Text(stringResource(R.string.ts_opens_at, action.opensAt), style = SistaTheme.typography.bodySmall, color = SistaTheme.colors.onSurfaceVariant)
+                        Text(stringResource(R.string.ts_opens_at, action.opensAt), style = SistaTheme.typography.bodySmall.tabular(), color = SistaTheme.colors.onSurfaceVariant)
                     }
                 }
                 DashboardAction.AllDone -> Row(verticalAlignment = Alignment.CenterVertically) {
