@@ -9,28 +9,38 @@
 -dontskipnonpubliclibraryclasses
 -verbose
 
-# 2. Keep Data Models & Serialized Objects (Gson)
--keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+# 2. Keep Data Models & Serialized Objects (Gson & Kotlin Metadata)
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
+-keep class kotlin.Metadata { *; }
 -keepclassmembers enum * { *; }
 
 -keep class com.sultanagung1.sista.data.model.** { *; }
 -keepclassmembers class com.sultanagung1.sista.data.model.** { <fields>; <methods>; }
+-keep class com.sultanagung1.sista.core.network.ApiEnvelope { *; }
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
 -keep class * implements java.io.Serializable { *; }
 
 # 3. Retrofit & OkHttp
 -dontwarn okhttp3.**
 -dontwarn okio.**
 -dontwarn retrofit2.**
+-dontwarn kotlinx.coroutines.**
 -keep class retrofit2.** { *; }
+-keep interface com.sultanagung1.sista.data.api.** { *; }
 -keepclasseswithmembers class * {
     @retrofit2.http.* <methods>;
 }
 
-# 4. Room Database Entities & DAOs
+# 4. Room Database Entities, DAOs & Local Storage
 -keep class androidx.room.** { *; }
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase { *; }
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao interface * { *; }
+-keep class com.sultanagung1.sista.data.local.** { *; }
 
 # 5. Jetpack Compose
 -keep class androidx.compose.** { *; }
@@ -47,5 +57,10 @@
     public static int d(...);
 }
 
-# Home-screen widget snapshot (Gson → SharedPreferences, read by the widget providers)
+# 8. Home-screen widget snapshot & local JSON payloads (Gson → SharedPreferences/DataStore)
 -keep class com.sultanagung1.sista.core.widget.** { *; }
+-keep class com.sultanagung1.sista.core.telemetry.** { *; }
+-keep class com.sultanagung1.sista.core.storage.** { *; }
+-keep class com.sultanagung1.sista.core.websocket.** { *; }
+-keep class com.sultanagung1.sista.ui.counseling.CounselingDraftPayload { *; }
+-keep class com.sultanagung1.sista.ui.teacher.JournalDraftPayload { *; }

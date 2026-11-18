@@ -23,9 +23,26 @@ android {
         testInstrumentationRunner "com.sultanagung1.sista.e2e.SistaTestRunner"
     }
 
+    signingConfigs {
+        release {
+            def releaseStoreFile = System.getenv("RELEASE_STORE_FILE")
+            if (releaseStoreFile != null && !releaseStoreFile.isEmpty() && file(releaseStoreFile).exists()) {
+                storeFile file(releaseStoreFile)
+                storePassword System.getenv("RELEASE_STORE_PASSWORD")
+                keyAlias System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            def releaseStoreFile = System.getenv("RELEASE_STORE_FILE")
+            signingConfig (releaseStoreFile != null && !releaseStoreFile.isEmpty() && file(releaseStoreFile).exists()
+                ? signingConfigs.release
+                : signingConfigs.debug)
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

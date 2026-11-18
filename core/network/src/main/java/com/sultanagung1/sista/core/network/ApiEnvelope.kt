@@ -16,3 +16,5 @@ data class ApiEnvelope<T>(
     @SerializedName("message") val message: String? = null,
     @SerializedName("data") val data: T? = null
 )
+
+typealias ApiResponse<T> = ApiEnvelope<T>

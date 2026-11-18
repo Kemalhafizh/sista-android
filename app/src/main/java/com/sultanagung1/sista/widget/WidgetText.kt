@@ -39,3 +39,9 @@ data class ScheduleWidgetContent(
     val count: WidgetText,
     val lines: List<WidgetText>
 )
+
+data class PrayerWidgetContent(
+    val title: WidgetText,
+    val body: WidgetText?,
+    val updated: WidgetText? = null
+)

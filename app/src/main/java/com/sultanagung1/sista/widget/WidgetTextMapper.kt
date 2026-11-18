@@ -1,6 +1,7 @@
 package com.sultanagung1.sista.widget
 
 import com.sultanagung1.sista.R
+import com.sultanagung1.sista.core.widget.PrayerTimesSnapshot
 import com.sultanagung1.sista.core.widget.WidgetLessonAttendance
 import com.sultanagung1.sista.core.widget.WidgetSnapshot
 import com.sultanagung1.sista.core.widget.WidgetSnapshots
@@ -9,6 +10,7 @@ import com.sultanagung1.sista.ui.navigation.UserRoles
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -139,6 +141,44 @@ object WidgetTextMapper {
             lines.take(SCHEDULE_SLOTS - 1) + res(R.string.widget_schedule_more, lines.size - (SCHEDULE_SLOTS - 1))
         }
         return ScheduleWidgetContent(count, shown)
+    }
+
+    fun prayer(snapshot: WidgetSnapshot?, now: ZonedDateTime): PrayerWidgetContent {
+        val prayer = snapshot?.prayerTimes
+            ?: return PrayerWidgetContent(res(R.string.widget_prayer_unavailable), res(R.string.widget_prayer_no_source), null)
+
+        val updated = updatedAt(prayer.fetchedAt, now)
+        val date = runCatching { LocalDate.parse(prayer.date) }.getOrNull()
+        val times = listOf(prayer.subuh, prayer.dzuhur, prayer.ashar, prayer.maghrib, prayer.isya)
+        if (date != now.toLocalDate() || times.any { it.isBlank() }) {
+            return PrayerWidgetContent(res(R.string.widget_prayer_unavailable), res(R.string.widget_open_app), updated)
+        }
+
+        val next = nextPrayerLabel(prayer, now.toLocalTime())
+        val summary = formatPrayerSummary(prayer)
+        return PrayerWidgetContent(
+            title = WidgetText.Raw(next),
+            body = WidgetText.Raw(summary),
+            updated = updated
+        )
+    }
+
+    fun formatPrayerSummary(prayer: PrayerTimesSnapshot): String =
+        "Subuh ${prayer.subuh} • Dzuhur ${prayer.dzuhur} • Ashar ${prayer.ashar} • Maghrib ${prayer.maghrib} • Isya ${prayer.isya}"
+
+    private fun nextPrayerLabel(prayer: PrayerTimesSnapshot, currentTime: LocalTime): String {
+        val entries = listOf(
+            "Subuh" to prayer.subuh,
+            "Dzuhur" to prayer.dzuhur,
+            "Ashar" to prayer.ashar,
+            "Maghrib" to prayer.maghrib,
+            "Isya" to prayer.isya
+        )
+        val upcoming = entries.firstOrNull { (_, raw) ->
+            val parsed = runCatching { LocalTime.parse(raw, TIME) }.getOrNull()
+            parsed != null && !parsed.isBefore(currentTime)
+        } ?: entries.first()
+        return "${upcoming.first} ${upcoming.second}"
     }
 
     /** "Rp 2.550.000", the format BillingScreen shows. */

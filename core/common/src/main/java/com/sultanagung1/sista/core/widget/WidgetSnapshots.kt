@@ -3,6 +3,7 @@ package com.sultanagung1.sista.core.widget
 import com.sultanagung1.sista.data.model.BillingInvoice
 import com.sultanagung1.sista.data.model.ChildSummaryResponse
 import com.sultanagung1.sista.data.model.LessonAttendanceDay
+import com.sultanagung1.sista.data.model.PrayerTimesResponse
 import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.data.model.ScheduleRules
 import java.time.OffsetDateTime
@@ -81,6 +82,27 @@ object WidgetSnapshots {
         invoiceCount = null,
         fetchedAt = fetchedAt
     )
+
+    fun prayerTimes(response: PrayerTimesResponse, fetchedAt: Long): PrayerTimesSnapshot? {
+        val date = isoDate(response.date) ?: return null
+        val times = response.times
+        val subuh = clock(times.subuh) ?: return null
+        val dzuhur = clock(times.dzuhur) ?: return null
+        val ashar = clock(times.ashar) ?: return null
+        val maghrib = clock(times.maghrib) ?: return null
+        val isya = clock(times.isya) ?: return null
+        return PrayerTimesSnapshot(
+            date = date,
+            timezone = response.timezone.takeIf { it.isNotBlank() },
+            location = response.location?.takeIf { it.isNotBlank() },
+            subuh = subuh,
+            dzuhur = dzuhur,
+            ashar = ashar,
+            maghrib = maghrib,
+            isya = isya,
+            fetchedAt = fetchedAt
+        )
+    }
 
     fun isoDate(raw: String?): String? = raw?.trim()?.let { ISO_DATE.find(it)?.value }
 

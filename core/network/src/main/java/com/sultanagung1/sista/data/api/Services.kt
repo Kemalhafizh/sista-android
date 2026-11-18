@@ -25,6 +25,11 @@ interface StudentApiService {
 
     @GET("student/notifications")
     suspend fun getNotificationsSummary(): Response<ApiEnvelope<List<NotificationSummaryItem>>>
+
+    @GET("prayer-times")
+    suspend fun getPrayerTimes(
+        @Query("date") date: String? = null
+    ): Response<ApiEnvelope<PrayerTimesResponse?>>
 }
 
 interface AttendanceApiService {

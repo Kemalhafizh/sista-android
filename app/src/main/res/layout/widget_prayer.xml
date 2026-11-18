@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- There is no prayer-time source yet (sistem-terpadu has no JSON API for it,
-     see HomeUiState.prayerSchedule), so this widget states that instead of
-     showing fixed times. Do not add sample times here. -->
+<!-- Neutral placeholders; PrayerTimeWidgetProvider replaces them with the
+     cached prayer-time snapshot (WidgetTextMapper). Never put fixed sample
+     prayer times here. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_prayer_root"
     android:layout_width="match_parent"
@@ -29,12 +29,20 @@
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/widget_prayer_countdown"
+        android:id="@+id/widget_prayer_body"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/widget_prayer_no_source"
         android:textColor="#A7F3D0"
         android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/widget_prayer_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#A7F3D0"
+        android:textSize="8.5sp"
+        android:visibility="gone" />
 
     <!-- Divider. FrameLayout, not a plain View: RemoteViews (home-screen
          widgets) refuses to inflate android.view.View, so the whole widget

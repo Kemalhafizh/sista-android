@@ -327,6 +327,25 @@ class StudentRepository(
             emit(NetworkResult.Error(messages.connection(e)))
         }
     }.flowOn(Dispatchers.IO)
+
+    fun getPrayerTimes(date: String? = null): Flow<NetworkResult< com.sultanagung1.sista.data.model.PrayerTimesResponse?>> = flow {
+        emit(NetworkResult.Loading)
+        try {
+            val response = apiClient.studentApi.getPrayerTimes(date)
+            if (response.isSuccessful) {
+                val data = response.body()?.data
+                val snapshot = data?.let { WidgetSnapshots.prayerTimes(it, DateUtils.nowMillis()) }
+                widgetSnapshots?.update { it.copy(prayerTimes = snapshot) }
+                emit(NetworkResult.Success(data))
+            } else {
+                emit(NetworkResult.Error(messages.failure(response, R.string.schedule_load_failed), response.code()))
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            emit(NetworkResult.Error(messages.connection(e)))
+        }
+    }.flowOn(Dispatchers.IO)
 }
 
 class AttendanceRepository(
