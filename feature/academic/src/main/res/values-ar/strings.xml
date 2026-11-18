@@ -157,4 +157,15 @@
     <string name="disc_sig_cancel">إلغاء</string>
     <string name="disc_sig_confirm">اعتماد التوقيع</string>
     <string name="disc_error_title">تعذر تحميل بيانات الانضباط</string>
+
+    <!-- E-Learning LMS -->
+    <string name="elearning_title">التعلم الإلكتروني والفصول</string>
+    <string name="elearning_banner_title">نظام التعلم الموحّد Hanyakra</string>
+    <string name="elearning_banner_subtitle">المواد الدراسية الرقمية والواجبات</string>
+    <string name="elearning_active_classes">الفصول النشطة هذا الفصل</string>
+    <string name="elearning_default_subject">المادة الدراسية</string>
+    <string name="elearning_default_room">الفصل</string>
+    <string name="elearning_materials_count">%1$d مادة</string>
+    <string name="elearning_assignments_count">%1$d واجب</string>
+    <string name="elearning_open_class_cd">فتح</string>
 </resources>

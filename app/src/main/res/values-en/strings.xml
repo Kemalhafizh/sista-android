@@ -1,6 +1,6 @@
 <resources>
     <!-- App & School Identity -->
-    <string name="app_name">Sulaone</string>
+    <string name="app_name">Hanyakra</string>
     <string name="school_name">SMA Islam Sultan Agung 1 Semarang</string>
     <string name="school_foundation">Yayasan Badan Wakaf Sultan Agung (YBWSA)</string>
     <string name="welcome_greeting">Welcome</string>
@@ -50,7 +50,7 @@
     <string name="role_teacher">Teacher / Educator</string>
     <string name="role_principal">School Principal</string>
     <string name="role_parent">Parent / Guardian</string>
-    <string name="role_superadmin">Superadmin Ultimate</string>
+    <string name="role_superadmin">System Administrator</string>
 
     <!-- Academic Domain (Kurikulum Merdeka) -->
     <string name="academic_schedule">Academic Class Schedule</string>
@@ -93,10 +93,10 @@
     <string name="student_uks">School Clinic &amp; Medical Records</string>
 
     <!-- Settings & Accessibility -->
-    <string name="settings_title">SuperApp Settings</string>
+    <string name="settings_title">App Settings</string>
     <string name="settings_language">Language Settings</string>
     <string name="settings_theme">Theme &amp; Dark Mode</string>
-    <string name="settings_biometric">Fingerprint Security (m-Banking)</string>
+    <string name="settings_biometric">Fingerprint Security</string>
     <string name="settings_about">About SMA Islam Sultan Agung 1</string>
 
     <!-- Home-screen widgets  -->
@@ -106,7 +106,7 @@
     <string name="widget_title_prayer">PRAYER TIMES</string>
     <string name="widget_loading">Loading…</string>
     <string name="widget_no_data">No data yet</string>
-    <string name="widget_open_app">Open Sulaone to load data</string>
+    <string name="widget_open_app">Open Hanyakra to load data</string>
     <string name="widget_unknown_value">–</string>
     <string name="widget_updated_at">Updated %1$s</string>
     <string name="widget_only_student_parent">Available for student &amp; parent accounts</string>
@@ -135,6 +135,30 @@
     <!-- Tab utama -->
     <string name="nav_services">Services</string>
     <string name="nav_notifications">Notifications</string>
+
+    <!-- Services & Feature Gate -->
+    <string name="services_title">Services</string>
+    <string name="services_signed_out_title">You are not signed in</string>
+    <string name="services_signed_out_body">Sign in to view your school services.</string>
+    <string name="services_load_error_title">Could not load services</string>
+    <string name="services_cached_banner">Offline. Showing your last saved list of services.</string>
+    <string name="services_reload_action">Reload</string>
+    <string name="services_search_label">Search services</string>
+    <string name="services_empty_title">No services yet</string>
+    <string name="services_not_found_title">Not found</string>
+    <string name="services_empty_body">No services are assigned to your account in this app yet. Contact the school admin.</string>
+    <string name="services_not_found_body">No service named &quot;%1$s&quot;.</string>
+    <string name="services_uses_hardware">Uses %1$s</string>
+    <string name="hardware_camera">camera</string>
+    <string name="hardware_location">location</string>
+    <string name="hardware_microphone">microphone</string>
+    <string name="hardware_biometric">biometrics</string>
+    <string name="gate_check_error_title">Could not verify access</string>
+    <string name="gate_check_error_body">Your account feature list is not loaded yet. Check your connection and try again.</string>
+    <string name="gate_not_ready_title">This feature is not available yet</string>
+    <string name="gate_locked_title">Not available for your account</string>
+    <string name="gate_locked_body">Available features match your role at school. Contact the school admin if you think this is a mistake.</string>
+    <string name="gate_go_home">Go to Home</string>
 
     <!-- CBT siswa -->
     <string name="cbt_biometric_title">Verify the exam taker</string>

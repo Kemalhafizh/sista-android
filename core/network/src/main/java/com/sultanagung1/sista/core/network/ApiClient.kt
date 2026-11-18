@@ -36,9 +36,9 @@ class ApiClient(private val context: Context) {
                 } catch (_: Exception) { /* debug class not available in release */ }
             }
         }
-        .connectTimeout(5, TimeUnit.SECONDS)
-        .readTimeout(10, TimeUnit.SECONDS)
-        .writeTimeout(10, TimeUnit.SECONDS)
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(45, TimeUnit.SECONDS)
+        .writeTimeout(60, TimeUnit.SECONDS)
         .build()
 
     private val retrofit = Retrofit.Builder()
@@ -51,7 +51,6 @@ class ApiClient(private val context: Context) {
     val studentApi: StudentApiService by lazy { retrofit.create(StudentApiService::class.java) }
     val attendanceApi: AttendanceApiService by lazy { retrofit.create(AttendanceApiService::class.java) }
     val cbtApi: CbtApiService by lazy { retrofit.create(CbtApiService::class.java) }
-    val generalApi: GeneralApiService by lazy { retrofit.create(GeneralApiService::class.java) }
     val teacherApi: TeacherApiService by lazy { retrofit.create(TeacherApiService::class.java) }
     val parentApi: ParentApiService by lazy { retrofit.create(ParentApiService::class.java) }
     val adminApi: AdminApiService by lazy { retrofit.create(AdminApiService::class.java) }

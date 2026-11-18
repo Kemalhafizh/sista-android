@@ -320,7 +320,7 @@
     <string name="ce_info_note">The exam opens as soon as it is published and stays available for 7 days. The server issues the entry token and changes it every 5 minutes; show it from the proctor room.</string>
     <string name="ce_section_rules">2. Exam rules</string>
     <string name="ce_mobile_only">Phone app only</string>
-    <string name="ce_mobile_only_body">Students can only take it in the SISTA app; the server refuses browser access.</string>
+    <string name="ce_mobile_only_body">Students can only take it in the Hanyakra app; the server refuses browser access.</string>
     <string name="ce_violations">Violation limit</string>
     <string name="ce_violations_body">Leaving the app or opening split screen counts as a violation. When the limit is reached, the student\'s exam stops automatically.</string>
     <string name="ce_violations_less">Lower the violation limit</string>

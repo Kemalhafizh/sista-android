@@ -148,12 +148,3 @@ interface CbtApiService {
         @Part image: MultipartBody.Part
     ): Response<CbtApiEnvelope<CbtQuestionImageUpload>>
 }
-
-interface GeneralApiService {
-
-    @GET("announcements")
-    suspend fun getAnnouncements(): Response<List<Map<String, Any>>>
-
-    @GET("blockchain/credentials/my")
-    suspend fun getMyBlockchainCredentials(): Response<List<BlockchainCredentialItem>>
-}

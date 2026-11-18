@@ -22,7 +22,7 @@ class AuthInterceptor(private val sessionManager: SessionManager) : Interceptor 
 
         val requestBuilder = originalRequest.newBuilder().url(normalizedUrl)
         requestBuilder.addHeader("Accept", "application/json")
-        requestBuilder.addHeader("X-App-Client", "Sulaone-Android-Native")
+        requestBuilder.addHeader("X-App-Client", "Hanyakra-Android-Native")
         requestBuilder.addHeader("X-SISTA-Platform", "android")
 
         val token = runBlocking {

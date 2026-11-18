@@ -173,7 +173,7 @@
     <string name="notif_settings_note">إيقاف فئة يخفي تنبيهاتها من شاشة الهاتف فقط. تبقى كل الإشعارات محفوظة في صفحة الإشعارات.</string>
     <string name="notif_active">الإشعارات مفعّلة</string>
     <string name="notif_channels_on">%1$s من %2$s فئات مفعّلة</string>
-    <string name="notif_blocked_title">إشعارات SISTA متوقفة</string>
+    <string name="notif_blocked_title">إشعارات Hanyakra متوقفة</string>
     <string name="notif_blocked_body">لن تظهر أخبار الحضور والفواتير وبث الطوارئ على شاشة هاتفك.</string>
     <string name="notif_allow">السماح بالإشعارات</string>
     <string name="notif_open_android_settings">فتح إعدادات أندرويد</string>
@@ -190,7 +190,7 @@
     <!-- Sidik jari -->
     <string name="bio_title">بصمة الإصبع</string>
     <string name="bio_login">تسجيل الدخول بالبصمة</string>
-    <string name="bio_login_hint">سجّل الدخول إلى SISTA على هذا الهاتف دون كتابة كلمة المرور.</string>
+    <string name="bio_login_hint">سجّل الدخول إلى Hanyakra على هذا الهاتف دون كتابة كلمة المرور.</string>
     <string name="bio_protection">طلب البصمة للشهادات والاختبارات</string>
     <string name="bio_protection_hint">تُطلب بصمتك قبل فتح الشهادة أو الاختبار الإلكتروني.</string>
     <string name="bio_privacy">يتحقق هاتفك نفسه من بصمتك ولا تُرسل أبدًا إلى خادم المدرسة.</string>

@@ -50,7 +50,7 @@ class ReverbWebSocketManager(
         isIntentionalClose = false
         _connectionState.value = ConnectionState.Connecting
 
-        val wsUrl = "ws://${Constants.REVERB_HOST}:${Constants.REVERB_PORT}/app/" +
+        val wsUrl = "${Constants.REVERB_SCHEME}://${Constants.REVERB_HOST}:${Constants.REVERB_PORT}/app/" +
             "${Constants.REVERB_APP_KEY}?protocol=7&client=js&version=8.4.0-reverb&flash=false"
         val request = Request.Builder()
             .url(wsUrl)

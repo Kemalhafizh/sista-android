@@ -57,9 +57,9 @@ object NetworkModule {
             .addInterceptor(IdempotencyInterceptor())
             .addInterceptor(authInterceptor)
             .addInterceptor(loggingInterceptor)
-            .connectTimeout(5, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .writeTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(45, TimeUnit.SECONDS)
+            .writeTimeout(60, TimeUnit.SECONDS)
             .build()
     }
 
@@ -79,7 +79,7 @@ object NetworkModule {
         return ApiClient(context)
     }
 
-    // 34 Retrofit API Services
+    // 33 Retrofit API Services
     @Provides
     @Singleton
     fun provideAuthApiService(retrofit: Retrofit): AuthApiService =
@@ -104,11 +104,6 @@ object NetworkModule {
     @Singleton
     fun provideCbtApiService(retrofit: Retrofit): CbtApiService =
         retrofit.create(CbtApiService::class.java)
-
-    @Provides
-    @Singleton
-    fun provideGeneralApiService(retrofit: Retrofit): GeneralApiService =
-        retrofit.create(GeneralApiService::class.java)
 
     @Provides
     @Singleton

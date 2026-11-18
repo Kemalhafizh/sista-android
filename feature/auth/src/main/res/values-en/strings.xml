@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Masuk -->
-    <string name="login_app_name">Sulaone</string>
+    <string name="login_app_name">Hanyakra</string>
     <string name="login_school_name">SMA Islam Sultan Agung 1 Semarang</string>
     <string name="login_school_logo">SMA Islam Sultan Agung 1 logo</string>
     <string name="login_title">Sign in to your account</string>

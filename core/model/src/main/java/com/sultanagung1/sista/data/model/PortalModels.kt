@@ -25,13 +25,3 @@ data class StudentRosterItem(
     @SerializedName("nisn") val nisn: String,
     var attendanceStatus: String = "H" // H, S, I, A
 )
-
-data class BlockchainCredentialItem(
-    @SerializedName("id") val id: Long,
-    @SerializedName("certificate_number") val certificateNumber: String,
-    @SerializedName("title") val title: String,
-    @SerializedName("issuer") val issuer: String,
-    @SerializedName("issue_date") val issueDate: String,
-    @SerializedName("blockchain_tx_hash") val txHash: String,
-    @SerializedName("is_verified") val isVerified: Boolean
-)

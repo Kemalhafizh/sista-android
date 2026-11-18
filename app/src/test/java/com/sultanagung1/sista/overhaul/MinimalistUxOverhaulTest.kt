@@ -1,6 +1,7 @@
 package com.sultanagung1.sista.overhaul
 
 import com.sultanagung1.sista.core.feature.FeatureFlagKey
+import com.sultanagung1.sista.core.feature.FeatureFlagManager
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
@@ -46,10 +47,33 @@ class MinimalistUxOverhaulTest {
 
     @Test
     fun testBlockchainFeatureFlagDisabledByDefault() {
+        val activeKeys = FeatureFlagKey.entries.map { it.keyName }.toSet()
+        for (removed in listOf(
+            "blockchain_passport_enabled",
+            "ai_socratic_tutor_enabled",
+            "ai_essay_grader_enabled",
+            "emergency_sos_panic_enabled",
+            "wearable_companion_enabled"
+        )) {
+            assertFalse("$removed gimmick flag must stay removed", removed in activeKeys)
+        }
         assertFalse(
-            "BLOCKCHAIN_PASSPORT_ENABLED must default to false",
-            FeatureFlagKey.BLOCKCHAIN_PASSPORT_ENABLED.defaultEnabled
+            "ONLINE_PAYMENT_VA_ENABLED must default to false until payment gateway is enabled",
+            FeatureFlagKey.ONLINE_PAYMENT_VA_ENABLED.defaultEnabled
         )
+
+        val synced = FeatureFlagManager.resolveFlags(
+            mapOf(
+                "cbt_exam_mode" to true,
+                "biometric_login" to false,
+                "tahfidz_quran" to true,
+                "spp_payment_gateway" to true
+            )
+        )
+        assertEquals(true, synced[FeatureFlagKey.CBT_EXAM_ENABLED.keyName])
+        assertEquals(false, synced[FeatureFlagKey.SMART_GATE_BIOMETRICS_ENABLED.keyName])
+        assertEquals(true, synced[FeatureFlagKey.TAHSIN_RECORDER_ENABLED.keyName])
+        assertEquals(true, synced[FeatureFlagKey.ONLINE_PAYMENT_VA_ENABLED.keyName])
     }
 
     @Test

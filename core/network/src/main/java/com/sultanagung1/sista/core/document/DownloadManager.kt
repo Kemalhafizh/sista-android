@@ -54,10 +54,10 @@ class DownloadManager(private val context: Context) {
     }
 
     fun startDownload(title: String, fileType: String, sizeBytes: Long, url: String) {
-        val safeFileName = title.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "dokumen_sulaone.pdf" }
+        val safeFileName = title.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "dokumen_hanyakra.pdf" }
         val request = SystemDownloadManager.Request(android.net.Uri.parse(url))
             .setTitle(title)
-            .setDescription("Sulaone — SMA Islam Sultan Agung 1 Semarang")
+            .setDescription("Hanyakra — SMA Islam Sultan Agung 1 Semarang")
             .setNotificationVisibility(SystemDownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, safeFileName)
             .setAllowedOverMetered(true)

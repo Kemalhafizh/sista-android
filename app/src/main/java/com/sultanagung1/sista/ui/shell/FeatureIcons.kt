@@ -1,5 +1,6 @@
 package com.sultanagung1.sista.ui.shell
 
+import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
@@ -46,6 +47,7 @@ import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.sultanagung1.sista.R
 
 /** The icon each server feature is drawn with. Unknown keys get a neutral one. */
 object FeatureIcons {
@@ -112,11 +114,12 @@ object FeatureIcons {
         else -> null
     }
 
-    fun hintLabel(hardware: String): String? = when (hardware) {
-        "camera" -> "kamera"
-        "location" -> "lokasi"
-        "microphone" -> "mikrofon"
-        "biometric" -> "biometrik"
+    @StringRes
+    fun hintLabelRes(hardware: String): Int? = when (hardware) {
+        "camera" -> R.string.hardware_camera
+        "location" -> R.string.hardware_location
+        "microphone" -> R.string.hardware_microphone
+        "biometric" -> R.string.hardware_biometric
         else -> null
     }
 }

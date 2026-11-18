@@ -9,6 +9,7 @@ data class MobileConfigResponse(
     @SerializedName("server_time") val serverTime: String? = null,
     @SerializedName("maintenance") val maintenance: MaintenanceInfo? = null,
     @SerializedName("version_check") val versionCheck: VersionCheckInfo? = null,
+    @SerializedName("features") val features: Map<String, Boolean>? = null,
     @SerializedName("contact_support") val contactSupport: ContactSupportInfo? = null,
     // Name, NPSN and contacts for the "Tentang" page — App\Support\School.
     @SerializedName("school") val school: SchoolIdentity? = null

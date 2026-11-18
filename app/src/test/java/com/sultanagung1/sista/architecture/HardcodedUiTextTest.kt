@@ -22,8 +22,6 @@ class HardcodedUiTextTest {
 
     private val debt: Map<String, Int> = mapOf(
         "app/src/main/java/com/sultanagung1/sista/ui/navigation/AppNavigation.kt" to 1,
-        "app/src/main/java/com/sultanagung1/sista/ui/navigation/FeatureGate.kt" to 4,
-        "app/src/main/java/com/sultanagung1/sista/ui/shell/ServicesHubScreen.kt" to 7,
         "core/common/src/main/java/com/sultanagung1/sista/core/telemetry/AppStartupTracker.kt" to 1,
         "core/common/src/main/java/com/sultanagung1/sista/core/telemetry/NetworkPerformanceInterceptor.kt" to 1,
         "core/common/src/main/java/com/sultanagung1/sista/core/telemetry/SulaoneTelemetryHub.kt" to 5,
@@ -58,7 +56,6 @@ class HardcodedUiTextTest {
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/AdaptiveElearningScaffold.kt" to 2,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/AssignmentSubmitScreen.kt" to 5,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/ElearningClassDetailScreen.kt" to 4,
-        "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/ElearningClassListScreen.kt" to 2,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/evaluation/TeacherEvaluationScreen.kt" to 29,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/extracurricular/ExtracurricularScreen.kt" to 11,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/library/LibraryCatalogScreen.kt" to 12,

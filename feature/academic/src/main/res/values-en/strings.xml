@@ -157,4 +157,15 @@
     <string name="disc_sig_cancel">Cancel</string>
     <string name="disc_sig_confirm">Confirm Signature</string>
     <string name="disc_error_title">Couldn\'t load conduct records</string>
+
+    <!-- E-Learning LMS -->
+    <string name="elearning_title">E-Learning &amp; Classrooms</string>
+    <string name="elearning_banner_title">Hanyakra Unified LMS</string>
+    <string name="elearning_banner_subtitle">Digital learning materials &amp; assignments</string>
+    <string name="elearning_active_classes">Active Classes This Semester</string>
+    <string name="elearning_default_subject">Subject</string>
+    <string name="elearning_default_room">Classroom</string>
+    <string name="elearning_materials_count">%1$d Materials</string>
+    <string name="elearning_assignments_count">%1$d Assignments</string>
+    <string name="elearning_open_class_cd">Open</string>
 </resources>

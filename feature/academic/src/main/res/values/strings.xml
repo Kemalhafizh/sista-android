@@ -157,4 +157,15 @@
     <string name="disc_sig_cancel">Batal</string>
     <string name="disc_sig_confirm">Sahkan TTD Digital</string>
     <string name="disc_error_title">Data kedisiplinan belum bisa dimuat</string>
+
+    <!-- E-Learning LMS -->
+    <string name="elearning_title">E-Learning &amp; Ruang Kelas</string>
+    <string name="elearning_banner_title">LMS Terpadu Hanyakra</string>
+    <string name="elearning_banner_subtitle">Materi ajar digital &amp; tugas terpusat</string>
+    <string name="elearning_active_classes">Kelas Aktif Semester Ini</string>
+    <string name="elearning_default_subject">Mata Pelajaran</string>
+    <string name="elearning_default_room">Kelas</string>
+    <string name="elearning_materials_count">%1$d Materi</string>
+    <string name="elearning_assignments_count">%1$d Tugas</string>
+    <string name="elearning_open_class_cd">Buka</string>
 </resources>

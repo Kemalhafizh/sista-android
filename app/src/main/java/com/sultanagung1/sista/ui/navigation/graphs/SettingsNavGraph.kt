@@ -188,7 +188,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Finance, SOS, Blockchain, Catalog ---
+    // --- Keuangan, Bimbingan Konseling & Lapor Perundungan ---
     guardedComposable(Screen.Billing.route) {
         BillingScreen(
             onNavigateBack = { navController.popBackStack() }
@@ -280,7 +280,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- SuperApp Marketplace, SSO & Updates ---
+    // --- Pembaruan Aplikasi ---
     guardedComposable(Screen.InAppUpdate.route) {
         UpdatePromptScreen(
             updateManager = inAppUpdateManager,

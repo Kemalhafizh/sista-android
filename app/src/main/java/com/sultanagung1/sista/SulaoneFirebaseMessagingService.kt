@@ -49,7 +49,7 @@ class SulaoneFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
         val channelManager = NotificationChannelManager(applicationContext)
-        val title = message.notification?.title ?: message.data["title"] ?: "Notifikasi Sulaone"
+        val title = message.notification?.title ?: message.data["title"] ?: "Notifikasi Hanyakra"
         val body = message.notification?.body ?: message.data["body"] ?: ""
         val channel = message.data["channel"]
         val channelType = NotificationChannelType.values()

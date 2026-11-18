@@ -173,7 +173,7 @@
     <string name="notif_settings_note">Turning a category off only hides it from the phone\'s screen. Every notification is still kept on the Notifications page.</string>
     <string name="notif_active">Notifications on</string>
     <string name="notif_channels_on">%1$s of %2$s categories on</string>
-    <string name="notif_blocked_title">SISTA notifications are off</string>
+    <string name="notif_blocked_title">Hanyakra notifications are off</string>
     <string name="notif_blocked_body">Attendance, bills and emergency broadcasts won\'t appear on your phone\'s screen.</string>
     <string name="notif_allow">Allow notifications</string>
     <string name="notif_open_android_settings">Open Android settings</string>
@@ -190,7 +190,7 @@
     <!-- Sidik jari -->
     <string name="bio_title">Fingerprint</string>
     <string name="bio_login">Sign in with fingerprint</string>
-    <string name="bio_login_hint">Sign in to SISTA on this phone without typing your password.</string>
+    <string name="bio_login_hint">Sign in to Hanyakra on this phone without typing your password.</string>
     <string name="bio_protection">Ask for fingerprint on report cards &amp; exams</string>
     <string name="bio_protection_hint">Your fingerprint is asked before a report card or a CBT exam opens.</string>
     <string name="bio_privacy">Your fingerprint is checked by your own phone and never sent to the school\'s server.</string>

@@ -22,7 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sultanagung1.sista.R
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
 import com.sultanagung1.sista.core.ui.component.FeatureTile
@@ -57,7 +59,13 @@ fun ServicesHubScreen(
         val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
         Scaffold(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-            topBar = { SistaTopBar(title = "Layanan", large = true, scrollBehavior = scrollBehavior) },
+            topBar = {
+                SistaTopBar(
+                    title = stringResource(R.string.services_title),
+                    large = true,
+                    scrollBehavior = scrollBehavior,
+                )
+            },
             containerColor = SistaTheme.colors.background,
         ) { padding ->
             val contentModifier = Modifier
@@ -66,12 +74,12 @@ fun ServicesHubScreen(
             when (state) {
                 CapabilityState.Loading -> SkeletonList(contentModifier.padding(Spacing.screen))
                 CapabilityState.SignedOut -> EmptyState(
-                    title = "Anda belum masuk",
-                    body = "Masuk untuk melihat layanan sekolah Anda.",
+                    title = stringResource(R.string.services_signed_out_title),
+                    body = stringResource(R.string.services_signed_out_body),
                     modifier = contentModifier,
                 )
                 is CapabilityState.Failed -> ErrorState(
-                    title = "Layanan belum termuat",
+                    title = stringResource(R.string.services_load_error_title),
                     body = state.message,
                     onRetry = onRetry,
                     modifier = contentModifier,
@@ -111,9 +119,9 @@ private fun ServicesGrid(
         if (fromCache) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 InlineBanner(
-                    message = "Tidak terhubung ke server. Ini daftar layanan yang tersimpan terakhir.",
+                    message = stringResource(R.string.services_cached_banner),
                     tone = StatusTone.Warning,
-                    actionLabel = "Muat ulang",
+                    actionLabel = stringResource(R.string.services_reload_action),
                     onAction = onRetry,
                 )
             }
@@ -122,7 +130,7 @@ private fun ServicesGrid(
             SistaTextField(
                 value = query,
                 onValueChange = { query = it },
-                label = "Cari layanan",
+                label = stringResource(R.string.services_search_label),
                 leadingIcon = Icons.Outlined.Search,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -130,11 +138,13 @@ private fun ServicesGrid(
         if (sections.isEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 EmptyState(
-                    title = if (query.isBlank()) "Belum ada layanan" else "Tidak ditemukan",
+                    title = stringResource(
+                        if (query.isBlank()) R.string.services_empty_title else R.string.services_not_found_title
+                    ),
                     body = if (query.isBlank()) {
-                        "Akun Anda belum mendapat layanan di aplikasi. Hubungi admin sekolah."
+                        stringResource(R.string.services_empty_body)
                     } else {
-                        "Tidak ada layanan bernama \"$query\"."
+                        stringResource(R.string.services_not_found_body, query)
                     },
                     icon = Icons.Outlined.SearchOff,
                 )
@@ -146,9 +156,12 @@ private fun ServicesGrid(
             }
             items(features, key = { it.key }) { feature ->
                 val hints = feature.hardware.mapNotNull(FeatureIcons::hint)
-                val hintText = feature.hardware.mapNotNull(FeatureIcons::hintLabel)
+                val hardwareLabels = feature.hardware
+                    .mapNotNull(FeatureIcons::hintLabelRes)
+                    .map { stringResource(it) }
+                val hintText = hardwareLabels
                     .takeIf { it.isNotEmpty() }
-                    ?.joinToString(prefix = "Memakai ")
+                    ?.let { stringResource(R.string.services_uses_hardware, it.joinToString()) }
                 FeatureTile(
                     title = feature.title,
                     icon = FeatureIcons.of(feature.key),

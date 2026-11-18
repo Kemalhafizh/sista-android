@@ -173,7 +173,7 @@
     <string name="notif_settings_note">Mematikan kategori hanya menyembunyikan pemberitahuan di layar ponsel. Semua notifikasi tetap tersimpan di halaman Notifikasi.</string>
     <string name="notif_active">Notifikasi aktif</string>
     <string name="notif_channels_on">%1$s dari %2$s kategori menyala</string>
-    <string name="notif_blocked_title">Notifikasi SISTA dimatikan</string>
+    <string name="notif_blocked_title">Notifikasi Hanyakra dimatikan</string>
     <string name="notif_blocked_body">Kabar presensi, tagihan, dan siaran darurat tidak akan muncul di layar ponsel.</string>
     <string name="notif_allow">Izinkan notifikasi</string>
     <string name="notif_open_android_settings">Buka pengaturan Android</string>
@@ -190,7 +190,7 @@
     <!-- Sidik jari -->
     <string name="bio_title">Sidik jari</string>
     <string name="bio_login">Masuk dengan sidik jari</string>
-    <string name="bio_login_hint">Masuk ke SISTA di HP ini tanpa mengetik kata sandi.</string>
+    <string name="bio_login_hint">Masuk ke Hanyakra di HP ini tanpa mengetik kata sandi.</string>
     <string name="bio_protection">Minta sidik jari untuk rapor &amp; ujian</string>
     <string name="bio_protection_hint">Sidik jari diminta sebelum rapor atau ruang ujian CBT dibuka.</string>
     <string name="bio_privacy">Sidik jari diperiksa oleh HP Anda sendiri dan tidak pernah dikirim ke server sekolah.</string>

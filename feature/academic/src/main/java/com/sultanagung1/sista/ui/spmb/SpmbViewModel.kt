@@ -246,9 +246,9 @@ class SpmbViewModel @Inject constructor(
         return listOf(
             TimelineEvent("Pendaftaran Formulir Online", true, null, "Formulir pendaftaran berhasil diserahkan."),
             TimelineEvent("Verifikasi Berkas Administrasi", isVerified, null, if (isVerified) "Berkas telah diverifikasi oleh panitia." else "Menunggu verifikasi panitia."),
-            TimelineEvent("Ujian CBT Potensi Akademik & Minat", false, null, "Jadwal akan diumumkan melalui SuperApp."),
-            TimelineEvent("Wawancara Keislaman & Tahfidz", false, null, "Jadwal akan diumumkan melalui SuperApp."),
-            TimelineEvent("Pengumuman Kelulusan Resmi", false, null, "Pengumuman melalui aplikasi Sulaone Mobile."),
+            TimelineEvent("Ujian CBT Potensi Akademik & Minat", false, null, "Jadwal akan diumumkan melalui aplikasi Hanyakra."),
+            TimelineEvent("Wawancara Keislaman & Tahfidz", false, null, "Jadwal akan diumumkan melalui aplikasi Hanyakra."),
+            TimelineEvent("Pengumuman Kelulusan Resmi", false, null, "Pengumuman resmi melalui aplikasi Hanyakra."),
             TimelineEvent("Daftar Ulang & Pengukuran Seragam", false, null, "Penyelesaian administrasi dan fitting seragam YBWSA.")
         )
     }
