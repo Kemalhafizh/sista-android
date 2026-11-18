@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Masuk -->
-    <string name="login_app_name">Sulaone</string>
+    <string name="login_app_name">Hanyakra</string>
     <string name="login_school_name">مدرسة سلطان أجونج ١ الإسلامية الثانوية بسيمارانج</string>
     <string name="login_school_logo">شعار مدرسة سلطان أجونج ١ الإسلامية الثانوية</string>
     <string name="login_title">سجّل الدخول إلى حسابك</string>

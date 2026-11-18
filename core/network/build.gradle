@@ -15,8 +15,25 @@ android {
     namespace 'com.sultanagung1.sista.core.network'
     compileSdk 37
 
+    def readBuildConfigString = { String key ->
+        def raw = project.providers.gradleProperty(key)
+            .orElse(project.providers.environmentVariable(key))
+            .orElse("")
+            .get()
+            .trim()
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+        "\"${raw}\""
+    }
+
     defaultConfig {
         minSdk 26
+
+        buildConfigField "String", "SISTA_API_BASE_URL", readBuildConfigString("SISTA_API_BASE_URL")
+        buildConfigField "String", "SISTA_REVERB_HOST", readBuildConfigString("SISTA_REVERB_HOST")
+        buildConfigField "String", "SISTA_REVERB_PORT", readBuildConfigString("SISTA_REVERB_PORT")
+        buildConfigField "String", "SISTA_REVERB_APP_KEY", readBuildConfigString("SISTA_REVERB_APP_KEY")
+        buildConfigField "String", "SISTA_REVERB_USE_TLS", readBuildConfigString("SISTA_REVERB_USE_TLS")
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

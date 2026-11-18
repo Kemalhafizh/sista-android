@@ -42,7 +42,6 @@ class RetrofitUrlNormalizationTest {
         StudentApiService::class.java,
         AttendanceApiService::class.java,
         CbtApiService::class.java,
-        GeneralApiService::class.java,
         TeacherApiService::class.java,
         ParentApiService::class.java,
         AdminApiService::class.java,

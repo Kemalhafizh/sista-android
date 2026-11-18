@@ -320,7 +320,7 @@
     <string name="ce_info_note">Ujian langsung dibuka setelah diterbitkan dan tersedia selama 7 hari. Token masuk diterbitkan oleh server dan berganti tiap 5 menit; tampilkan dari ruang pengawas.</string>
     <string name="ce_section_rules">2. Aturan pengerjaan</string>
     <string name="ce_mobile_only">Khusus aplikasi HP</string>
-    <string name="ce_mobile_only_body">Siswa hanya bisa mengerjakan lewat aplikasi SISTA; akses dari browser ditolak server.</string>
+    <string name="ce_mobile_only_body">Siswa hanya bisa mengerjakan lewat aplikasi Hanyakra; akses dari browser ditolak server.</string>
     <string name="ce_violations">Batas pelanggaran</string>
     <string name="ce_violations_body">Keluar dari aplikasi atau membuka layar terbagi dihitung pelanggaran. Saat batas ini tercapai, ujian siswa dihentikan otomatis.</string>
     <string name="ce_violations_less">Kurangi batas pelanggaran</string>

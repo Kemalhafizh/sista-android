@@ -37,7 +37,7 @@
     <string name="cbt_token_count">%1$d dari %2$d karakter</string>
     <string name="cbt_token_submit">Periksa token &amp; mulai</string>
     <string name="cbt_rules_heading">Aturan ujian</string>
-    <string name="cbt_rule_app">Ujian hanya bisa dikerjakan di aplikasi SISTA, tidak lewat browser.</string>
+    <string name="cbt_rule_app">Ujian hanya bisa dikerjakan di aplikasi Hanyakra, tidak lewat browser.</string>
     <string name="cbt_rule_leave">Keluar dari aplikasi, membagi layar, atau menekan Kembali menutup ujian; jawaban yang sudah terisi tetap tersimpan.</string>
     <string name="cbt_rule_reset">Ujian yang ditutup hanya bisa dibuka lagi oleh pengawas, dengan token baru.</string>
     <string name="cbt_room_title">Ujian</string>

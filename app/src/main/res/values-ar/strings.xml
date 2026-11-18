@@ -1,6 +1,6 @@
 <resources>
     <!-- App & School Identity -->
-    <string name="app_name">سولاون</string>
+    <string name="app_name">هانياكرا</string>
     <string name="school_name">SMA Islam Sultan Agung 1 Semarang</string>
     <string name="school_foundation">Yayasan Badan Wakaf Sultan Agung (YBWSA)</string>
     <string name="welcome_greeting">مرحبًا بكم</string>
@@ -96,7 +96,7 @@
     <string name="settings_title">إعدادات التطبيق</string>
     <string name="settings_language">إعدادات اللغة</string>
     <string name="settings_theme">المظهر والوضع الداكن</string>
-    <string name="settings_biometric">أمان بصمة الإصبع المصرفي</string>
+    <string name="settings_biometric">أمان بصمة الإصبع</string>
     <string name="settings_about">حول مدرسة السلطان أجونج 1</string>
 
     <!-- Home-screen widgets  -->
@@ -106,7 +106,7 @@
     <string name="widget_title_prayer">مواقيت الصلاة</string>
     <string name="widget_loading">جارٍ التحميل…</string>
     <string name="widget_no_data">لا توجد بيانات بعد</string>
-    <string name="widget_open_app">افتح Sulaone لتحميل البيانات</string>
+    <string name="widget_open_app">افتح Hanyakra لتحميل البيانات</string>
     <string name="widget_unknown_value">–</string>
     <string name="widget_updated_at">آخر تحديث %1$s</string>
     <string name="widget_only_student_parent">متاح لحسابات الطلاب وأولياء الأمور</string>
@@ -135,6 +135,30 @@
     <!-- Tab utama -->
     <string name="nav_services">الخدمات</string>
     <string name="nav_notifications">الإشعارات</string>
+
+    <!-- الخدمات وبوابة الصلاحيات -->
+    <string name="services_title">الخدمات</string>
+    <string name="services_signed_out_title">لم تسجل الدخول بعد</string>
+    <string name="services_signed_out_body">سجّل الدخول لعرض خدمات المدرسة المتاحة لك.</string>
+    <string name="services_load_error_title">تعذّر تحميل الخدمات</string>
+    <string name="services_cached_banner">غير متصل بالخادم. يتم عرض آخر قائمة خدمات محفوظة.</string>
+    <string name="services_reload_action">إعادة التحميل</string>
+    <string name="services_search_label">ابحث عن خدمة</string>
+    <string name="services_empty_title">لا توجد خدمات بعد</string>
+    <string name="services_not_found_title">لم يتم العثور على نتائج</string>
+    <string name="services_empty_body">لا توجد خدمات مفعّلة لحسابك في التطبيق بعد. تواصل مع إدارة المدرسة.</string>
+    <string name="services_not_found_body">لا توجد خدمة باسم &quot;%1$s&quot;.</string>
+    <string name="services_uses_hardware">يستخدم %1$s</string>
+    <string name="hardware_camera">الكاميرا</string>
+    <string name="hardware_location">الموقع</string>
+    <string name="hardware_microphone">الميكروفون</string>
+    <string name="hardware_biometric">البصمة</string>
+    <string name="gate_check_error_title">تعذّر التحقق من الصلاحية</string>
+    <string name="gate_check_error_body">لم يتم تحميل قائمة ميزات حسابك بعد. تحقق من اتصال الإنترنت وحاول مرة أخرى.</string>
+    <string name="gate_not_ready_title">هذه الميزة غير متوفرة بعد</string>
+    <string name="gate_locked_title">غير متاح لحسابك</string>
+    <string name="gate_locked_body">تتوافق الميزات المعروضة مع دور حسابك في المدرسة. تواصل مع إدارة المدرسة إذا كنت تعتقد أن هناك خطأ.</string>
+    <string name="gate_go_home">العودة إلى الرئيسية</string>
 
     <!-- CBT siswa -->
     <string name="cbt_biometric_title">التحقق من هوية المختبَر</string>

@@ -38,7 +38,7 @@ class WidgetTextMapperTest {
     fun attendanceWithoutAnySnapshotSaysNoData() {
         val content = WidgetTextMapper.attendance(null, sundayMorning)
         assertEquals("Belum ada data", render(content.status))
-        assertEquals("Buka Sulaone untuk memuat data", render(content.detail))
+        assertEquals("Buka Hanyakra untuk memuat data", render(content.detail))
         assertNull(content.updated)
     }
 
@@ -46,7 +46,7 @@ class WidgetTextMapperTest {
     fun attendanceNotLoadedYetSaysNoData() {
         val content = WidgetTextMapper.attendance(student, sundayMorning)
         assertEquals("Belum ada data", render(content.status))
-        assertEquals("Buka Sulaone untuk memuat data", render(content.detail))
+        assertEquals("Buka Hanyakra untuk memuat data", render(content.detail))
     }
 
     @Test
@@ -119,7 +119,7 @@ class WidgetTextMapperTest {
         val snapshot = student.copy(lessonAttendance = lessons(lesson("Matematika", "hadir"), date = "2026-09-26"))
         val content = WidgetTextMapper.attendance(snapshot, sundayMorning)
         assertEquals("Belum tercatat hari ini", render(content.status))
-        assertEquals("Buka Sulaone untuk memuat data", render(content.detail))
+        assertEquals("Buka Hanyakra untuk memuat data", render(content.detail))
     }
 
     @Test
@@ -160,7 +160,7 @@ class WidgetTextMapperTest {
         for (snapshot in listOf(null, student, parent)) {
             val content = WidgetTextMapper.spp(snapshot, sundayMorning)
             assertEquals("–", render(content.status))
-            assertEquals("Buka Sulaone untuk memuat data", render(content.detail))
+            assertEquals("Buka Hanyakra untuk memuat data", render(content.detail))
             assertNull(content.updated)
         }
     }
@@ -248,7 +248,7 @@ class WidgetTextMapperTest {
         for (snapshot in listOf(null, student)) {
             val content = WidgetTextMapper.schedule(snapshot, mondayMorning)
             assertEquals("–", render(content.count))
-            assertEquals(listOf("Belum ada data", "Buka Sulaone untuk memuat data"), content.lines.map(::render))
+            assertEquals(listOf("Belum ada data", "Buka Hanyakra untuk memuat data"), content.lines.map(::render))
         }
     }
 
@@ -359,6 +359,6 @@ class WidgetTextMapperTest {
         )
         val content = WidgetTextMapper.prayer(student.copy(prayerTimes = stale), sundayMorning)
         assertEquals("Jadwal salat belum tersedia", render(content.title))
-        assertEquals("Buka Sulaone untuk memuat data", render(content.body))
+        assertEquals("Buka Hanyakra untuk memuat data", render(content.body))
     }
 }

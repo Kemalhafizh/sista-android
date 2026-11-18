@@ -49,7 +49,7 @@ class AudioRecorderManager(private val context: Context) {
         // RECORD_AUDIO is a runtime permission: check it explicitly instead of
         // relying on MediaRecorder throwing, so the student gets a clear reason.
         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            _errorMessage.value = "Izin mikrofon belum diberikan. Aktifkan izin Mikrofon untuk Sulaone di Setelan HP, lalu coba lagi."
+            _errorMessage.value = "Izin mikrofon belum diberikan. Aktifkan izin Mikrofon untuk Hanyakra di Setelan HP, lalu coba lagi."
             return
         }
 

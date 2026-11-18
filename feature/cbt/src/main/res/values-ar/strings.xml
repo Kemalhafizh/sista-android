@@ -37,7 +37,7 @@
     <string name="cbt_token_count">⁦%1$d⁩ من ⁦%2$d⁩ أحرف</string>
     <string name="cbt_token_submit">تحقق من الرمز وابدأ</string>
     <string name="cbt_rules_heading">قواعد الاختبار</string>
-    <string name="cbt_rule_app">لا يمكن أداء الاختبار إلا في تطبيق SISTA، وليس عبر المتصفح.</string>
+    <string name="cbt_rule_app">لا يمكن أداء الاختبار إلا في تطبيق Hanyakra، وليس عبر المتصفح.</string>
     <string name="cbt_rule_leave">الخروج من التطبيق أو تقسيم الشاشة أو الضغط على رجوع يُغلق الاختبار، وتبقى إجاباتك محفوظة.</string>
     <string name="cbt_rule_reset">لا يعيد فتح الاختبار المغلق إلا المراقب، برمز جديد.</string>
     <string name="cbt_room_title">الاختبار</string>

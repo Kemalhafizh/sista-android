@@ -1,6 +1,6 @@
 <resources>
     <!-- App & School Identity -->
-    <string name="app_name">Sulaone</string>
+    <string name="app_name">Hanyakra</string>
     <string name="school_name">SMA Islam Sultan Agung 1 Semarang</string>
     <string name="school_foundation">Yayasan Badan Wakaf Sultan Agung (YBWSA)</string>
     <string name="welcome_greeting">Selamat Datang</string>
@@ -50,7 +50,7 @@
     <string name="role_teacher">Guru Pendidik</string>
     <string name="role_principal">Kepala Sekolah</string>
     <string name="role_parent">Wali Murid</string>
-    <string name="role_superadmin">Superadmin Ultimate</string>
+    <string name="role_superadmin">Admin Sistem</string>
 
     <!-- Academic Domain (Kurikulum Merdeka) -->
     <string name="academic_schedule">Jadwal Pelajaran KBM</string>
@@ -93,10 +93,10 @@
     <string name="student_uks">UKS &amp; Rekam Medis</string>
 
     <!-- Settings & Accessibility -->
-    <string name="settings_title">Pengaturan SuperApp</string>
+    <string name="settings_title">Pengaturan Aplikasi</string>
     <string name="settings_language">Pengaturan Bahasa</string>
     <string name="settings_theme">Tema &amp; Mode Gelap</string>
-    <string name="settings_biometric">Keamanan Sidik Jari (m-Banking)</string>
+    <string name="settings_biometric">Keamanan Sidik Jari</string>
     <string name="settings_about">Tentang SMA Islam Sultan Agung 1</string>
 
     <!-- Home-screen widgets. Rendered from real cached data only;
@@ -108,7 +108,7 @@
     <string name="widget_title_prayer">JADWAL SALAT</string>
     <string name="widget_loading">Memuat…</string>
     <string name="widget_no_data">Belum ada data</string>
-    <string name="widget_open_app">Buka Sulaone untuk memuat data</string>
+    <string name="widget_open_app">Buka Hanyakra untuk memuat data</string>
     <string name="widget_unknown_value">–</string>
     <string name="widget_updated_at">Diperbarui %1$s</string>
     <string name="widget_only_student_parent">Tersedia untuk akun siswa &amp; wali murid</string>
@@ -137,6 +137,30 @@
     <!-- Tab utama -->
     <string name="nav_services">Layanan</string>
     <string name="nav_notifications">Notifikasi</string>
+
+    <!-- Layanan & gerbang akses fitur -->
+    <string name="services_title">Layanan</string>
+    <string name="services_signed_out_title">Anda belum masuk</string>
+    <string name="services_signed_out_body">Masuk untuk melihat layanan sekolah Anda.</string>
+    <string name="services_load_error_title">Layanan belum termuat</string>
+    <string name="services_cached_banner">Tidak terhubung ke server. Ini daftar layanan yang tersimpan terakhir.</string>
+    <string name="services_reload_action">Muat ulang</string>
+    <string name="services_search_label">Cari layanan</string>
+    <string name="services_empty_title">Belum ada layanan</string>
+    <string name="services_not_found_title">Tidak ditemukan</string>
+    <string name="services_empty_body">Akun Anda belum mendapat layanan di aplikasi. Hubungi admin sekolah.</string>
+    <string name="services_not_found_body">Tidak ada layanan bernama &quot;%1$s&quot;.</string>
+    <string name="services_uses_hardware">Memakai %1$s</string>
+    <string name="hardware_camera">kamera</string>
+    <string name="hardware_location">lokasi</string>
+    <string name="hardware_microphone">mikrofon</string>
+    <string name="hardware_biometric">biometrik</string>
+    <string name="gate_check_error_title">Belum bisa memeriksa akses</string>
+    <string name="gate_check_error_body">Daftar fitur akun Anda belum termuat. Periksa koneksi internet, lalu coba lagi.</string>
+    <string name="gate_not_ready_title">Fitur ini belum tersedia</string>
+    <string name="gate_locked_title">Tidak tersedia untuk akun Anda</string>
+    <string name="gate_locked_body">Fitur yang tampil menyesuaikan peran akun Anda di sekolah. Hubungi admin sekolah bila menurut Anda ini keliru.</string>
+    <string name="gate_go_home">Ke Beranda</string>
 
     <!-- CBT siswa -->
     <string name="cbt_biometric_title">Verifikasi peserta ujian</string>

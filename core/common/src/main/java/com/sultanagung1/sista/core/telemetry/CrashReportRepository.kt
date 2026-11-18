@@ -164,7 +164,7 @@ class CrashReportRepository(private val context: Context) {
         val shortTrace = report.stackTrace.lines().take(8).joinToString("\n")
         sb.append("```\n$shortTrace\n```\n")
         sb.append("------------------------------------------\n")
-        sb.append("Dikirim dari SISTA Super App Enterprise")
+        sb.append("Dikirim dari Hanyakra (Sistem Informasi Terpadu SISTA)")
         return sb.toString()
     }
 }

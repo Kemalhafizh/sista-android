@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,12 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sultanagung1.sista.core.designsystem.*
-import androidx.compose.material.icons.Icons
 import com.sultanagung1.sista.data.model.ElearningClassItem
+import com.sultanagung1.sista.feature.academic.R
 
 @Composable
 fun ElearningClassListScreen(
@@ -33,7 +36,7 @@ fun ElearningClassListScreen(
     Scaffold(
         topBar = {
             SulaoneTopBar(
-                title = "E-Learning & Ruang Kelas",
+                title = stringResource(R.string.elearning_title),
                 onNavigateBack = onNavigateBack
             )
         }
@@ -82,13 +85,13 @@ fun ElearningClassListScreen(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
-                                        "LMS Terpadu Sula-One",
+                                        stringResource(R.string.elearning_banner_title),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 18.sp,
                                         color = Color.White
                                     )
                                     Text(
-                                        "Materi ajar digital & tugas terpusat",
+                                        stringResource(R.string.elearning_banner_subtitle),
                                         fontSize = 12.sp,
                                         color = Emerald100
                                     )
@@ -99,7 +102,7 @@ fun ElearningClassListScreen(
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    "Kelas Aktif Semester Ini",
+                    stringResource(R.string.elearning_active_classes),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onSurface
@@ -164,7 +167,7 @@ fun ElearningClassCard(
                     color = Emerald50
                 ) {
                     Text(
-                        text = classItem.subjectName ?: "Mata Pelajaran",
+                        text = classItem.subjectName ?: stringResource(R.string.elearning_default_subject),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Emerald800,
@@ -172,7 +175,7 @@ fun ElearningClassCard(
                     )
                 }
                 Text(
-                    text = classItem.room ?: "Kelas",
+                    text = classItem.room ?: stringResource(R.string.elearning_default_room),
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -225,7 +228,7 @@ fun ElearningClassCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            "${classItem.materialsCount} Materi",
+                            stringResource(R.string.elearning_materials_count, classItem.materialsCount),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -240,7 +243,7 @@ fun ElearningClassCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            "${classItem.assignmentsCount} Tugas",
+                            stringResource(R.string.elearning_assignments_count, classItem.assignmentsCount),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -249,8 +252,8 @@ fun ElearningClassCard(
                 }
 
                 Icon(
-                    Icons.Default.ChevronRight,
-                    contentDescription = "Buka",
+                    Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                    contentDescription = stringResource(R.string.elearning_open_class_cd),
                     tint = Slate400
                 )
             }

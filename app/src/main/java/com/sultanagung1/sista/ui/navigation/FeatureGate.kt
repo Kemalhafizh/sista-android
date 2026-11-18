@@ -15,10 +15,12 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.sultanagung1.sista.R
 import com.sultanagung1.sista.data.model.GateDecision
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
@@ -62,23 +64,24 @@ fun FeatureGate(route: String, content: @Composable () -> Unit) {
         GateDecision.WAITING -> GateFrame { SkeletonList(Modifier.padding(Spacing.screen)) }
         GateDecision.UNKNOWN -> GateFrame {
             ErrorState(
-                title = "Belum bisa memeriksa akses",
-                body = "Daftar fitur akun Anda belum termuat. Periksa koneksi internet, lalu coba lagi.",
+                title = stringResource(R.string.gate_check_error_title),
+                body = stringResource(R.string.gate_check_error_body),
                 icon = Icons.Outlined.CloudOff,
                 onRetry = LocalGateActions.current.onRetry,
             )
         }
         GateDecision.LOCKED -> GateFrame {
             EmptyState(
-                title = if (FeatureCatalog.requiredFor(route) == setOf(FeatureCatalog.NOT_READY)) {
-                    "Fitur ini belum tersedia"
-                } else {
-                    "Tidak tersedia untuk akun Anda"
-                },
-                body = "Fitur yang tampil menyesuaikan peran akun Anda di sekolah. " +
-                    "Hubungi admin sekolah bila menurut Anda ini keliru.",
+                title = stringResource(
+                    if (FeatureCatalog.requiredFor(route) == setOf(FeatureCatalog.NOT_READY)) {
+                        R.string.gate_not_ready_title
+                    } else {
+                        R.string.gate_locked_title
+                    }
+                ),
+                body = stringResource(R.string.gate_locked_body),
                 icon = Icons.Outlined.Lock,
-                actionLabel = "Ke Beranda",
+                actionLabel = stringResource(R.string.gate_go_home),
                 onAction = LocalGateActions.current.onHome,
                 modifier = Modifier.testTag("feature_locked"),
             )

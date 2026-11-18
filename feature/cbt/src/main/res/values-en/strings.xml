@@ -37,7 +37,7 @@
     <string name="cbt_token_count">%1$d of %2$d characters</string>
     <string name="cbt_token_submit">Check token &amp; start</string>
     <string name="cbt_rules_heading">Exam rules</string>
-    <string name="cbt_rule_app">The exam can only be taken in the SISTA app, not in a browser.</string>
+    <string name="cbt_rule_app">The exam can only be taken in the Hanyakra app, not in a browser.</string>
     <string name="cbt_rule_leave">Leaving the app, splitting the screen or pressing Back closes the exam; answers you\'ve given are kept.</string>
     <string name="cbt_rule_reset">A closed exam can only be reopened by the proctor, with a new token.</string>
     <string name="cbt_room_title">Exam</string>

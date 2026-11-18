@@ -93,12 +93,12 @@ sealed class Screen(val route: String, val title: String = "") {
             if (!studentUuid.isNullOrBlank()) "child_progress?studentUuid=$studentUuid" else "child_progress"
     }
 
-    // SuperApp Marketplace, SSO & Updates
+    // Pembaruan Aplikasi & SSO
     object InAppUpdate : Screen("in_app_update", "Pembaruan Aplikasi")
 
     // User Profile & Settings
     object Profile : Screen("profile", "Profil Saya")
-    object Settings : Screen("settings", "Pengaturan SuperApp")
+    object Settings : Screen("settings", "Pengaturan Aplikasi")
     object LanguageSettings : Screen("language_settings", "Pengaturan Bahasa")
     object SecuritySettings : Screen("security_settings", "Keamanan & Biometrik")
 

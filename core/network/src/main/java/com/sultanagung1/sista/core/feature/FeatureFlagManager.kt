@@ -1,6 +1,7 @@
 package com.sultanagung1.sista.core.feature
 
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import com.sultanagung1.sista.core.network.ApiClient
 import com.sultanagung1.sista.core.storage.SessionManager
@@ -34,15 +35,55 @@ class FeatureFlagManager(
         _flagsState.value = FeatureFlagState(updated)
     }
 
+    private fun currentBuildNumber(): Int {
+        return try {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                info.longVersionCode.toInt()
+            } else {
+                @Suppress("DEPRECATION")
+                info.versionCode
+            }
+        } catch (_: Exception) {
+            0
+        }
+    }
+
     fun fetchRemoteFlags() {
         scope.launch {
             try {
-                // Simulate or call backend remote config
-                val currentFlags = FeatureFlagKey.values().associate { it.keyName to it.defaultEnabled }
-                _flagsState.value = FeatureFlagState(currentFlags)
-                Log.d(TAG, "Feature flags refreshed successfully: ${currentFlags.size} flags loaded.")
+                val response = apiClient.mobileConfigApi.getConfig(
+                    platform = "android",
+                    build = currentBuildNumber()
+                )
+                val body = response.body()
+                if (!response.isSuccessful || body == null || !body.success) {
+                    Log.w(TAG, "Remote config unavailable (HTTP ${response.code()}), keeping defaults.")
+                    return@launch
+                }
+
+                val resolved = resolveFlags(body.features.orEmpty())
+                _flagsState.value = FeatureFlagState(resolved)
+                Log.d(TAG, "Feature flags synced from mobile/config: ${resolved.size} flags.")
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to refresh remote feature flags: ${e.message}")
+            }
+        }
+    }
+
+    companion object {
+        private val BACKEND_ALIASES = mapOf(
+            FeatureFlagKey.CBT_EXAM_ENABLED to "cbt_exam_mode",
+            FeatureFlagKey.SMART_GATE_BIOMETRICS_ENABLED to "biometric_login",
+            FeatureFlagKey.TAHSIN_RECORDER_ENABLED to "tahfidz_quran",
+            FeatureFlagKey.ONLINE_PAYMENT_VA_ENABLED to "spp_payment_gateway"
+        )
+
+        fun resolveFlags(remoteFeatures: Map<String, Boolean>): Map<String, Boolean> {
+            return FeatureFlagKey.entries.associate { flag ->
+                val remoteValue = remoteFeatures[flag.keyName]
+                    ?: BACKEND_ALIASES[flag]?.let { remoteFeatures[it] }
+                flag.keyName to (remoteValue ?: flag.defaultEnabled)
             }
         }
     }

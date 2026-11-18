@@ -320,7 +320,7 @@
     <string name="ce_info_note">يُفتح الاختبار فور نشره ويبقى متاحًا 7 أيام. يصدر الخادم رمز الدخول ويغيّره كل 5 دقائق؛ اعرضه من غرفة المراقبة.</string>
     <string name="ce_section_rules">2. قواعد الاختبار</string>
     <string name="ce_mobile_only">تطبيق الهاتف فقط</string>
-    <string name="ce_mobile_only_body">لا يمكن للطلاب أداؤه إلا عبر تطبيق SISTA؛ يرفض الخادم الوصول من المتصفح.</string>
+    <string name="ce_mobile_only_body">لا يمكن للطلاب أداؤه إلا عبر تطبيق Hanyakra؛ يرفض الخادم الوصول من المتصفح.</string>
     <string name="ce_violations">حد المخالفات</string>
     <string name="ce_violations_body">يُعدّ الخروج من التطبيق أو فتح تقسيم الشاشة مخالفة. عند بلوغ الحد يتوقف اختبار الطالب تلقائيًا.</string>
     <string name="ce_violations_less">خفض حد المخالفات</string>
