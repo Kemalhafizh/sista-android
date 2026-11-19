@@ -37,7 +37,8 @@ data class RaporPdfStatus(
     @SerializedName("is_ready") val isReady: Boolean,
     @SerializedName("file_path") val filePath: String? = null,
     @SerializedName("sha256_hash") val sha256Hash: String? = null,
-    @SerializedName("generated_at") val generatedAt: String? = null
+    @SerializedName("generated_at") val generatedAt: String? = null,
+    @SerializedName("is_official") val isOfficial: Boolean = false
 )
 
 data class RaporDetailData(

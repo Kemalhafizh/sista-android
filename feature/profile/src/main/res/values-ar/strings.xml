@@ -200,4 +200,29 @@
     <string name="bio_not_enrolled">لا توجد بصمة مسجلة بعد. أضفها أولًا من إعدادات الهاتف.</string>
     <string name="bio_no_hardware">لا يحتوي هذا الهاتف على مستشعر بصمة.</string>
     <string name="bio_update_required">يحتاج هذا الهاتف إلى تحديث أمني قبل استخدام البصمة.</string>
+
+    <!-- Kata sandi & pembaruan kontak -->
+    <string name="pw_title">تغيير كلمة المرور</string>
+    <string name="pw_mandatory_banner">لأمان حسابك، يجب تغيير كلمة المرور الافتراضية قبل الوصول إلى خدمات Hanyakra.</string>
+    <string name="pw_voluntary_hint">استخدم 8 أحرف على الأقل وتجنب كلمات المرور السهلة.</string>
+    <string name="pw_current_label">كلمة المرور الحالية</string>
+    <string name="pw_new_label">كلمة المرور الجديدة</string>
+    <string name="pw_confirm_label">تأكيد كلمة المرور الجديدة</string>
+    <string name="pw_submit">تحديث كلمة المرور</string>
+    <string name="pw_err_current">يرجى إدخال كلمة المرور الحالية.</string>
+    <string name="pw_err_min">يجب أن تكون كلمة المرور الجديدة 8 أحرف على الأقل.</string>
+    <string name="pw_err_mismatch">تأكيد كلمة المرور الجديدة غير متطابق.</string>
+    <string name="pw_success_fallback">تم تحديث كلمة المرور بنجاح.</string>
+    <string name="sec_account_header">كلمة مرور الحساب</string>
+    <string name="sec_change_password">تغيير كلمة المرور</string>
+    <string name="sec_change_password_hint">قم بتحديث كلمة مرور حسابك في Hanyakra بانتظام.</string>
+    <string name="contact_edit_btn">تحديث بيانات التواصل</string>
+    <string name="contact_dialog_title">تحديث بيانات تواصل الحساب</string>
+    <string name="contact_dialog_hint">يُستخدم رقم الهاتف/واتساب والبريد الإلكتروني لاستعادة كلمة المرور عبر OTP والإشعارات الرسمية.</string>
+    <string name="contact_phone_label">رقم الهاتف / واتساب</string>
+    <string name="contact_email_label">البريد الإلكتروني</string>
+    <string name="contact_save">حفظ</string>
+    <string name="contact_cancel">إلغاء</string>
+    <string name="contact_err_empty">أدخل رقم الهاتف أو البريد الإلكتروني على الأقل.</string>
+    <string name="contact_updated_msg">تم تحديث بيانات التواصل.</string>
 </resources>

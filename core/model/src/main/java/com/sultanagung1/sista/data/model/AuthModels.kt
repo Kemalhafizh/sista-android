@@ -31,7 +31,8 @@ data class UserProfile(
     @SerializedName("classroom") val classroom: String? = null,
     @SerializedName("avatar_url") val avatarUrl: String? = null,
     // id/en/ar saved on the account (also used by the web).
-    @SerializedName("preferred_locale") val preferredLocale: String? = null
+    @SerializedName("preferred_locale") val preferredLocale: String? = null,
+    @SerializedName("must_change_password") val mustChangePassword: Boolean = false
 )
 
 data class LocaleRequest(@SerializedName("locale") val locale: String)

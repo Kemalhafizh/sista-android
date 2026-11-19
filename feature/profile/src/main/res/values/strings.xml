@@ -200,4 +200,29 @@
     <string name="bio_not_enrolled">Belum ada sidik jari terdaftar. Tambahkan dulu di Pengaturan HP.</string>
     <string name="bio_no_hardware">HP ini tidak punya sensor sidik jari.</string>
     <string name="bio_update_required">HP ini perlu pembaruan keamanan sebelum sidik jari bisa dipakai.</string>
+
+    <!-- Kata sandi & pembaruan kontak -->
+    <string name="pw_title">Ubah Kata Sandi</string>
+    <string name="pw_mandatory_banner">Untuk keamanan akun, Anda wajib mengganti kata sandi bawaan terlebih dahulu sebelum mengakses layanan Hanyakra.</string>
+    <string name="pw_voluntary_hint">Gunakan minimal 8 karakter yang sulit ditebak dan berbeda dari kata sandi sebelumnya.</string>
+    <string name="pw_current_label">Kata sandi saat ini</string>
+    <string name="pw_new_label">Kata sandi baru</string>
+    <string name="pw_confirm_label">Ulangi kata sandi baru</string>
+    <string name="pw_submit">Perbarui Kata Sandi</string>
+    <string name="pw_err_current">Masukkan kata sandi saat ini.</string>
+    <string name="pw_err_min">Kata sandi baru minimal 8 karakter.</string>
+    <string name="pw_err_mismatch">Konfirmasi kata sandi baru tidak cocok.</string>
+    <string name="pw_success_fallback">Kata sandi berhasil diperbarui.</string>
+    <string name="sec_account_header">Kata sandi akun</string>
+    <string name="sec_change_password">Ubah kata sandi</string>
+    <string name="sec_change_password_hint">Ganti kata sandi akun Hanyakra Anda secara berkala.</string>
+    <string name="contact_edit_btn">Perbarui Kontak</string>
+    <string name="contact_dialog_title">Perbarui Kontak Akun</string>
+    <string name="contact_dialog_hint">Nomor WhatsApp/HP dan email ini dipakai untuk reset kata sandi OTP dan notifikasi resmi sekolah.</string>
+    <string name="contact_phone_label">Nomor HP / WhatsApp</string>
+    <string name="contact_email_label">Alamat Email</string>
+    <string name="contact_save">Simpan</string>
+    <string name="contact_cancel">Batal</string>
+    <string name="contact_err_empty">Isi minimal nomor HP atau alamat email.</string>
+    <string name="contact_updated_msg">Kontak berhasil diperbarui.</string>
 </resources>

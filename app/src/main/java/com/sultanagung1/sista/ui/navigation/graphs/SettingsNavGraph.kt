@@ -108,7 +108,33 @@ fun NavGraphBuilder.settingsNavGraph(
     guardedComposable(Screen.SecuritySettings.route) {
         SecuritySettingsScreen(
             viewModel = hiltViewModel<BiometricSettingsViewModel>(),
-            onNavigateBack = { navController.popBackStack() }
+            onNavigateBack = { navController.popBackStack() },
+            onChangePassword = {
+                navController.navigate(Screen.ChangePassword.createRoute(mandatory = false)) {
+                    launchSingleTop = true
+                }
+            }
+        )
+    }
+
+    guardedComposable(
+        route = Screen.ChangePassword.route,
+        arguments = listOf(navArgument("mandatory") {
+            type = NavType.BoolType
+            defaultValue = false
+        })
+    ) { backStackEntry ->
+        val mandatory = backStackEntry.arguments?.getBoolean("mandatory") ?: false
+        ChangePasswordScreen(
+            mandatory = mandatory,
+            onNavigateBack = { navController.popBackStack() },
+            onPasswordUpdated = {
+                if (mandatory) {
+                    navigateToRoleHome()
+                } else {
+                    navController.popBackStack()
+                }
+            }
         )
     }
 

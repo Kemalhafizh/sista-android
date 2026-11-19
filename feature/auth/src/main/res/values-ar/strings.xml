@@ -8,15 +8,31 @@
     <string name="login_title">سجّل الدخول إلى حسابك</string>
     <string name="login_intro">حساب واحد للطلاب والمعلمين وأولياء الأمور وموظفي المدرسة. تتكيّف القائمة مع دور حسابك.</string>
     <string name="login_error_title">تعذّر تسجيل الدخول</string>
-    <string name="login_identifier_label">NISN أو NIP أو البريد الإلكتروني</string>
+    <string name="login_identifier_label">البريد، الهاتف، NIS، NISN أو NIY</string>
     <string name="login_password_label">كلمة المرور</string>
     <string name="login_submit">دخول</string>
     <string name="login_or">أو</string>
     <string name="login_with_fingerprint">الدخول ببصمة الإصبع</string>
     <string name="login_fingerprint_hint">المس مستشعر البصمة لتسجيل الدخول</string>
     <string name="login_use_password">استخدم كلمة المرور</string>
-    <string name="login_forgot_password">نسيت كلمة المرور؟ تواصل مع الإدارة المدرسية أو مسؤول النظام لإعادة تعيينها.</string>
-    <string name="login_error_missing_fields">يرجى إدخال NISN/NIP وكلمة المرور.</string>
+    <string name="login_forgot_password">نسيت كلمة المرور؟ أعد التعيين عبر واتساب OTP</string>
+    <string name="login_error_missing_fields">يرجى إدخال معرف الحساب وكلمة المرور.</string>
     <string name="login_error_no_device_session">جلسة هذا الجهاز غير متاحة.</string>
     <string name="login_error_biometric_first">سجّل الدخول بكلمة المرور مرة واحدة على الأقل قبل استخدام الدخول بالبصمة.</string>
+
+    <!-- Reset kata sandi via WhatsApp OTP -->
+    <string name="forgot_pw_title">إعادة تعيين كلمة المرور عبر واتساب</string>
+    <string name="forgot_pw_subtitle">أدخل البريد الإلكتروني أو رقم الهاتف أو NIS أو NISN أو NIY. سيتم إرسال رمز OTP إلى رقم واتساب المسجل.</string>
+    <string name="forgot_pw_request_btn">إرسال رمز OTP</string>
+    <string name="forgot_pw_sent_info">تم إرسال رمز OTP إلى واتساب %1$s (صالح لمدة %2$d دقائق).</string>
+    <string name="forgot_pw_otp_label">رمز OTP عبر واتساب</string>
+    <string name="forgot_pw_new_pw_label">كلمة المرور الجديدة (8 أحرف على الأقل)</string>
+    <string name="forgot_pw_confirm_pw_label">تأكيد كلمة المرور الجديدة</string>
+    <string name="forgot_pw_reset_btn">حفظ كلمة المرور الجديدة</string>
+    <string name="forgot_pw_change_identifier">تغيير معرف الحساب</string>
+    <string name="forgot_pw_err_identifier">يرجى إدخال معرف الحساب.</string>
+    <string name="forgot_pw_err_otp">يرجى إدخال رمز OTP.</string>
+    <string name="forgot_pw_err_pw_min">يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.</string>
+    <string name="forgot_pw_err_pw_match">تأكيد كلمة المرور غير متطابق.</string>
+    <string name="forgot_pw_success_fallback">تمت إعادة تعيين كلمة المرور بنجاح. سجّل الدخول بكلمة المرور الجديدة.</string>
 </resources>

@@ -21,7 +21,8 @@ object FeatureCatalog {
 
     /** Destinations any signed-in account may open. */
     val OPEN: Set<String> = setOf(
-        Screen.Login, Screen.ServicesHub, Screen.Profile, Screen.Settings,
+        Screen.Login, Screen.ForgotPasswordWhatsapp, Screen.ChangePassword,
+        Screen.ServicesHub, Screen.Profile, Screen.Settings,
         Screen.LanguageSettings, Screen.SecuritySettings,
         Screen.NotificationSettings,
         Screen.InAppUpdate, Screen.PdfViewer, Screen.DownloadHistory,

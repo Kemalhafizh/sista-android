@@ -21,6 +21,7 @@ data class MeProfile(
     @SerializedName("homeroom_classrooms") val homeroomClassrooms: List<MeClassroom>? = null,
     @SerializedName("academic_year") val academicYear: MeAcademicYear? = null,
     @SerializedName("preferred_locale") val preferredLocale: String? = null,
+    @SerializedName("must_change_password") val mustChangePassword: Boolean = false,
 )
 
 data class MeStudentData(

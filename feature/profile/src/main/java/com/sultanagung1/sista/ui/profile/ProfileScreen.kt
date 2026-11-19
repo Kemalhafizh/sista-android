@@ -19,14 +19,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Tune
@@ -40,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +57,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.accessibility.AppThemeMode
 import com.sultanagung1.sista.core.accessibility.ThemeManager
@@ -68,6 +75,7 @@ import com.sultanagung1.sista.core.ui.component.SectionHeader
 import com.sultanagung1.sista.core.ui.component.SistaButton
 import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaListItem
+import com.sultanagung1.sista.core.ui.component.SistaTextField
 import com.sultanagung1.sista.core.ui.component.SistaTopBar
 import com.sultanagung1.sista.core.ui.component.SkeletonBlock
 import com.sultanagung1.sista.core.ui.component.StatusPill
@@ -134,6 +142,8 @@ fun ProfileScreen(
         onRefreshMode = { mode -> AdaptiveRefreshRateManager.saveMode(sessionManager, mode, context as? Activity) },
         onLogout = onLogout,
         onNavigateBack = onNavigateBack,
+        onUpdateContact = viewModel::updateContact,
+        onClearContactFeedback = viewModel::clearContactFeedback,
     )
 }
 
@@ -152,8 +162,15 @@ fun ProfileContent(
     onRefreshMode: (RefreshRateMode) -> Unit,
     onLogout: () -> Unit,
     onNavigateBack: (() -> Unit)?,
+    onUpdateContact: (phoneNumber: String, email: String) -> Unit = { _, _ -> },
+    onClearContactFeedback: () -> Unit = {},
 ) {
     var dialog by rememberSaveable { mutableStateOf<ProfileDialog?>(null) }
+    LaunchedEffect(state.contactMessage) {
+        if (state.contactMessage != null && dialog == ProfileDialog.EditContact) {
+            dialog = null
+        }
+    }
     ShellTheme {
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
         Scaffold(
@@ -169,7 +186,17 @@ fun ProfileContent(
                 contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, bottom = Spacing.xxl),
                 verticalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
-                item(key = "identity") { IdentityCard(state, sessionName, onRetry) }
+                item(key = "identity") {
+                    IdentityCard(
+                        state = state,
+                        sessionName = sessionName,
+                        onRetry = onRetry,
+                        onEditContact = {
+                            onClearContactFeedback()
+                            dialog = ProfileDialog.EditContact
+                        },
+                    )
+                }
 
                 val account = listOfNotNull(
                     MenuEntry(Icons.Outlined.AccountCircle, R.string.profile_full, R.string.profile_full_hint, Screen.StudentProfileComprehensive.createRoute())
@@ -271,12 +298,23 @@ fun ProfileContent(
             ProfileDialog.RefreshRate -> if (display != null) {
                 RefreshRateDialog(display, onSelect = { onRefreshMode(it); dialog = null }, onDismiss = { dialog = null })
             }
+            ProfileDialog.EditContact -> EditContactDialog(
+                initialPhone = state.profile?.phoneNumber.orEmpty(),
+                initialEmail = state.profile?.email.orEmpty(),
+                isSaving = state.isUpdatingContact,
+                errorMessage = state.contactError?.asString(),
+                onSave = onUpdateContact,
+                onDismiss = {
+                    onClearContactFeedback()
+                    dialog = null
+                },
+            )
             null -> Unit
         }
     }
 }
 
-private enum class ProfileDialog { Logout, About, RefreshRate }
+private enum class ProfileDialog { Logout, About, RefreshRate, EditContact }
 
 private data class MenuEntry(
     val icon: androidx.compose.ui.graphics.vector.ImageVector,
@@ -329,7 +367,12 @@ private fun MenuRow(entry: MenuEntry, onClick: () -> Unit) {
  * can't answer, the card says so instead of filling in sample numbers.
  */
 @Composable
-private fun IdentityCard(state: ProfileUiState, sessionName: String?, onRetry: () -> Unit) {
+private fun IdentityCard(
+    state: ProfileUiState,
+    sessionName: String?,
+    onRetry: () -> Unit,
+    onEditContact: () -> Unit = {},
+) {
     val profile = state.profile
     val name = profile?.name?.takeIf { it.isNotBlank() } ?: sessionName?.takeIf { it.isNotBlank() }
     SistaCard(modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
@@ -351,8 +394,23 @@ private fun IdentityCard(state: ProfileUiState, sessionName: String?, onRetry: (
                 }
             }
         }
+        state.contactMessage?.let { msg ->
+            Spacer(Modifier.height(Spacing.md))
+            InlineBanner(message = msg.asString(), tone = StatusTone.Success)
+        }
         when {
-            profile != null -> IdentityDetails(profile)
+            profile != null -> {
+                IdentityDetails(profile)
+                Spacer(Modifier.height(Spacing.md))
+                SistaButton(
+                    text = stringResource(R.string.contact_edit_btn),
+                    onClick = onEditContact,
+                    variant = ButtonVariant.Outlined,
+                    leadingIcon = Icons.Outlined.Edit,
+                    fullWidth = true,
+                    modifier = Modifier.testTag("profile_edit_contact_button"),
+                )
+            }
             state.errorMessage != null -> InlineBanner(
                 title = stringResource(R.string.profile_load_failed),
                 message = state.errorMessage,
@@ -366,6 +424,72 @@ private fun IdentityCard(state: ProfileUiState, sessionName: String?, onRetry: (
             }
         }
     }
+}
+
+@Composable
+private fun EditContactDialog(
+    initialPhone: String,
+    initialEmail: String,
+    isSaving: Boolean,
+    errorMessage: String?,
+    onSave: (phoneNumber: String, email: String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var phone by rememberSaveable(initialPhone) { mutableStateOf(initialPhone) }
+    var email by rememberSaveable(initialEmail) { mutableStateOf(initialEmail) }
+    AlertDialog(
+        onDismissRequest = { if (!isSaving) onDismiss() },
+        title = { Text(stringResource(R.string.contact_dialog_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Text(
+                    text = stringResource(R.string.contact_dialog_hint),
+                    style = SistaTheme.typography.bodySmall,
+                    color = SistaTheme.colors.onSurfaceVariant,
+                )
+                errorMessage?.let { err ->
+                    InlineBanner(message = err, tone = StatusTone.Danger)
+                }
+                SistaTextField(
+                    value = phone,
+                    onValueChange = { phone = it },
+                    label = stringResource(R.string.contact_phone_label),
+                    leadingIcon = Icons.Outlined.Phone,
+                    enabled = !isSaving,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Phone,
+                        imeAction = ImeAction.Next,
+                    ),
+                    modifier = Modifier.testTag("contact_phone_input"),
+                )
+                SistaTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    label = stringResource(R.string.contact_email_label),
+                    leadingIcon = Icons.Outlined.Email,
+                    enabled = !isSaving,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Done,
+                    ),
+                    modifier = Modifier.testTag("contact_email_input"),
+                )
+            }
+        },
+        confirmButton = {
+            SistaButton(
+                text = stringResource(R.string.contact_save),
+                onClick = { onSave(phone, email) },
+                loading = isSaving,
+                modifier = Modifier.testTag("contact_save_button"),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !isSaving) {
+                Text(stringResource(R.string.contact_cancel))
+            }
+        },
+    )
 }
 
 @Composable

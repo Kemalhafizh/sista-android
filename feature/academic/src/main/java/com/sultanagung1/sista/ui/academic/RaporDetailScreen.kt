@@ -44,6 +44,19 @@ fun RaporDetailScreen(
                 onNavigateBack = onNavigateBack,
                 actions = {
                     val pdfStatus = uiState.raporData?.pdfStatus
+                    if (pdfStatus?.isOfficial == true) {
+                        androidx.compose.material3.Surface(
+                            color = Emerald700.copy(alpha = 0.14f),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(
+                                text = androidx.compose.ui.res.stringResource(com.sultanagung1.sista.feature.academic.R.string.rapor_official_badge),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Emerald700,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
                     val filePath = pdfStatus?.filePath
                     if (pdfStatus?.isReady == true && !filePath.isNullOrBlank()) {
                         val studentName = uiState.raporData?.student?.name ?: "Siswa"

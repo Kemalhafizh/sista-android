@@ -168,4 +168,7 @@
     <string name="elearning_materials_count">%1$d Materi</string>
     <string name="elearning_assignments_count">%1$d Tugas</string>
     <string name="elearning_open_class_cd">Buka</string>
+
+    <!-- e-Rapor -->
+    <string name="rapor_official_badge">Rapor Resmi</string>
 </resources>

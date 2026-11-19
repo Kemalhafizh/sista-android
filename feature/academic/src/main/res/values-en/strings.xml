@@ -168,4 +168,7 @@
     <string name="elearning_materials_count">%1$d Materials</string>
     <string name="elearning_assignments_count">%1$d Assignments</string>
     <string name="elearning_open_class_cd">Open</string>
+
+    <!-- e-Rapor -->
+    <string name="rapor_official_badge">Official Report</string>
 </resources>
