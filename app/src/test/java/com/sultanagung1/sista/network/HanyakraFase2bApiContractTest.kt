@@ -10,10 +10,10 @@ import com.sultanagung1.sista.data.model.SchoolDocumentItem
 import com.sultanagung1.sista.data.model.UpdateContactRequest
 import com.sultanagung1.sista.data.model.WhatsappOtpRequestRequest
 import com.sultanagung1.sista.data.model.WhatsappOtpResetRequest
-import com.sultanagung1.sista.ui.navigation.FeatureCatalog
-import com.sultanagung1.sista.ui.navigation.GateDecision
-import com.sultanagung1.sista.ui.navigation.Screen
 import com.sultanagung1.sista.data.model.CapabilityState
+import com.sultanagung1.sista.data.model.GateDecision
+import com.sultanagung1.sista.ui.navigation.FeatureCatalog
+import com.sultanagung1.sista.ui.navigation.Screen
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
@@ -82,7 +82,7 @@ class HanyakraFase2bApiContractTest {
         assertEquals("POST", recorded.method)
         assertTrue(recorded.body.readUtf8().contains("081234567890"))
         assertTrue(response.isSuccessful)
-        assertTrue(response.body()!!.data!!.user.mustChangePassword)
+        assertTrue(response.body()!!.data!!.user!!.mustChangePassword)
     }
 
     @Test
@@ -228,7 +228,7 @@ class HanyakraFase2bApiContractTest {
 
     @Test
     fun forgotPasswordAndChangePasswordRoutesAreOpenInFeatureCatalog() {
-        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(CapabilityState.Unloaded, Screen.ForgotPasswordWhatsapp.route))
-        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(CapabilityState.Unloaded, Screen.ChangePassword.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(CapabilityState.SignedOut, Screen.ForgotPasswordWhatsapp.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(CapabilityState.SignedOut, Screen.ChangePassword.route))
     }
 }
