@@ -5,6 +5,10 @@ import java.nio.charset.StandardCharsets
 
 sealed class Screen(val route: String, val title: String = "") {
     object Login : Screen("login", "Masuk")
+    object ForgotPasswordWhatsapp : Screen("forgot_password_whatsapp", "Reset Kata Sandi WhatsApp")
+    object ChangePassword : Screen("change_password?mandatory={mandatory}", "Ubah Kata Sandi") {
+        fun createRoute(mandatory: Boolean = false) = "change_password?mandatory=$mandatory"
+    }
     object Home : Screen("home", "Beranda")
     /** Every feature this account has, grouped: the same screen for every role. */
     object ServicesHub : Screen("layanan", "Layanan")

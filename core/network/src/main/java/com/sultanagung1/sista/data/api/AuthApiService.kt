@@ -38,6 +38,26 @@ interface AuthApiService {
     @PUT("me/locale")
     suspend fun updateLocale(@Body request: LocaleRequest): Response<ApiEnvelope<LocaleData>>
 
+    @PUT("me/password")
+    suspend fun updatePassword(
+        @Body request: com.sultanagung1.sista.data.model.ChangePasswordRequest
+    ): Response<ApiEnvelope<com.sultanagung1.sista.data.model.ChangePasswordData>>
+
+    @retrofit2.http.PATCH("me/contact")
+    suspend fun updateContact(
+        @Body request: com.sultanagung1.sista.data.model.UpdateContactRequest
+    ): Response<ApiEnvelope<com.sultanagung1.sista.data.model.UpdateContactData>>
+
+    @POST("auth/whatsapp-otp/request")
+    suspend fun requestWhatsappOtp(
+        @Body request: com.sultanagung1.sista.data.model.WhatsappOtpRequestRequest
+    ): Response<ApiEnvelope<com.sultanagung1.sista.data.model.WhatsappOtpChallengeData>>
+
+    @POST("auth/whatsapp-otp/reset")
+    suspend fun resetPasswordWithWhatsappOtp(
+        @Body request: com.sultanagung1.sista.data.model.WhatsappOtpResetRequest
+    ): Response<ApiEnvelope<Map<String, Any>>>
+
     @POST("logout")
     suspend fun logout(): Response<Map<String, Any>>
 }

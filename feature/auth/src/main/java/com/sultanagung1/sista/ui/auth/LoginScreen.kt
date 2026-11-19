@@ -73,6 +73,7 @@ import com.sultanagung1.sista.core.ui.theme.StatusTone
 fun LoginScreen(
     viewModel: LoginViewModel,
     onLoginSuccess: () -> Unit,
+    onForgotPassword: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -137,6 +138,7 @@ fun LoginScreen(
         onDismissError = viewModel::clearError,
         onSubmit = submit,
         onBiometric = onBiometric,
+        onForgotPassword = onForgotPassword,
     )
 }
 
@@ -153,6 +155,7 @@ fun LoginContent(
     onSubmit: () -> Unit,
     onBiometric: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    onForgotPassword: () -> Unit = {},
 ) {
     ShellTheme {
         Surface(modifier = modifier.fillMaxSize(), color = SistaTheme.colors.background) {
@@ -242,13 +245,14 @@ fun LoginContent(
                         )
                     }
 
-                    Spacer(Modifier.height(Spacing.xxl))
-                    Text(
-                        stringResource(R.string.login_forgot_password),
-                        style = SistaTheme.typography.bodySmall,
-                        color = SistaTheme.colors.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
+                    Spacer(Modifier.height(Spacing.xl))
+                    SistaButton(
+                        text = stringResource(R.string.login_forgot_password),
+                        onClick = onForgotPassword,
+                        variant = ButtonVariant.Text,
+                        fullWidth = true,
+                        enabled = !loading,
+                        modifier = Modifier.testTag("login_forgot_password_button"),
                     )
                 }
             }

@@ -60,4 +60,10 @@
     <!-- Lapor perundungan -->
     <string name="bullying_report_failed">لم يُرسل البلاغ (الرمز %1$d).</string>
     <string name="billing_load_failed">تعذّر تحميل الفواتير (الرمز ⁦%1$d⁩).</string>
+
+    <!-- Keamanan akun & kontak -->
+    <string name="password_change_failed">تعذّر تحديث كلمة المرور (الرمز %1$d).</string>
+    <string name="contact_update_failed">تعذّر تحديث بيانات التواصل (الرمز %1$d).</string>
+    <string name="whatsapp_otp_request_failed">تعذّر إرسال رمز OTP عبر واتساب (الرمز %1$d).</string>
+    <string name="whatsapp_otp_reset_failed">فشل إعادة تعيين كلمة المرور عبر واتساب (الرمز %1$d).</string>
 </resources>

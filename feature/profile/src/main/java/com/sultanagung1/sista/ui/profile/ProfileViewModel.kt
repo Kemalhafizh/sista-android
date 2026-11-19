@@ -3,10 +3,14 @@ package com.sultanagung1.sista.ui.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sultanagung1.sista.core.network.NetworkResult
+import com.sultanagung1.sista.core.ui.text.UiText
+import com.sultanagung1.sista.core.ui.text.asUiText
 import com.sultanagung1.sista.data.model.MeProfile
 import com.sultanagung1.sista.data.model.SchoolIdentity
+import com.sultanagung1.sista.data.repository.AccountSecurityRepository
 import com.sultanagung1.sista.data.repository.LocaleSync
 import com.sultanagung1.sista.data.repository.ProfileRepository
+import com.sultanagung1.sista.feature.profile.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,12 +29,16 @@ data class ProfileUiState(
     val isLoading: Boolean = true,
     val errorMessage: String? = null,
     val school: SchoolIdentity? = null,
+    val isUpdatingContact: Boolean = false,
+    val contactMessage: UiText? = null,
+    val contactError: UiText? = null,
 )
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val repository: ProfileRepository,
     private val localeSync: LocaleSync,
+    private val accountSecurityRepository: AccountSecurityRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -56,5 +64,47 @@ class ProfileViewModel @Inject constructor(
             val identity = school.await()
             if (identity != null) _uiState.update { it.copy(school = identity) }
         }
+    }
+
+    fun updateContact(phoneNumber: String, email: String) {
+        val cleanPhone = phoneNumber.trim()
+        val cleanEmail = email.trim()
+        if (cleanPhone.isEmpty() && cleanEmail.isEmpty()) {
+            _uiState.update { it.copy(contactError = UiText.Res(R.string.contact_err_empty), contactMessage = null) }
+            return
+        }
+        viewModelScope.launch {
+            accountSecurityRepository.updateContact(
+                phoneNumber = cleanPhone.ifEmpty { null },
+                email = cleanEmail.ifEmpty { null },
+            ).collect { result ->
+                when (result) {
+                    is NetworkResult.Loading -> _uiState.update {
+                        it.copy(isUpdatingContact = true, contactError = null, contactMessage = null)
+                    }
+                    is NetworkResult.Success -> {
+                        _uiState.update { state ->
+                            val updatedProfile = state.profile?.copy(
+                                phoneNumber = result.data.phoneNumber ?: state.profile.phoneNumber,
+                                email = result.data.email ?: state.profile.email,
+                            )
+                            state.copy(
+                                profile = updatedProfile,
+                                isUpdatingContact = false,
+                                contactMessage = UiText.Res(R.string.contact_updated_msg),
+                                contactError = null,
+                            )
+                        }
+                    }
+                    is NetworkResult.Error -> _uiState.update {
+                        it.copy(isUpdatingContact = false, contactError = result.message.asUiText())
+                    }
+                }
+            }
+        }
+    }
+
+    fun clearContactFeedback() {
+        _uiState.update { it.copy(contactMessage = null, contactError = null) }
     }
 }

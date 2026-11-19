@@ -113,6 +113,7 @@ class AuthRepository(
                         userId = user.id?.toString(),
                         classroom = user.classroom
                     )
+                    sessionManager.setMustChangePassword(user.mustChangePassword)
                     // Simpan data profil ke Database Room (SQLite)
                     userDao?.insertUser(UserEntity.fromUserProfile(user))
                     // Home-screen widgets start empty for the new session.
@@ -164,6 +165,7 @@ class AuthRepository(
                         userId = user.id?.toString() ?: userId,
                         classroom = user.classroom
                     )
+                    sessionManager.setMustChangePassword(user.mustChangePassword)
                 }
                 widgetSnapshots?.startNewSession()
                 emit(NetworkResult.Success(body))

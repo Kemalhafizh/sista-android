@@ -60,4 +60,10 @@
     <!-- Lapor perundungan -->
     <string name="bullying_report_failed">Laporan belum terkirim (kode %1$d).</string>
     <string name="billing_load_failed">Tagihan belum bisa dimuat (kode %1$d).</string>
+
+    <!-- Keamanan akun & kontak -->
+    <string name="password_change_failed">Kata sandi belum bisa diubah (kode %1$d).</string>
+    <string name="contact_update_failed">Kontak belum bisa diperbarui (kode %1$d).</string>
+    <string name="whatsapp_otp_request_failed">Kode OTP WhatsApp belum bisa dikirim (kode %1$d).</string>
+    <string name="whatsapp_otp_reset_failed">Reset kata sandi melalui WhatsApp gagal (kode %1$d).</string>
 </resources>

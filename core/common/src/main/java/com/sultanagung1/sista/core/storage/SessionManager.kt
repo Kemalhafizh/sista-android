@@ -137,6 +137,7 @@ class SessionManager(
         val KEY_FAVORITE_MODULE_IDS = stringSetPreferencesKey("favorite_module_ids")
         // Last capability list the server sent (JSON), for offline starts.
         val KEY_CAPABILITIES = stringPreferencesKey("capabilities_json")
+        val KEY_MUST_CHANGE_PASSWORD = booleanPreferencesKey("must_change_password")
     }
 
     val authTokenFlow: Flow<String?> = dataStore.data
@@ -428,9 +429,22 @@ class SessionManager(
         }
     }
 
+    val mustChangePasswordFlow: Flow<Boolean> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) emit(emptyPreferences()) else throw exception
+        }
+        .map { preferences -> preferences[KEY_MUST_CHANGE_PASSWORD] ?: false }
+
+    suspend fun setMustChangePassword(required: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_MUST_CHANGE_PASSWORD] = required
+        }
+    }
+
     suspend fun clearSession() {
         dataStore.edit { preferences ->
             preferences.remove(KEY_CAPABILITIES)
+            preferences.remove(KEY_MUST_CHANGE_PASSWORD)
             preferences.remove(KEY_AUTH_TOKEN)
             preferences.remove(KEY_AUTH_TOKEN_ENCRYPTED)
             preferences.remove(KEY_USER_ID)

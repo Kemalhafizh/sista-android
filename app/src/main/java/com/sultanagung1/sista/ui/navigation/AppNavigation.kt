@@ -59,6 +59,7 @@ import com.sultanagung1.sista.core.ui.component.SistaNavigationRail
 import com.sultanagung1.sista.data.model.CapabilityState
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -99,6 +100,7 @@ fun AppNavigation(
     // open comes from the server's capability list below, never from this.
     val userRole = sessionManager.userRoleFlow.collectAsState(initial = null).value.orEmpty()
     val isSensitiveProtectionEnabled by sessionManager.isSensitiveProtectionEnabledFlow.collectAsState(initial = true)
+    val mustChangePassword by sessionManager.mustChangePasswordFlow.collectAsState(initial = false)
 
     // What this account may use, from GET me/capabilities (server = truth).
     val capabilitiesViewModel: CapabilitiesViewModel = hiltViewModel()
@@ -115,13 +117,31 @@ fun AppNavigation(
         }
     }
 
-    // Signed in: fetch the account's features first, then open its home.
+    LaunchedEffect(isLoggedIn, mustChangePassword, currentRoute) {
+        if (isLoggedIn && mustChangePassword &&
+            currentRoute != null &&
+            !currentRoute.startsWith("change_password") &&
+            currentRoute != Screen.Login.route &&
+            currentRoute != Screen.ForgotPasswordWhatsapp.route
+        ) {
+            navController.navigate(Screen.ChangePassword.createRoute(mandatory = true)) {
+                launchSingleTop = true
+            }
+        }
+    }
+
+    // Signed in: fetch the account's features first, then open its home (or mandatory password change).
     val onSignedIn: () -> Unit = {
         coroutineScope.launch {
             val state = capabilitiesViewModel.refreshNow()
-            val target = (state as? CapabilityState.Ready)
+            val homeTarget = (state as? CapabilityState.Ready)
                 ?.let { FeatureCatalog.homeRouteFor(it.capabilities) }
                 ?: Screen.ServicesHub.route
+            val target = if (sessionManager.mustChangePasswordFlow.first()) {
+                Screen.ChangePassword.createRoute(mandatory = true)
+            } else {
+                homeTarget
+            }
             navController.navigate(target) {
                 popUpTo(Screen.Login.route) { inclusive = true }
             }

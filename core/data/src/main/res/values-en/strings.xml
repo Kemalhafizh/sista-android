@@ -60,4 +60,10 @@
     <!-- Lapor perundungan -->
     <string name="bullying_report_failed">The report wasn\'t sent (code %1$d).</string>
     <string name="billing_load_failed">Couldn\'t load your bills (code %1$d).</string>
+
+    <!-- Keamanan akun & kontak -->
+    <string name="password_change_failed">The password couldn\'t be updated (code %1$d).</string>
+    <string name="contact_update_failed">Contact details couldn\'t be updated (code %1$d).</string>
+    <string name="whatsapp_otp_request_failed">Couldn\'t send WhatsApp OTP code (code %1$d).</string>
+    <string name="whatsapp_otp_reset_failed">WhatsApp password reset failed (code %1$d).</string>
 </resources>

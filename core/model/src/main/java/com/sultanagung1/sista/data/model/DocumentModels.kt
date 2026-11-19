@@ -19,7 +19,8 @@ data class SchoolDocumentItem(
     @SerializedName("date") val date: String? = null,
     @SerializedName("sha256_hash") val sha256Hash: String? = null, // reports only
     @SerializedName("verification_url") val verificationUrl: String? = null, // reports only
-    @SerializedName("file_url") val fileUrl: String? = null
+    @SerializedName("file_url") val fileUrl: String? = null,
+    @SerializedName("is_official") val isOfficial: Boolean = false
 )
 
 data class DownloadTaskItem(

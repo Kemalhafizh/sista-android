@@ -200,4 +200,29 @@
     <string name="bio_not_enrolled">No fingerprint is set up yet. Add one in your phone\'s settings first.</string>
     <string name="bio_no_hardware">This phone has no fingerprint sensor.</string>
     <string name="bio_update_required">This phone needs a security update before the fingerprint can be used.</string>
+
+    <!-- Kata sandi & pembaruan kontak -->
+    <string name="pw_title">Change Password</string>
+    <string name="pw_mandatory_banner">For account security, you must replace your default password before accessing Hanyakra services.</string>
+    <string name="pw_voluntary_hint">Use at least 8 strong characters different from your current password.</string>
+    <string name="pw_current_label">Current password</string>
+    <string name="pw_new_label">New password</string>
+    <string name="pw_confirm_label">Confirm new password</string>
+    <string name="pw_submit">Update Password</string>
+    <string name="pw_err_current">Please enter your current password.</string>
+    <string name="pw_err_min">New password must be at least 8 characters.</string>
+    <string name="pw_err_mismatch">New password confirmation does not match.</string>
+    <string name="pw_success_fallback">Password updated successfully.</string>
+    <string name="sec_account_header">Account password</string>
+    <string name="sec_change_password">Change password</string>
+    <string name="sec_change_password_hint">Update your Hanyakra account password regularly.</string>
+    <string name="contact_edit_btn">Update Contact</string>
+    <string name="contact_dialog_title">Update Account Contact</string>
+    <string name="contact_dialog_hint">This WhatsApp/phone number and email are used for OTP password resets and school notifications.</string>
+    <string name="contact_phone_label">Phone / WhatsApp Number</string>
+    <string name="contact_email_label">Email Address</string>
+    <string name="contact_save">Save</string>
+    <string name="contact_cancel">Cancel</string>
+    <string name="contact_err_empty">Enter at least a phone number or email address.</string>
+    <string name="contact_updated_msg">Contact details updated.</string>
 </resources>

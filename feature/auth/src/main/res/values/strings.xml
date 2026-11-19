@@ -8,15 +8,31 @@
     <string name="login_title">Masuk ke akun Anda</string>
     <string name="login_intro">Satu akun untuk siswa, guru, orang tua, dan staf sekolah. Menu akan menyesuaikan peran akun Anda.</string>
     <string name="login_error_title">Belum bisa masuk</string>
-    <string name="login_identifier_label">NISN, NIP, atau email</string>
+    <string name="login_identifier_label">Email, No. HP, NIS, NISN, atau NIY</string>
     <string name="login_password_label">Kata sandi</string>
     <string name="login_submit">Masuk</string>
     <string name="login_or">atau</string>
     <string name="login_with_fingerprint">Masuk dengan sidik jari</string>
     <string name="login_fingerprint_hint">Sentuh sensor sidik jari untuk masuk</string>
     <string name="login_use_password">Pakai kata sandi</string>
-    <string name="login_forgot_password">Lupa kata sandi? Hubungi tata usaha atau admin sekolah untuk mengatur ulang.</string>
-    <string name="login_error_missing_fields">Mohon masukkan NISN/NIP dan kata sandi.</string>
+    <string name="login_forgot_password">Lupa kata sandi? Reset via OTP WhatsApp</string>
+    <string name="login_error_missing_fields">Mohon masukkan identitas akun dan kata sandi.</string>
     <string name="login_error_no_device_session">Sesi perangkat tidak tersedia.</string>
     <string name="login_error_biometric_first">Silakan masuk dengan kata sandi minimal sekali sebelum menggunakan login biometrik.</string>
+
+    <!-- Reset kata sandi via WhatsApp OTP -->
+    <string name="forgot_pw_title">Reset Kata Sandi WhatsApp</string>
+    <string name="forgot_pw_subtitle">Masukkan Email, No. HP, NIS, NISN, atau NIY Anda. Kode OTP dikirim ke nomor WhatsApp yang terdaftar di akun sekolah.</string>
+    <string name="forgot_pw_request_btn">Kirim Kode OTP</string>
+    <string name="forgot_pw_sent_info">Kode OTP dikirim ke WhatsApp %1$s (berlaku %2$d menit).</string>
+    <string name="forgot_pw_otp_label">Kode OTP WhatsApp</string>
+    <string name="forgot_pw_new_pw_label">Kata sandi baru (minimal 8 karakter)</string>
+    <string name="forgot_pw_confirm_pw_label">Ulangi kata sandi baru</string>
+    <string name="forgot_pw_reset_btn">Simpan Kata Sandi Baru</string>
+    <string name="forgot_pw_change_identifier">Ganti identitas akun</string>
+    <string name="forgot_pw_err_identifier">Mohon masukkan identitas akun Anda.</string>
+    <string name="forgot_pw_err_otp">Mohon masukkan kode OTP WhatsApp.</string>
+    <string name="forgot_pw_err_pw_min">Kata sandi baru minimal 8 karakter.</string>
+    <string name="forgot_pw_err_pw_match">Konfirmasi kata sandi tidak cocok.</string>
+    <string name="forgot_pw_success_fallback">Kata sandi berhasil direset. Silakan masuk dengan kata sandi baru.</string>
 </resources>

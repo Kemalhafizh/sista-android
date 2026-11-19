@@ -168,4 +168,7 @@
     <string name="elearning_materials_count">%1$d مادة</string>
     <string name="elearning_assignments_count">%1$d واجب</string>
     <string name="elearning_open_class_cd">فتح</string>
+
+    <!-- e-Rapor -->
+    <string name="rapor_official_badge">الشهادة الرسمية</string>
 </resources>

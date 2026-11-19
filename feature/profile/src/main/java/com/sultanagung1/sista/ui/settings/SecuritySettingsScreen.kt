@@ -68,6 +68,7 @@ import com.sultanagung1.sista.core.ui.component.InlineBanner
 fun SecuritySettingsScreen(
     viewModel: BiometricSettingsViewModel,
     onNavigateBack: () -> Unit,
+    onChangePassword: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val biometric by viewModel.uiState.collectAsState()
@@ -82,6 +83,7 @@ fun SecuritySettingsScreen(
         onLoginChange = viewModel::setLoginEnabled,
         onProtectionChange = viewModel::setSensitiveProtection,
         onNavigateBack = onNavigateBack,
+        onChangePassword = onChangePassword,
     )
 }
 
@@ -93,6 +95,7 @@ fun SecuritySettingsContent(
     onLoginChange: (Boolean) -> Unit,
     onProtectionChange: (Boolean) -> Unit,
     onNavigateBack: () -> Unit,
+    onChangePassword: () -> Unit = {},
 ) {
     ShellTheme {
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
@@ -166,6 +169,17 @@ fun SecuritySettingsContent(
                         } else {
                             Text(stringResource(R.string.sec_signature_unreadable), style = SistaTheme.typography.bodyMedium)
                         }
+                    }
+                }
+                item(key = "account_password_header") { SectionHeader(stringResource(R.string.sec_account_header), Modifier.padding(top = Spacing.md)) }
+                item(key = "account_password") {
+                    SistaCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(vertical = Spacing.xs)) {
+                        SistaListItem(
+                            headline = stringResource(R.string.sec_change_password),
+                            supporting = stringResource(R.string.sec_change_password_hint),
+                            leading = { IconBadge(Icons.Outlined.Lock, tone = StatusTone.Brand) },
+                            onClick = onChangePassword,
+                        )
                     }
                 }
                 item(key = "biometric_header") { SectionHeader(stringResource(R.string.bio_title), Modifier.padding(top = Spacing.md)) }

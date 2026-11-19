@@ -8,15 +8,31 @@
     <string name="login_title">Sign in to your account</string>
     <string name="login_intro">One account for students, teachers, parents and school staff. The menu adapts to your account\'s role.</string>
     <string name="login_error_title">Couldn\'t sign in</string>
-    <string name="login_identifier_label">NISN, NIP or email</string>
+    <string name="login_identifier_label">Email, Phone, NIS, NISN, or NIY</string>
     <string name="login_password_label">Password</string>
     <string name="login_submit">Sign in</string>
     <string name="login_or">or</string>
     <string name="login_with_fingerprint">Sign in with fingerprint</string>
     <string name="login_fingerprint_hint">Touch the fingerprint sensor to sign in</string>
     <string name="login_use_password">Use password</string>
-    <string name="login_forgot_password">Forgot your password? Ask the school office or administrator to reset it.</string>
-    <string name="login_error_missing_fields">Please enter your NISN/NIP and password.</string>
+    <string name="login_forgot_password">Forgot password? Reset via WhatsApp OTP</string>
+    <string name="login_error_missing_fields">Please enter your account identifier and password.</string>
     <string name="login_error_no_device_session">This device\'s session isn\'t available.</string>
     <string name="login_error_biometric_first">Sign in with your password at least once before using fingerprint sign-in.</string>
+
+    <!-- Reset kata sandi via WhatsApp OTP -->
+    <string name="forgot_pw_title">WhatsApp Password Reset</string>
+    <string name="forgot_pw_subtitle">Enter your Email, Phone, NIS, NISN, or NIY. An OTP code will be sent to your registered WhatsApp number.</string>
+    <string name="forgot_pw_request_btn">Send OTP Code</string>
+    <string name="forgot_pw_sent_info">OTP sent to WhatsApp %1$s (valid for %2$d min).</string>
+    <string name="forgot_pw_otp_label">WhatsApp OTP Code</string>
+    <string name="forgot_pw_new_pw_label">New password (min. 8 characters)</string>
+    <string name="forgot_pw_confirm_pw_label">Confirm new password</string>
+    <string name="forgot_pw_reset_btn">Save New Password</string>
+    <string name="forgot_pw_change_identifier">Change account identifier</string>
+    <string name="forgot_pw_err_identifier">Please enter your account identifier.</string>
+    <string name="forgot_pw_err_otp">Please enter the WhatsApp OTP code.</string>
+    <string name="forgot_pw_err_pw_min">New password must be at least 8 characters.</string>
+    <string name="forgot_pw_err_pw_match">Password confirmation does not match.</string>
+    <string name="forgot_pw_success_fallback">Password reset successful. Please sign in with your new password.</string>
 </resources>

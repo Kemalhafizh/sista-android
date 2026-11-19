@@ -203,4 +203,12 @@ object RepositoryModule {
     @Singleton
     fun provideTahsinRepository(tahsinApi: TahsinApiService): TahsinRepository =
         TahsinRepository(tahsinApi)
+
+    @Provides
+    @Singleton
+    fun provideAccountSecurityRepository(
+        apiClient: ApiClient,
+        sessionManager: SessionManager,
+        messages: FallbackMessages
+    ): AccountSecurityRepository = AccountSecurityRepository(apiClient, sessionManager, messages)
 }
