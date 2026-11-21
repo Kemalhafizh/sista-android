@@ -23,16 +23,16 @@ import java.time.format.DateTimeParseException
  * feeds the resulting offset into [DateUtils], which every such check already
  * goes through.
  *
- * Reuses `GET mobile/config` — a real, already-authenticated-free endpoint the
+ * Reuses `GET mobile/config` - a real, already-authenticated-free endpoint the
  * app already calls at startup for update/maintenance checks (`InAppUpdateManager`)
- * — rather than adding a second network round trip for a dedicated endpoint.
+ * - rather than adding a second network round trip for a dedicated endpoint.
  * `server_time` was already present in that real response and simply never
  * consumed until now.
  *
  * Sync accuracy: round-trip time is measured via [SystemClock.elapsedRealtime]
  * (a monotonic boot clock, itself immune to wall-clock changes) and assumed
  * symmetric, so the server timestamp is anchored to the request's midpoint
- * rather than either endpoint — the standard NTP-style correction, good enough
+ * rather than either endpoint - the standard NTP-style correction, good enough
  * for minute-granularity school schedule checks without needing a dedicated
  * time-sync protocol.
  */
@@ -47,19 +47,19 @@ class ServerTimeProvider(
     /** Re-sync at least this often while the app is in active use (resume hook covers backgrounding). */
     private val periodicSyncIntervalMillis = 20 * 60 * 1000L
 
-    /** Fire-and-forget sync — safe to call from a UI thread lifecycle hook (app start/resume). */
+    /** Fire-and-forget sync - safe to call from a UI thread lifecycle hook (app start/resume). */
     fun syncAsync() {
         scope.launch { sync() }
     }
 
-    /** Syncs only if never synced yet, or it's been a while — cheap to call before any time-sensitive action. */
+    /** Syncs only if never synced yet, or it's been a while - cheap to call before any time-sensitive action. */
     suspend fun syncIfStale() {
         if (!DateUtils.isServerTimeSynced() || DateUtils.millisSinceLastSync() > periodicSyncIntervalMillis) {
             sync()
         }
     }
 
-    /** Performs the actual round trip. Returns true on success. Safe to call concurrently — only one real sync runs at a time. */
+    /** Performs the actual round trip. Returns true on success. Safe to call concurrently - only one real sync runs at a time. */
     suspend fun sync(): Boolean = syncMutex.withLock {
         val requestSentWallClock = System.currentTimeMillis()
         val requestSentElapsed = SystemClock.elapsedRealtime()

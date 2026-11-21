@@ -20,7 +20,7 @@ import java.util.Locale
 /**
  * Shared by the student (read-only: sees teacher's timestamped feedback) and
  * the teacher (can tap the waveform to pin a new note, and mark evaluation
- * done) — [isTeacherMode] gates the write actions; the backend independently
+ * done) - [isTeacherMode] gates the write actions; the backend independently
  * enforces who may actually annotate/mark-reviewed a given submission.
  */
 @Composable

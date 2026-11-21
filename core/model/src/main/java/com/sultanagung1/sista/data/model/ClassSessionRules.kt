@@ -44,7 +44,7 @@ object ClassSessionRules {
         SessionAttendanceStatus.ALPHA
     )
 
-    // ── Time ────────────────────────────────────────────────────────────
+    // Time
 
     private val HH_MM = Regex("""(\d{1,2}):(\d{2})""")
 
@@ -74,7 +74,7 @@ object ClassSessionRules {
         return "$s – $e"
     }
 
-    // ── 77.2 Start button ───────────────────────────────────────────────
+    // Start button
 
     sealed interface StartAction {
         /** Session already started/finished: show "Buka Sesi" or nothing instead. */
@@ -136,7 +136,7 @@ object ClassSessionRules {
         return DashboardAction.AllDone
     }
 
-    // ── 77.3 Session timer ──────────────────────────────────────────────
+    // Session timer
 
     enum class TimerTone { NORMAL, WARNING, CRITICAL, OVERTIME }
 
@@ -163,13 +163,13 @@ object ClassSessionRules {
         return if (h > 0) String.format(Locale.US, "%s%d:%02d:%02d", sign, h, m, s) else String.format(Locale.US, "%s%02d:%02d", sign, m, s)
     }
 
-    // ── 77.3.2 Rotating QR ──────────────────────────────────────────────
+    // Rotating QR
 
     enum class QrFreshness {
         /** Nothing fetched yet. */
         LOADING,
         FRESH,
-        /** Expired but recent: keep it on screen with "mungkin kedaluwarsa — memperbarui…". */
+        /** Expired but recent: keep it on screen with "mungkin kedaluwarsa - memperbarui…". */
         STALE,
         /** No valid QR for too long: tell the teacher to check the connection. */
         UNAVAILABLE
@@ -198,7 +198,7 @@ object ClassSessionRules {
         raw != null && ClassSessionContract.QR_TOKEN_PATTERN.matches(raw.trim())
 
     /**
-     * 77.5: the camera reports the same QR many times a second. Send a payload
+     * The camera reports the same QR many times a second. Send a payload
      * at most once per [cooldownMs], and never again once the server refused
      * it (an expired QR stays expired; the next one on the teacher's screen is
      * a different payload).
@@ -224,7 +224,7 @@ object ClassSessionRules {
         }
     }
 
-    // ── Attendance counts ───────────────────────────────────────────────
+    // Attendance counts
 
     /**
      * Presence of one session. From the roster every status is known
@@ -268,7 +268,7 @@ object ClassSessionRules {
 
     fun presencePercent(rate: Double): Int = (rate.coerceIn(0.0, 1.0) * 100).let { kotlin.math.round(it).toInt() }
 
-    // ── 77.4 Manual attendance ──────────────────────────────────────────
+    // Manual attendance
 
     /** Only edits that differ from what the server has; reverting an edit removes it. */
     fun pendingChanges(
@@ -291,10 +291,10 @@ object ClassSessionRules {
         }
     }
 
-    // ── 77.6 Admin override ─────────────────────────────────────────────
+    // Admin override
 
     /**
-     * 77.6.3: a recorded presence is never turned into an absence. `alpha`
+     * A recorded presence is never turned into an absence. `alpha`
      * may become hadir/sakit/izin; sakit/izin/telat may only become hadir.
      */
     fun overrideTargets(current: SessionAttendanceStatus): List<SessionAttendanceStatus> = when (current) {
@@ -311,7 +311,7 @@ object ClassSessionRules {
 
     fun isOverrideReasonValid(reason: String): Boolean = reason.trim().length >= OVERRIDE_REASON_MIN_CHARS
 
-    // ── Errors ──────────────────────────────────────────────────────────
+    // Errors
     // Words for the screen (labels, messages) live in core/designsystem
     // ClassSessionText, in the app's language. This file only decides.
 

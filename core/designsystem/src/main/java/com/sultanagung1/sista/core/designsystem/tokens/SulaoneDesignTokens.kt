@@ -75,7 +75,7 @@ object SulaoneColorTokens {
     val Slate900 = SourceSlate900
     val Slate950 = SourceSlate950
 
-    // Islamic Institutional Accent — restricted to CTA & badges per brand rule
+    // Islamic Institutional Accent - restricted to CTA & badges per brand rule
     val Emerald50 = SourceEmerald50
     val Emerald100 = SourceEmerald100
     val Emerald200 = SourceEmerald200
@@ -88,7 +88,7 @@ object SulaoneColorTokens {
     val Emerald900 = SourceEmerald900
     val Emerald950 = SourceEmerald950
 
-    // Gold Prestasi — gamification & verified-only accents
+    // Gold Prestasi - gamification & verified-only accents
     val Gold50 = SourceGold50
     val Gold100 = SourceGold100
     val Gold200 = SourceGold200
@@ -119,7 +119,7 @@ object SulaoneTypographyTokens {
     val latinFontFamily = PlusJakartaSansFontFamily
     val arabicFontFamily = AmiriFontFamily
 
-    /** For Qur'an ayat, du'a, and hadith text — Amiri, generous line-height for tashkeel legibility. */
+    /** For Qur'an ayat, du'a, and hadith text - Amiri, generous line-height for tashkeel legibility. */
     val quranic: TextStyle = QuranicTextStyle
 
     /** For CBT tokens, QR payloads, NISN/NIP, and technical logs. */
@@ -171,7 +171,7 @@ val SulaoneMinTouchTarget: Dp = 48.dp
  * values (a real landmine found during the audit):
  *  - `core.designsystem.SulaoneMotion` (old `Animations.kt`, deleted here) —
  *    its only real call site was `SwipeActions.kt`.
- *  - `core.motion.MotionTransitions.MotionSpecs` (deleted here) — had zero
+ *  - `core.motion.MotionTransitions.MotionSpecs` (deleted here) - had zero
  *    call sites anywhere in the app.
  * Three energy tiers per Material 3 Expressive's motion guidance, named by
  * WHEN to reach for them rather than by feel ("Bouncy"/"Gentle", which the
@@ -185,13 +185,13 @@ object SulaoneMotionTokens {
     private val expressiveDamping = Spring.DampingRatioHighBouncy
     private val expressiveStiffness = Spring.StiffnessLow
 
-    /** Snap-back/indicator-slide feedback that shouldn't draw attention to itself (segmented filter indicator, swipe-to-reveal snap). Float-valued animations (scale, alpha) — use [springSubtleOf] for Dp/Color/etc. */
+    /** Snap-back/indicator-slide feedback that shouldn't draw attention to itself (segmented filter indicator, swipe-to-reveal snap). Float-valued animations (scale, alpha) - use [springSubtleOf] for Dp/Color/etc. */
     val springSubtle: SpringSpec<Float> = spring(dampingRatio = subtleDamping, stiffness = subtleStiffness)
 
-    /** Default interactive feedback — press-scale on buttons/cards/bento tiles. Matches the exact values `springPressable` (the app's highest-traffic spring) already used, so wiring it through this token changes nothing visually. */
+    /** Default interactive feedback - press-scale on buttons/cards/bento tiles. Matches the exact values `springPressable` (the app's highest-traffic spring) already used, so wiring it through this token changes nothing visually. */
     val springStandard: SpringSpec<Float> = spring(dampingRatio = standardDamping, stiffness = standardStiffness)
 
-    /** Delight moments only — success confirmations, gamification reveals. Not for everyday feedback. */
+    /** Delight moments only - success confirmations, gamification reveals. Not for everyday feedback. */
     val springExpressive: SpringSpec<Float> = spring(dampingRatio = expressiveDamping, stiffness = expressiveStiffness)
 
     /** Same energy tier as [springSubtle], typed for animateDpAsState/animateColorAsState/etc. instead of animateFloatAsState. */

@@ -18,7 +18,7 @@ data class IbadahUiState(
     val mutabaahLogs: List<MutabaahLogItem> = emptyList(),
     val errorMessage: String? = null
 ) {
-    /** Most recent recorded day — the backend has no fixed checklist template, only a log per date. */
+    /** Most recent recorded day - the backend has no fixed checklist template, only a log per date. */
     val latestLog: MutabaahLogItem? get() = mutabaahLogs.maxByOrNull { it.date }
 }
 

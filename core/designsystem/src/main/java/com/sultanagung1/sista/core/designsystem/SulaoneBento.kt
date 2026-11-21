@@ -37,7 +37,7 @@ import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
  * Every dashboard in this app is a LazyColumn. The pre-existing
  * ResponsiveBentoGrid (ResponsiveGrid.kt) is a LazyVerticalGrid, and nesting
  * a vertically-scrolling lazy layout inside another one crashes at measure
- * time ("measured with an infinity maximum height constraints") — which is
+ * time ("measured with an infinity maximum height constraints") - which is
  * why it has zero call sites. On phones it also collapses to one column,
  * which isn't a bento layout at all.
  *
@@ -49,7 +49,7 @@ import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
  * (SulaoneMetricCard, ModernBentoCard, SulaoneBentoHeroTile) works as-is.
  *
  * Constraint: never put a SubcomposeLayout (BoxWithConstraints, LazyRow,
- * any Lazy* list) inside a slot — SubcomposeLayout does not support the
+ * any Lazy* list) inside a slot - SubcomposeLayout does not support the
  * intrinsic measurement IntrinsicSize.Min relies on and will throw.
  */
 
@@ -107,7 +107,7 @@ fun BentoPair(
 
 /**
  * The hero tile of a [BentoHeroSplit]. Its value is the one place on a
- * dashboard that uses the M3 Expressive emphasized weight — per the M3
+ * dashboard that uses the M3 Expressive emphasized weight - per the M3
  * spec, emphasis only reads as emphasis when it's rare, so the smaller
  * surrounding SulaoneMetricCards deliberately stay at baseline weight.
  *

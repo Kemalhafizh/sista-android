@@ -31,7 +31,7 @@ data class SignatureStroke(
 )
 
 /**
- * A real touch-drawable signature pad — used by SignatureScreen and by
+ * A real touch-drawable signature pad - used by SignatureScreen and by
  * DisciplineScreen's warning-letter sign dialog, both of which previously
  * either sent a hardcoded mock string as the "signature" regardless of what
  * (if anything) the user drew, or (DisciplineScreen) didn't even offer a
@@ -88,7 +88,7 @@ fun SignaturePad(
 
 /**
  * Renders the drawn strokes onto a real bitmap and returns it as a base64
- * PNG — this is what actually gets sent as `signature_data`, instead of a
+ * PNG - this is what actually gets sent as `signature_data`, instead of a
  * hardcoded placeholder string.
  */
 fun captureSignatureAsBase64Png(strokes: List<SignatureStroke>, sizePx: IntSize): String? {

@@ -85,7 +85,7 @@ import com.sultanagung1.sista.core.designsystem.ClassSessionText
 import com.sultanagung1.sista.feature.academic.R
 
 /**
- * "Presensi Kelas" — scan the QR on the teacher's screen.
+ * "Presensi Kelas" - scan the QR on the teacher's screen.
  */
 @Composable
 fun StudentSessionQrScanScreen(

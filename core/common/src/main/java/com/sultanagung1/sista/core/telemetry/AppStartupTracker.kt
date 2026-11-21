@@ -30,7 +30,7 @@ object AppStartupTracker {
             hasStarted = true
             appStartTimeElapsed = getCurrentMonotonicMs()
             appStartTimeEpoch = System.currentTimeMillis()
-            Log.d(tag, "⏱️ App cold start initiated at epoch $appStartTimeEpoch")
+            Log.d(tag, "App cold start initiated at epoch $appStartTimeEpoch")
         }
     }
 
@@ -40,7 +40,7 @@ object AppStartupTracker {
         isCompleted = true
 
         val coldStartDurationMs = (firstDrawTimeElapsed - appStartTimeElapsed).coerceAtLeast(1L)
-        Log.i(tag, "🚀 App Cold Start completed in ${coldStartDurationMs}ms")
+        Log.i(tag, "App Cold Start completed in ${coldStartDurationMs}ms")
 
         val level = when {
             coldStartDurationMs > 3000L -> BreadcrumbLevel.WARN

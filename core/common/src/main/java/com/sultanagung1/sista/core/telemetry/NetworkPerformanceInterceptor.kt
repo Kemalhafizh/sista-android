@@ -81,9 +81,9 @@ class NetworkPerformanceInterceptor(
 
         val logMessage = when {
             durationMs > SLOW_REQUEST_THRESHOLD_MS ->
-                "⚠️ Slow HTTP Request: ${request.method} $path took ${durationMs}ms (HTTP $statusCode)"
+                "Slow HTTP Request: ${request.method} $path took ${durationMs}ms (HTTP $statusCode)"
             statusCode >= 400 ->
-                "🚨 HTTP Error $statusCode on ${request.method} $path (${durationMs}ms)"
+                "HTTP Error $statusCode on ${request.method} $path (${durationMs}ms)"
             else ->
                 "HTTP $statusCode ${request.method} $path in ${durationMs}ms"
         }

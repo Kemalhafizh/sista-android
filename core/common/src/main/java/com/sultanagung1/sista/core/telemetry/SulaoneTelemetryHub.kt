@@ -57,10 +57,9 @@ class SulaoneTelemetryHub private constructor() {
             )
             crashHandler = handler
             Thread.setDefaultUncaughtExceptionHandler(handler)
-            Log.d(tag, "🛡️ Global Uncaught Exception Handler registered")
+            Log.d(tag, "Global Uncaught Exception Handler registered")
         }
 
-        // 3. Catat breadcrumb inisialisasi awal
         isInitialized = true
         logBreadcrumb(
             category = BreadcrumbCategory.LIFECYCLE,
@@ -88,10 +87,8 @@ class SulaoneTelemetryHub private constructor() {
             data = sanitizedData
         )
 
-        // Simpan ke ring buffer lokal
         breadcrumbBuffer.add(breadcrumb)
 
-        // Teruskan ke Firebase Crashlytics jika aktif
         firebaseSink?.logBreadcrumb(
             category = category.name,
             message = sanitizedMessage,
@@ -99,9 +96,9 @@ class SulaoneTelemetryHub private constructor() {
         )
 
         if (level == BreadcrumbLevel.ERROR || level == BreadcrumbLevel.WARN) {
-            Log.w(tag, "🍞 $breadcrumb")
+            Log.w(tag, "[Breadcrumb] $breadcrumb")
         } else {
-            Log.d(tag, "🍞 $breadcrumb")
+            Log.d(tag, "[Breadcrumb] $breadcrumb")
         }
     }
 
@@ -113,10 +110,8 @@ class SulaoneTelemetryHub private constructor() {
         val sanitizedData = TelemetrySanitizer.sanitizeData(extraData)
         val fullData = currentUserContext + sanitizedData
 
-        // Simpan ke Firebase Crashlytics
         firebaseSink?.recordException(throwable, isFatal = isFatal, metadata = fullData)
 
-        // Catat breadcrumb error
         logBreadcrumb(
             category = BreadcrumbCategory.SYSTEM,
             message = "Exception recorded [${throwable.javaClass.simpleName}]: ${throwable.message}",
@@ -124,11 +119,10 @@ class SulaoneTelemetryHub private constructor() {
             data = sanitizedData
         )
 
-        // Jika non-fatal dan ada crashRepository, catat juga ke crash repo jika error kritis
         if (isFatal) {
-            Log.e(tag, "🚨 Fatal exception recorded: ${throwable.message}", throwable)
+            Log.e(tag, "Fatal exception recorded: ${throwable.message}", throwable)
         } else {
-            Log.w(tag, "⚠️ Non-fatal exception recorded: ${throwable.message}", throwable)
+            Log.w(tag, "Non-fatal exception recorded: ${throwable.message}", throwable)
         }
     }
 

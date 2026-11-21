@@ -2,7 +2,7 @@ package com.sultanagung1.sista.data.model
 
 import com.google.gson.annotations.SerializedName
 
-// The real GET evaluations/teachers only returns {id, name, subject} — no
+// The real GET evaluations/teachers only returns {id, name, subject} - no
 // class name, no is_submitted flag, no per-aspect rating breakdown (the
 // backend's anonymous evaluation model deliberately doesn't track
 // per-student completion). EvaluationRepository maps this into
@@ -65,7 +65,7 @@ data class OsisCandidateItem(
 // Matches EvaluationMobileApiController::submitTeacherEval's real
 // validation exactly: teacher_id (must exist), rating 1-5, comments
 // (nullable). The backend has no per-aspect (pedagogy/punctuality/manner)
-// columns — those three UI sliders are averaged into [rating] by the
+// columns - those three UI sliders are averaged into [rating] by the
 // repository, with the per-aspect breakdown folded into [comments] so it
 // isn't silently dropped.
 data class SubmitEvaluationRequest(

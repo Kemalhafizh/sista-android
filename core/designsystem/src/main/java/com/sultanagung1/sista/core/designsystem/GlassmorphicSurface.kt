@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Translucent "glass" card. Note [blurRadius] is accepted for API
- * compatibility only — stock Compose has no backdrop blur (Modifier.blur
+ * compatibility only - stock Compose has no backdrop blur (Modifier.blur
  * blurs a composable's OWN content, not what's behind it), so this is a
  * tinted translucent surface, not a real frosted-glass blur.
  */
@@ -63,7 +63,7 @@ fun GlassmorphicCard(
 /**
  * true once the item with [itemKey] has fully scrolled out of
  * the viewport (and the list has laid out at least once, so the very first
- * frame — before any layout pass — never reports "scrolled off").
+ * frame before any layout pass never reports "scrolled off").
  */
 @Composable
 fun rememberIsItemScrolledOff(listState: LazyListState, itemKey: Any): State<Boolean> =
@@ -75,20 +75,15 @@ fun rememberIsItemScrolledOff(listState: LazyListState, itemKey: Any): State<Boo
     }
 
 /**
- * the one glassmorphism pattern the 2026 trend research found
- * genuinely durable: a sticky top bar that appears once a screen's big
- * header has scrolled away, with the content continuing to scroll visibly
- * underneath it. Overlay it at the top of the same Box as the LazyColumn and
- * drive [visible] with [rememberIsItemScrolledOff] on the header item.
+ * Sticky top bar that appears once a screen's header scrolls off-screen,
+ * keeping list content scrolling underneath it. Overlay at the top of the
+ * same Box as the LazyColumn and drive [visible] with [rememberIsItemScrolledOff].
  *
- * Honest limitation: this is a translucent tinted panel with a hairline
- * edge, NOT a real backdrop blur — stock Compose cannot blur what's behind
- * a composable, and minSdk here is 26 while RenderEffect needs 31. Real
- * backdrop blur would need a third-party library (e.g. Haze), which is a
- * dependency decision this change deliberately does not make.
+ * Uses a translucent tinted panel with a hairline edge rather than backdrop
+ * blur, as Compose does not support cross-layer blur on minSdk 26 without
+ * extra dependencies.
  *
- * Tapping it scrolls back to the top when [onClick] is provided (the
- * familiar tap-the-title-bar gesture).
+ * Tapping it scrolls back to the top when [onClick] is provided.
  */
 @Composable
 fun SulaoneGlassTopBar(

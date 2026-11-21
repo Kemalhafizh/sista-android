@@ -110,7 +110,7 @@ fun SyncDebugPanel(modifier: Modifier = Modifier) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "🔧 SISTA Debug",
+                            text = "SISTA Debug",
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.weight(1f),
                             color = Color.White
@@ -125,7 +125,7 @@ fun SyncDebugPanel(modifier: Modifier = Modifier) {
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "✕",
+                            text = "X",
                             modifier = Modifier.clickable { isVisible = false },
                             color = Color.White
                         )

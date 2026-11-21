@@ -170,7 +170,7 @@ fun Modifier.springPressable(
     var buttonState by remember { mutableStateOf(ButtonState.Idle) }
     val scale by animateFloatAsState(
         targetValue = if (buttonState == ButtonState.Pressed) scaleDown else 1f,
-        // sourced from SulaoneMotionTokens.springStandard — same
+        // sourced from SulaoneMotionTokens.springStandard - same
         // exact values this already used inline, now centralized. This is
         // the app's highest-traffic spring (every springPressable() call
         // site), so the values are deliberately left byte-for-byte

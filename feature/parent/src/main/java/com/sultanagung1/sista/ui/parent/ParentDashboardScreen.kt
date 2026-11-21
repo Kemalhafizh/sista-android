@@ -89,7 +89,7 @@ fun parentShortcuts(childUuid: String?): List<ParentShortcut> = listOfNotNull(
 )
 
 /**
- * The parent's Beranda — the same layout as every role's home: who is signed
+ * The parent's Beranda - the same layout as every role's home: who is signed
  * in, the chosen child, what the school recorded this week, recent events,
  * how the child compares with the class, and the shortcuts this account may use.
  */

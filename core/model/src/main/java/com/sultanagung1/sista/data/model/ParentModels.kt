@@ -3,13 +3,13 @@ package com.sultanagung1.sista.data.model
 import com.google.gson.annotations.SerializedName
 
 /**
- * Models for Parent / Wali Murid role — matches ApiParentController
+ * Models for Parent / Wali Murid role - matches ApiParentController
  * (routes/api.php prefix('parent'), role:parent) exactly. No field here has
  * a hardcoded default: every value not provided by the backend is nullable
  * and the UI shows an honest "belum tersedia" instead of a fabricated number.
  */
 
-/** GET parent/children — real StudentResource row. */
+/** GET parent/children - real StudentResource row. */
 data class ParentChildItem(
     val uuid: String,
     val name: String,
@@ -23,7 +23,7 @@ data class ParentChildItem(
     @SerializedName("total_points") val totalPoints: Int = 0
 )
 
-/** GET parent/child/{uuid}/summary — nested `student` object. */
+/** GET parent/child/{uuid}/summary - nested `student` object. */
 data class ChildSummaryStudent(
     val uuid: String,
     val name: String,
@@ -33,7 +33,7 @@ data class ChildSummaryStudent(
 )
 
 /**
- * GET parent/child/{uuid}/summary — nested `statistics`, this academic year.
+ * GET parent/child/{uuid}/summary - nested `statistics`, this academic year.
  * Average and attendance are null when nothing has been recorded yet.
  */
 data class ChildSummaryStatistics(
@@ -48,7 +48,7 @@ data class ChildSummaryResponse(
     val statistics: ChildSummaryStatistics
 )
 
-/** GET parent/child/{uuid}/attendance — real AttendanceResource row (latest 30). */
+/** GET parent/child/{uuid}/attendance - real AttendanceResource row (latest 30). */
 data class ChildAttendanceLog(
     val id: Long,
     val date: String,
@@ -58,7 +58,7 @@ data class ChildAttendanceLog(
     @SerializedName("recorded_by") val recordedBy: String? = null
 )
 
-/** GET parent/child/{uuid}/grades — real GradeResource row. */
+/** GET parent/child/{uuid}/grades - real GradeResource row. */
 data class ChildGradeItem(
     val id: Long,
     val subject: String,

@@ -37,7 +37,7 @@ sealed interface AcademicUiEffect : UiEffect {
 data class AcademicUiState(
     val isLoading: Boolean = false,
     val selectedDay: String = ScheduleRules.defaultDay(DateUtils.nowCalendar().get(Calendar.DAY_OF_WEEK)),
-    /** True until `student/schedule` has fully answered (cache first, then network) — drives the pull-to-refresh spinner. */
+    /** True until `student/schedule` has fully answered (cache first, then network) - drives the pull-to-refresh spinner. */
     val isScheduleRefreshing: Boolean = false,
     /** Why the timetable could not be loaded (kept apart from grade errors). */
     val scheduleErrorMessage: String? = null,

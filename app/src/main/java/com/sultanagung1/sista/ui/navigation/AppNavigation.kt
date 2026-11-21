@@ -149,7 +149,7 @@ fun AppNavigation(
     }
 
     // Opens/closes the shared Reverb WebSocket connection as isLoggedIn changes
-    // (real-time infra) — obtained via Hilt so it shares the same
+    // (real-time infra) - obtained via Hilt so it shares the same
     // ReverbWebSocketManager singleton that feature ViewModels listen to.
     val webSocketSessionViewModel: WebSocketSessionViewModel = hiltViewModel()
     val activeEmergencyAlert by webSocketSessionViewModel.emergencyAlert.collectAsState()

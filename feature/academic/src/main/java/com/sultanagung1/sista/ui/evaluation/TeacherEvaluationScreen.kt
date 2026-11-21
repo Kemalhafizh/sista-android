@@ -187,7 +187,7 @@ fun TeacherEvaluationScreen(
                                             color = Emerald700
                                         )
                                         LiveStatusChip(
-                                            text = if (eval.isSubmitted) "✓ Sudah Dinilai" else "Belum Dinilai",
+                                            text = if (eval.isSubmitted) "Sudah Dinilai" else "Belum Dinilai",
                                             color = if (eval.isSubmitted) Emerald700 else AccentAmber
                                         )
                                     }
@@ -230,7 +230,7 @@ fun TeacherEvaluationScreen(
                                                 Icon(Icons.Default.Star, contentDescription = null, tint = Gold400, modifier = Modifier.size(16.dp))
                                                 Spacer(modifier = Modifier.width(6.dp))
                                                 Text(
-                                                    text = "Rating Anda: Pedagogik (${eval.pedagogyRating}★), Ketepatan (${eval.punctualityRating}★), Karakter (${eval.islamicMannerRating}★)",
+                                                    text = "Rating Anda: Pedagogik (${eval.pedagogyRating}/5), Ketepatan (${eval.punctualityRating}/5), Karakter (${eval.islamicMannerRating}/5)",
                                                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                     color = Slate700
                                                 )
@@ -271,7 +271,7 @@ fun TeacherEvaluationScreen(
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         if (survey.isSubmitted) {
-                                            LiveStatusChip(text = "✓ Terkirim", color = Emerald700)
+                                            LiveStatusChip(text = "Terkirim", color = Emerald700)
                                         }
                                     }
 
@@ -352,7 +352,7 @@ fun TeacherEvaluationScreen(
                                             )
                                         }
                                         LiveStatusChip(
-                                            text = if (isVoted) "✓ Pilihan Anda (${candidate.totalVotes} Suara)" else "${candidate.totalVotes} Suara Masuk",
+                                            text = if (isVoted) "Pilihan Anda (${candidate.totalVotes} Suara)" else "${candidate.totalVotes} Suara Masuk",
                                             color = if (isVoted) Emerald700 else Slate700
                                         )
                                     }
@@ -385,7 +385,7 @@ fun TeacherEvaluationScreen(
                                         )
                                     } else {
                                         Text(
-                                            text = "🔒 Hak suara Anda telah terverifikasi secara aman dan rahasia.",
+                                            text = "Hak suara Anda telah terverifikasi secara aman dan rahasia.",
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                             color = Emerald700
                                         )
@@ -517,7 +517,7 @@ fun TeacherEvaluationScreen(
                             onClick = {
                                 // The backend does not cryptographically verify
                                 // biometric_signature (it's an unread, always-
-                                // required string — see castVote()'s "Simulated
+                                // required string - see castVote()'s "Simulated
                                 // biometric validation" comment), so the real
                                 // security value here is this LOCAL fingerprint
                                 // gate itself: it confirms the device owner is

@@ -34,7 +34,7 @@ import java.util.Locale
  * that timestamp via [onRequestAnnotate] so the caller can prompt for a note
  * and call the annotate API; tapping an existing marker (either mode) shows
  * that note. The waveform itself is decoded from the real audio file
- * (AudioWaveformExtractor) — not synthesized — so it reflects the actual
+ * (AudioWaveformExtractor) - not synthesized - so it reflects the actual
  * recitation, not a generic placeholder shape.
  */
 @Composable

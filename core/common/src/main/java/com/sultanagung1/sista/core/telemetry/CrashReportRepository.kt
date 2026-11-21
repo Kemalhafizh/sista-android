@@ -65,7 +65,7 @@ class CrashReportRepository(private val context: Context) {
         return try {
             val file = File(reportsDir, "crash_${report.reportId}.json")
             file.writeText(report.toJsonString())
-            Log.d(tag, "💾 Crash report saved to: ${file.absolutePath}")
+            Log.d(tag, "Crash report saved to: ${file.absolutePath}")
             true
         } catch (e: Throwable) {
             Log.e(tag, "Failed to save crash report: ${e.message}")
@@ -135,32 +135,32 @@ class CrashReportRepository(private val context: Context) {
      */
     fun exportReportSummary(report: CrashReport): String {
         val sb = StringBuilder()
-        sb.append("📋 *LAPORAN DIAGNOSTIK KENDALA APLIKASI SISTA*\n")
+        sb.append("*LAPORAN DIAGNOSTIK KENDALA APLIKASI SISTA*\n")
         sb.append("------------------------------------------\n")
-        sb.append("🆔 ID Tiket: ${report.reportId.take(8)}\n")
-        sb.append("⏰ Waktu: ${report.getFormattedDate()}\n")
-        sb.append("⚠️ Tipe Kendala: ${report.exceptionType}\n")
-        sb.append("💬 Pesan: ${report.exceptionMessage}\n\n")
+        sb.append("ID Tiket: ${report.reportId.take(8)}\n")
+        sb.append("Waktu: ${report.getFormattedDate()}\n")
+        sb.append("Tipe Kendala: ${report.exceptionType}\n")
+        sb.append("Pesan: ${report.exceptionMessage}\n\n")
 
-        sb.append("📱 *Spesifikasi Perangkat:*\n")
+        sb.append("*Spesifikasi Perangkat:*\n")
         report.deviceInfo.forEach { (k, v) ->
-            sb.append("• $k: $v\n")
+            sb.append("- $k: $v\n")
         }
         sb.append("\n")
 
-        sb.append("👤 *Konteks Pengguna:*\n")
+        sb.append("*Konteks Pengguna:*\n")
         report.userContext.forEach { (k, v) ->
-            sb.append("• $k: $v\n")
+            sb.append("- $k: $v\n")
         }
         sb.append("\n")
 
-        sb.append("🍞 *Jejak Aktivitas Terakhir (Breadcrumbs):*\n")
+        sb.append("*Jejak Aktivitas Terakhir (Breadcrumbs):*\n")
         report.breadcrumbs.takeLast(10).forEach { bc ->
-            sb.append("• $bc\n")
+            sb.append("- $bc\n")
         }
         sb.append("\n")
 
-        sb.append("🛠️ *Stack Trace Singkat:*\n")
+        sb.append("*Stack Trace Singkat:*\n")
         val shortTrace = report.stackTrace.lines().take(8).joinToString("\n")
         sb.append("```\n$shortTrace\n```\n")
         sb.append("------------------------------------------\n")

@@ -7,7 +7,7 @@ import com.google.gson.annotations.SerializedName
  *
  * AdminMobileDashboardController::dashboard only returns total_students,
  * unpaid_billings, attendance_rate, and a pending_approvals COUNT (not a
- * list) — there is no backend source for principal_name, academic_year,
+ * list) - there is no backend source for principal_name, academic_year,
  * teachers_present_today, active_cbt_exams_count, spp_collection_rate,
  * critical_alerts, or a detailed pending-approvals list. Fields below that
  * have no backend source are intentionally absent rather than defaulted to
@@ -24,7 +24,7 @@ data class AdminDashboardData(
  * AdminMobileDashboardController::kpiDetail()
  * now computes sppPaymentRatioByCohort and cbtServerUsage for real (previously
  * the backend comment literally said "Dummy or expanded KPI details").
- * teacherAttendanceRate stays null on purpose — there is still no backing
+ * teacherAttendanceRate stays null on purpose - there is still no backing
  * data anywhere in the schema for a teacher's own attendance (Attendance is
  * student_id-scoped only); teacherAttendanceRateNote carries the backend's
  * explanation for why, instead of a fabricated percentage.

@@ -18,7 +18,7 @@ class ScannerRepository(private val apiService: ScannerMobileApiService) {
     private val gson = Gson()
 
     // These endpoints return the SAME {valid, message, ...} shape whether
-    // the HTTP status is 200 or 422 — Retrofit only populates body() on a
+    // the HTTP status is 200 or 422 - Retrofit only populates body() on a
     // 2xx response, so the 422 case is parsed from errorBody() instead of
     // being treated as a network-level failure.
     private inline fun <reified T> bodyOrParsedError(response: Response<T>): T? {

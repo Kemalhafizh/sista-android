@@ -120,7 +120,7 @@ fun QrScannerScreen(
                         analysis.setAnalyzer(cameraExecutor) { imageProxy ->
                             val mediaImage = imageProxy.image
                             // viewModel.isScanning.value (not the recomposed
-                            // `isScanning` local) is read here — this analyzer
+                            // `isScanning` local) is read here - this analyzer
                             // lambda is created once by AndroidView's factory,
                             // so it must always read live state directly from
                             // the ViewModel rather than a captured snapshot.
@@ -149,7 +149,7 @@ fun QrScannerScreen(
                             )
                         } catch (_: Exception) {
                             // Real bind failure (e.g. no back camera on this
-                            // device) — the manual-entry fallback below
+                            // device) - the manual-entry fallback below
                             // remains available either way.
                         }
                     }, ContextCompat.getMainExecutor(ctx))

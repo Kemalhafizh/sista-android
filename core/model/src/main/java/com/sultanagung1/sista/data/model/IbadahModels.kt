@@ -29,7 +29,7 @@ data class MutabaahLogItem(
 )
 
 /**
- * Matches TahfidzLogResource.php — real Qur'an memorization (setoran) log,
+ * Matches TahfidzLogResource.php - real Qur'an memorization (setoran) log,
  * distinct from the audio-recording+grading workflow TahsinRecorderScreen
  * implies; there is no backend support for that workflow yet.
  */

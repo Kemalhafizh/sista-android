@@ -148,7 +148,7 @@ internal val DarkExtendedColors = ExtendedColors(
 
 internal val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }
 
-// Display preferences (DisplayPreferences.kt) — kept here with every other colour.
+// Display preferences (DisplayPreferences.kt) - kept here with every other colour.
 
 /** True black behind everything, so OLED pixels switch off; cards stay a step above it. */
 internal fun ColorScheme.amoledBlack(): ColorScheme = copy(

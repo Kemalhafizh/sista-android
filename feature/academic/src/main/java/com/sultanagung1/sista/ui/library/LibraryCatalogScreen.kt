@@ -99,7 +99,7 @@ fun LibraryCatalogScreen(
                 }
             }
 
-            // Pull-to-refresh used to call selectTab() — which reloads nothing —
+            // Pull-to-refresh used to call selectTab() - which reloads nothing —
             // and spin for a fixed 600 ms. It now reloads and spins exactly as
             // long as the real request runs.
             var refreshRequested by remember { mutableStateOf(false) }
@@ -249,7 +249,7 @@ fun LibraryCatalogScreen(
                                             color = Slate100
                                         ) {
                                             Text(
-                                                text = "📍 ${book.shelfLocation} (ISBN: ${book.isbn})",
+                                                text = "Rak: ${book.shelfLocation} (ISBN: ${book.isbn})",
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                 color = Slate700,
                                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -271,7 +271,7 @@ fun LibraryCatalogScreen(
                     }
 
                     1 -> {
-                        // My Active Loans Tab — "no loans" is only claimed once loaded.
+                        // My Active Loans Tab: "no loans" is only claimed once loaded.
                         if (uiState.myLoans.isEmpty() && uiState.isLoading) {
                             item { SulaoneTieredLoading(isLoading = true) { BookListSkeleton(rows = 2) } }
                         } else if (uiState.myLoans.isEmpty() && uiState.errorMessage != null) {
@@ -310,7 +310,7 @@ fun LibraryCatalogScreen(
                                                 color = if (isCritical) AccentAmber else Emerald700
                                             ) {
                                                 Text(
-                                                    text = if (isCritical) "⚠️ Sisa ${loan.daysRemaining} Hari (H-1)" else "Sisa ${loan.daysRemaining} Hari",
+                                                    text = if (isCritical) "Segera: Sisa ${loan.daysRemaining} Hari (H-1)" else "Sisa ${loan.daysRemaining} Hari",
                                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                                     color = Color.White,
                                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)

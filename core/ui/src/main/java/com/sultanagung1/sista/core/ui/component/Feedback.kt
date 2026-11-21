@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 
-/** Nothing to show — says why, and what to do next when there is something to do. */
+/** Nothing to show - says why, and what to do next when there is something to do. */
 @Composable
 fun EmptyState(
     title: String,

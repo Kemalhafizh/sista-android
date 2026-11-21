@@ -24,7 +24,7 @@ data class DisciplineSummary(
     @SerializedName("next_warning_threshold") val nextWarningThreshold: Int? = null,
     @SerializedName("last_updated") val lastUpdated: String? = null,
     @SerializedName("rules") val rules: List<DisciplineRule> = emptyList(),
-    // Whose numbers these are — a parent may have several children.
+    // Whose numbers these are - a parent may have several children.
     @SerializedName("student") val student: DisciplineStudent? = null
 )
 
@@ -60,7 +60,7 @@ data class WarningLetterItem(
     @SerializedName("is_signed") val isSigned: Boolean = false,
     @SerializedName("signed_at") val signedAt: String? = null,
     @SerializedName("notes") val notes: String? = null,
-    // True only for this student's own parent while unsigned — the same rule
+    // True only for this student's own parent while unsigned - the same rule
     // the sign endpoint enforces.
     @SerializedName("can_sign") val canSign: Boolean = false
 )

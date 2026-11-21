@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 data class RaporStudentData(
     val id: Long,
     val name: String,
-    // Null when this user has no linked Student profile row yet — the
+    // Null when this user has no linked Student profile row yet - the
     // backend no longer fabricates a placeholder NISN/class for everyone.
     val nisn: String? = null,
     @SerializedName("class_name") val className: String? = null

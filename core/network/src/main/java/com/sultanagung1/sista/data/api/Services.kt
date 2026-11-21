@@ -95,7 +95,7 @@ interface CbtApiService {
         @Body request: CbtForceCloseRequest
     ): Response<Map<String, Any>>
 
-    // === Live Proctoring — liveness heartbeat ===
+    // === Live Proctoring - liveness heartbeat ===
 
     @POST("student/cbt/exams/{id}/heartbeat")
     suspend fun sendHeartbeat(
@@ -109,7 +109,7 @@ interface CbtApiService {
         @Field("type") type: String
     ): Response<Map<String, Any>>
 
-    // === Teacher Proctor — Live Token Distribution & Student Reset ===
+    // === Teacher Proctor - Live Token Distribution & Student Reset ===
 
     @GET("teacher/cbt/exams")
     suspend fun getTeacherProctorExams(): Response<CbtApiEnvelope<List<TeacherCbtExamItem>>>

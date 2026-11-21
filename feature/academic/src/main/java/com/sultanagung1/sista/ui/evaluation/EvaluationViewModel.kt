@@ -94,7 +94,7 @@ class EvaluationViewModel @Inject constructor(private val repository: Evaluation
         }
     }
 
-    /** Stages a local star rating for [facilityId] — not yet sent to the server until submitFacilitySurveys(). */
+    /** Stages a local star rating for [facilityId] - not yet sent to the server until submitFacilitySurveys(). */
     fun rateFacility(facilityId: Long, rating: Int) {
         _uiState.update { state ->
             state.copy(
@@ -105,7 +105,7 @@ class EvaluationViewModel @Inject constructor(private val repository: Evaluation
         }
     }
 
-    /** Submits one real POST per rated (and not-yet-submitted) facility — the backend only accepts one facility_id per call. */
+    /** Submits one real POST per rated (and not-yet-submitted) facility - the backend only accepts one facility_id per call. */
     fun submitFacilitySurveys() {
         val toSubmit = _uiState.value.facilitySurveys.filter { it.satisfactionLevel > 0 && !it.isSubmitted }
         if (toSubmit.isEmpty()) {
@@ -144,7 +144,7 @@ class EvaluationViewModel @Inject constructor(private val repository: Evaluation
 
     /**
      * [biometricSignature] must come from a real local BiometricVault
-     * confirmation (see TeacherEvaluationScreen's vote dialog) — the
+     * confirmation (see TeacherEvaluationScreen's vote dialog) - the
      * backend does not cryptographically verify this field (see
      * EvaluationMobileApiController::castVote()'s "Simulated biometric
      * validation" comment), so the ONLY real security value it carries is

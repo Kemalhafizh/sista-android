@@ -51,7 +51,7 @@ import com.sultanagung1.sista.feature.teacher.R
  * POST teacher/cbt/exams. Everything shown here is either typed by the teacher
  * or read from the server: subject/class come from the teacher's own schedule,
  * images are uploaded as soon as they're picked, and the entry token is never
- * made on the phone — the server issues it and the proctor room shows it.
+ * made on the phone - the server issues it and the proctor room shows it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -267,7 +267,7 @@ fun TeacherCreateExamForm(
     }
 }
 
-// --- Section 1: exam info ------------------------------------------------------
+// Section 1: exam info
 
 @Composable
 private fun ExamInfoSection(
@@ -375,7 +375,7 @@ private fun ExamInfoSection(
     }
 }
 
-// --- Section 2: rules the server actually enforces -----------------------------
+// Section 2: rules the server actually enforces
 
 @Composable
 private fun ExamRulesSection(
@@ -459,7 +459,7 @@ private fun ExamRulesSection(
     }
 }
 
-// --- Section 3: questions --------------------------------------------------------
+// Section 3: questions
 
 @Composable
 private fun QuestionsSection(
@@ -900,7 +900,7 @@ private fun DraftImageCard(
     }
 }
 
-// --- Publish ---------------------------------------------------------------------
+// Publish
 
 @Composable
 private fun PublishSection(
@@ -1015,7 +1015,7 @@ private fun PublishSection(
     }
 }
 
-/** Built only from the server's 201 response — nothing here is assumed. */
+/** Built only from the server's 201 response - nothing here is assumed. */
 @Composable
 private fun ExamCreatedDialog(
     exam: TeacherCreatedExam,
@@ -1069,7 +1069,7 @@ private fun ExamCreatedDialog(
     )
 }
 
-// --- Small building blocks ---------------------------------------------------------
+// Small building blocks
 
 @Composable
 private fun SectionHeader(
@@ -1139,7 +1139,7 @@ private fun InfoNote(
     }
 }
 
-// --- Helpers -------------------------------------------------------------------------
+// Helpers
 
 /**
  * Dropdown labels, one per choice. Two schedule rows can carry the same

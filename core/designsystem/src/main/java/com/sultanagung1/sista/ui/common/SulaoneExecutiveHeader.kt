@@ -56,13 +56,7 @@ data class HeaderMetadataChip(
 )
 
 /**
- * Unified Modern Executive Top App Bar for Teacher, Parent, and Admin roles.
- *
- * Adopts the elegant minimalism of Apple HIG & Material 3:
- * - Clean theme-aware surface with subtle 0.5dp divider
- * - WCAG 2.2 AA 48dp touch targets with haptic micro-interactions
- * - Polished monogram avatar with role badge & verification checkmark
- * - Adaptive metadata chips with live status indicators
+ * Shared top app bar for Teacher, Parent, and Admin screens.
  */
 @Composable
 fun SulaoneExecutiveHeader(
@@ -81,10 +75,10 @@ fun SulaoneExecutiveHeader(
     val timeGreeting = remember {
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         when (hour) {
-            in 3..10 -> "Selamat Pagi ☀️"
-            in 11..14 -> "Selamat Siang 🌤️"
-            in 15..17 -> "Selamat Sore 🌅"
-            else -> "Selamat Malam 🌙"
+            in 3..10 -> "Selamat Pagi"
+            in 11..14 -> "Selamat Siang"
+            in 15..17 -> "Selamat Sore"
+            else -> "Selamat Malam"
         }
     }
 

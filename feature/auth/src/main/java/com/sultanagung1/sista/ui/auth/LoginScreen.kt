@@ -65,7 +65,7 @@ import com.sultanagung1.sista.core.ui.theme.StatusTone
 
 /**
  * One sign-in for everyone: students, teachers, parents and staff use the
- * same form. There is no role picker — the server knows the account's role
+ * same form. There is no role picker - the server knows the account's role
  * and the app builds its menus from what the server says the account may
  * use (me/capabilities), so choosing a "role" here would decide nothing.
  */

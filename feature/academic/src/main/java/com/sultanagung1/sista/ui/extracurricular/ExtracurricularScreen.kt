@@ -135,7 +135,7 @@ fun ExtracurricularScreen(
                                             )
                                         }
                                         LiveStatusChip(
-                                            text = if (ekskul.isRegistered) "✓ Terdaftar (${ekskul.memberCount} Siswa)" else "${ekskul.memberCount} Anggota",
+                                            text = if (ekskul.isRegistered) "Terdaftar (${ekskul.memberCount} Siswa)" else "${ekskul.memberCount} Anggota",
                                             color = if (ekskul.isRegistered) Emerald700 else Slate600
                                         )
                                     }
@@ -161,13 +161,13 @@ fun ExtracurricularScreen(
                                     ) {
                                         Column(modifier = Modifier.padding(10.dp)) {
                                             Text(
-                                                text = "⏰ Jadwal: ${ekskul.trainingSchedule}",
+                                                text = "Jadwal: ${ekskul.trainingSchedule}",
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                 color = Slate800,
                                                 fontWeight = FontWeight.SemiBold
                                             )
                                             Text(
-                                                text = "📍 Lokasi: ${ekskul.location}",
+                                                text = "Lokasi: ${ekskul.location}",
                                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                                 color = Slate600
                                             )

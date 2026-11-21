@@ -67,7 +67,7 @@ fun NavGraphBuilder.settingsNavGraph(
     downloadManager: DownloadManager,
     inAppUpdateManager: InAppUpdateManager
 ) {
-    // --- Profile & Settings ---
+    // Profile & Settings
     guardedComposable(Screen.Profile.route) {
         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
             val loginViewModel: LoginViewModel = hiltViewModel()
@@ -155,7 +155,7 @@ fun NavGraphBuilder.settingsNavGraph(
         }
     }
 
-    // --- Scanner (event, library, visitor) ---
+    // Scanner (event, library, visitor)
 
     guardedComposable(Screen.QrScanner.route) {
         val viewModel: ScannerViewModel = hiltViewModel()
@@ -165,7 +165,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Ibadah & Islamic ---
+    // Ibadah & Islamic
     guardedComposable(Screen.Mutabaah.route) {
         val viewModel: IbadahViewModel = hiltViewModel()
         MutabaahScreen(
@@ -214,7 +214,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Keuangan, Bimbingan Konseling & Lapor Perundungan ---
+    // Keuangan, Bimbingan Konseling & Lapor Perundungan
     guardedComposable(Screen.Billing.route) {
         BillingScreen(
             onNavigateBack = { navController.popBackStack() }
@@ -228,7 +228,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Counseling BK ---
+    // Counseling BK
     guardedComposable(Screen.CounselingDashboard.route) {
         val viewModel: CounselingViewModel = hiltViewModel()
         CounselingDashboardScreen(
@@ -264,7 +264,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Documents & PDF Management ---
+    // Documents & PDF Management
     guardedComposable(
         route = Screen.PdfViewer.route,
         arguments = listOf(
@@ -306,7 +306,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Pembaruan Aplikasi ---
+    // Pembaruan Aplikasi
     guardedComposable(Screen.InAppUpdate.route) {
         UpdatePromptScreen(
             updateManager = inAppUpdateManager,
@@ -314,7 +314,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- Kesiswaan & Operasional Sekolah ---
+    // Kesiswaan & Operasional Sekolah
     guardedComposable(
         route = Screen.Discipline.route,
         // Read by DisciplineViewModel through its SavedStateHandle.
@@ -369,7 +369,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- SPMB / PPDB ---
+    // SPMB / PPDB
     guardedComposable(Screen.SpmbMobile.route) {
         val viewModel: SpmbViewModel = hiltViewModel()
         SpmbInfoScreen(
@@ -420,7 +420,7 @@ fun NavGraphBuilder.settingsNavGraph(
         )
     }
 
-    // --- UKS Digital ---
+    // UKS Digital
     // Guarded like every destination by the server's feature list (uks.record).
     guardedComposable(Screen.UksVisit.route) {
         val viewModel: UksViewModel = hiltViewModel()

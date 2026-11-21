@@ -33,7 +33,7 @@ data class UksUiState(
     val isSavingVisit: Boolean = false,
     val errorMessage: String? = null,
     val successMessage: String? = null,
-    // === Real student search for the record-visit form — replaces the old
+    // === Real student search for the record-visit form - replaces the old
     // free-text student name field, which had no way to resolve a real
     // student_id to save the visit against. ===
     val studentQuery: String = "",
@@ -73,7 +73,7 @@ class UksViewModel @Inject constructor(
     }
 
     /**
-     * Loads real visits/screening/medicines — no sample-data fallback on
+     * Loads real visits/screening/medicines - no sample-data fallback on
      * failure. A load error now surfaces honestly via errorMessage instead
      * of silently substituting fabricated records that looked identical to
      * real ones.
@@ -81,7 +81,7 @@ class UksViewModel @Inject constructor(
     fun loadData(studentId: String? = null) {
         _uiState.update { it.copy(isLoading = true, errorMessage = null) }
         // All visits from getTodayVisits(studentId) belong to this one
-        // student — the endpoint is scoped that way — so the display name
+        // student - the endpoint is scoped that way - so the display name
         // comes from who was looked up, not per-item (the API response
         // itself carries no student name field, since it doesn't need one).
         val displayName = _uiState.value.selectedStudent?.name
@@ -208,7 +208,7 @@ class UksViewModel @Inject constructor(
     }
 
     /**
-     * Saves a real UKS visit — requires a real selected student ([selectStudent])
+     * Saves a real UKS visit - requires a real selected student ([selectStudent])
      * rather than a free-text name, since the backend needs a real student_id.
      */
     fun recordVisit(

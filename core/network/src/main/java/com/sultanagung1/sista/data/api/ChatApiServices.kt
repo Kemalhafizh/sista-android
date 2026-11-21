@@ -16,7 +16,7 @@ import retrofit2.http.*
  *
  * Both sends are @Multipart (not a JSON @Body) because ApiParentController /
  * ApiTeacherController's sendMessage() accepts an optional `attachment` file
- * alongside the text fields — `attachment` is nullable and Retrofit omits a
+ * alongside the text fields - `attachment` is nullable and Retrofit omits a
  * null @Part entirely, so a caption-only message still works.
  */
 interface ChatApiService {
@@ -43,7 +43,7 @@ interface ChatApiService {
         @Part attachment: MultipartBody.Part?
     ): Response<com.sultanagung1.sista.core.network.ApiEnvelope<ParentMessageDto>>
 
-    // Real endpoint (not enveloped) — used for the "new consultation" teacher picker,
+    // Real endpoint (not enveloped) - used for the "new consultation" teacher picker,
     // since no dedicated "teachers available for parent consultation" endpoint exists.
     @GET("evaluations/teachers")
     suspend fun getTeacherDirectory(): Response<List<TeacherDirectoryItem>>
@@ -51,7 +51,7 @@ interface ChatApiService {
 
 interface NotificationApiService {
     // Real endpoint, finally wired: PushNotificationService::registerDeviceToken()
-    // always existed but had no HTTP entry point until now — this is the
+    // always existed but had no HTTP entry point until now - this is the
     // symmetric POST to the already-real GET/DELETE mobile/devices routes,
     // returning a plain response()->json(...), not the ApiResponseTrait
     // envelope the other 3 endpoints below use.

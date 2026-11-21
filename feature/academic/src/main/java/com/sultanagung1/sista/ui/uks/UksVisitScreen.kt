@@ -424,7 +424,7 @@ fun RecordVisitDialog(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Real student search — replaces the old free-text name
+                    // Real student search - replaces the old free-text name
                     // field, which had no way to resolve a real student_id
                     // for the backend to save the visit against.
                     Column {

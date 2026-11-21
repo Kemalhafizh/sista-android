@@ -2,7 +2,7 @@ package com.sultanagung1.sista.data.model
 
 import com.google.gson.annotations.SerializedName
 
-/** Real weekly recurring teaching slot — GET teacher/schedule (ScheduleResource). */
+/** Real weekly recurring teaching slot - GET teacher/schedule (ScheduleResource). */
 data class TeacherScheduleSlot(
     val id: Long,
     val day: String?,
@@ -15,7 +15,7 @@ data class TeacherScheduleSlot(
     @SerializedName("room_name") val roomName: String? = null
 )
 
-/** Real dated journal entry — GET/POST teacher/journals (TeachingJournalResource). */
+/** Real dated journal entry - GET/POST teacher/journals (TeachingJournalResource). */
 data class TeachingJournalEntry(
     val uuid: String,
     @SerializedName("teaching_date") val teachingDate: String?,
@@ -35,7 +35,7 @@ data class TeachingJournalEntry(
     val status: String?
 )
 
-/** Real request body — POST teacher/journals. */
+/** Real request body - POST teacher/journals. */
 data class StoreJournalRequest(
     @SerializedName("subject_id") val subjectId: Long,
     @SerializedName("classroom_id") val classroomId: Long,
@@ -50,7 +50,7 @@ data class StoreJournalRequest(
     @SerializedName("students_absent") val studentsAbsent: Int
 )
 
-// --- UI-facing shapes consumed by TeachingJournalMobileScreen / JournalFormScreen ---
+// UI-facing shapes consumed by TeachingJournalMobileScreen / JournalFormScreen
 // Kept separate from the wire models above so the screens stay simple, but every
 // instance is now built from real TeacherScheduleSlot/TeachingJournalEntry data —
 // no more hardcoded sample fallback.
@@ -74,7 +74,7 @@ data class JournalScheduleItem(
     val isCompetencyAchieved: Boolean = true,
     val notes: String? = null,
     val followUp: String? = null,
-    /** A real journal entry can no longer be edited — the backend exposes no update endpoint. */
+    /** A real journal entry can no longer be edited - the backend exposes no update endpoint. */
     val isEditable: Boolean = true,
     /** `teaching_journals.status` (draft, submitted, reviewed) once a journal exists. */
     val status: String? = null

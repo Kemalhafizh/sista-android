@@ -114,7 +114,7 @@ class SpmbViewModel @Inject constructor(
         _uiState.update { it.copy(currentStep = (it.currentStep - 1).coerceAtLeast(1), errorMessage = null) }
     }
 
-    // Real files picked from the device, keyed by docType — held here rather
+    // Real files picked from the device, keyed by docType - held here rather
     // than in SpmbRegistrationDraft (a :core:model class with zero Android
     // dependency by design) and uploaded once a real registration_number
     // exists (registration happens at Step 4, after documents are picked at
@@ -159,7 +159,7 @@ class SpmbViewModel @Inject constructor(
                         }
                         // Real documents picked in Step 3 can only be sent now
                         // that a real registration_number exists to attach
-                        // them to — a failure here doesn't undo the
+                        // them to - a failure here doesn't undo the
                         // registration, it's surfaced separately below.
                         uploadPickedDocuments(regNumber)
                         trackRegistration(regNumber)
@@ -214,7 +214,7 @@ class SpmbViewModel @Inject constructor(
                                     track = status.track,
                                     status = status.verificationStatus,
                                     // No payment-gateway integration exists for
-                                    // SPMB yet, so this can't be verified — left
+                                    // SPMB yet, so this can't be verified - left
                                     // false rather than always claiming "paid".
                                     paymentVerified = false,
                                     timeline = buildTimeline(status.verificationStatus),
@@ -236,7 +236,7 @@ class SpmbViewModel @Inject constructor(
 
     /**
      * A best-effort visual timeline derived from the real verification
-     * status — the backend has no per-step timestamp columns (no CBT/
+     * status - the backend has no per-step timestamp columns (no CBT/
      * interview scheduling exists yet either, see spmbCheckStatus()), so
      * only the two steps backed by a real status transition get a real
      * "completed" state; the rest show as pending with no fabricated dates.

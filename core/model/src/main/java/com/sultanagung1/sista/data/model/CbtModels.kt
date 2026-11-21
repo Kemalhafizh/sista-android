@@ -3,7 +3,7 @@ package com.sultanagung1.sista.data.model
 import com.google.gson.annotations.SerializedName
 
 /**
- * GET student/cbt/exams — mirrors ApiStudentController::cbtExams(). Only
+ * GET student/cbt/exams - mirrors ApiStudentController::cbtExams(). Only
  * published (or completed) exams of the student's class are listed. What the
  * server leaves out is null here, not a guessed subject, duration or pass mark.
  */
@@ -17,7 +17,7 @@ data class CbtExamItem(
     @SerializedName("duration_minutes") val durationMinutes: Int? = null,
     @SerializedName("total_questions") val totalQuestions: Int? = null,
     @SerializedName("passing_score") val passingScore: Double? = null,
-    @SerializedName("status") val status: String? = null, // "published" or "completed" — not a lifecycle state
+    @SerializedName("status") val status: String? = null, // "published" or "completed" - not a lifecycle state
     /** ISO-8601. */
     @SerializedName("starts_at") val startsAt: String? = null,
     @SerializedName("ends_at") val endsAt: String? = null,
@@ -67,7 +67,7 @@ data class CbtOptionItem(
 // === Teacher Exam & Question Authoring Models ===
 
 /**
- * POST teacher/cbt/exams — mirrors ApiTeacherController::storeExamWithQuestions().
+ * POST teacher/cbt/exams - mirrors ApiTeacherController::storeExamWithQuestions().
  * The previous shape sent `subject_name`, `target_class` and a client-made
  * `token`, none of which the server accepts: the subject and class are real
  * ids (from the teacher's own schedule), and the entry token is only ever
@@ -108,7 +108,7 @@ data class TeacherCreatedExam(
     @SerializedName("end_time") val endTime: String? = null,
     @SerializedName("duration_minutes") val durationMinutes: Int,
     @SerializedName("total_questions") val totalQuestions: Int,
-    // Same rule the token endpoint enforces — only open the proctor screen when true.
+    // Same rule the token endpoint enforces - only open the proctor screen when true.
     @SerializedName("can_view_token") val canViewToken: Boolean = false
 )
 
@@ -133,7 +133,7 @@ data class CbtSubmitRequest(
     @SerializedName("time_spent_seconds") val timeSpentSeconds: Long? = null
 )
 
-/** POST student/cbt/exams/{id}/submit response — mirrors ApiStudentController::cbtSubmitExam() exactly. */
+/** POST student/cbt/exams/{id}/submit response - mirrors ApiStudentController::cbtSubmitExam() exactly. */
 data class CbtSubmitResponse(
     @SerializedName("exam_id") val examId: Long,
     @SerializedName("title") val title: String,
@@ -201,7 +201,7 @@ data class CbtTokenValidationResponse(
     // the student's own numeric id, needed to subscribe to
     // private-cbt.exam.{examId}.student.{studentId} for proctor interventions.
     @SerializedName("student_id") val studentId: Long? = null,
-    // The exam's real lockout threshold — must drive CbtAntiCheatEngine's
+    // The exam's real lockout threshold - must drive CbtAntiCheatEngine's
     // maxViolationsAllowed instead of a hardcoded value, since it's
     // configurable per-exam and the backend enforces this exact number.
     @SerializedName("max_violations") val maxViolations: Int? = null,
@@ -248,7 +248,7 @@ data class CbtForceCloseResponse(
     @SerializedName("force_close_reason") val forceCloseReason: String? = null
 )
 
-// === Teacher Proctor — Live Token Distribution & Student Reset ===
+// === Teacher Proctor - Live Token Distribution & Student Reset ===
 
 data class CbtApiEnvelope<T>(
     @SerializedName("success") val success: Boolean = false,
@@ -257,7 +257,7 @@ data class CbtApiEnvelope<T>(
 )
 
 /**
- * GET teacher/cbt/exams — mirrors CbtAccessControlApiController::teacherExams().
+ * GET teacher/cbt/exams - mirrors CbtAccessControlApiController::teacherExams().
  * Only exams this teacher can proctor (UTS/UAS as operator, others as creator),
  * published and not yet ended.
  */

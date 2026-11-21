@@ -105,7 +105,7 @@ class CalendarViewModel @Inject constructor(
                     is NetworkResult.Success -> {
                         val apiEvents = result.data.map(CalendarEventMapper::toEvent)
                         // An empty result is a real, honest state (no events
-                        // this month) — no longer silently replaced with
+                        // this month) - no longer silently replaced with
                         // fabricated events.
                         _uiState.update { it.copy(isLoading = false, events = apiEvents) }
                     }

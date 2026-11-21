@@ -15,12 +15,12 @@ data class AchievementItem(
 )
 
 /**
- * NOTE: blockchain_hash is not a real blockchain transaction hash — the
+ * NOTE: blockchain_hash is not a real blockchain transaction hash - the
  * backend (App\Services\Blockchain\BlockchainCredentialService) generates it
  * locally as `'0x' . hash('sha256', ...)` with no actual blockchain network
  * involved (its own code even names the variable $mockTxHash). Flagged for a
  * product decision on whether to keep presenting it as "blockchain" or be
- * explicit that it's a local verification hash — left as-is (out of scope
+ * explicit that it's a local verification hash - left as-is (out of scope
  * for this pass) rather than unilaterally reworking that subsystem.
  */
 data class CertificateItem(

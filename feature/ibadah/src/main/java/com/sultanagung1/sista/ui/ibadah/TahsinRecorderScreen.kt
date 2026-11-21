@@ -330,7 +330,7 @@ fun TahsinRecorderScreen(
             }
 
             // A real recorder/playback failure (mic denied, no file written,
-            // MediaPlayer couldn't read the file) — never silently ignored.
+            // MediaPlayer couldn't read the file) - never silently ignored.
             recorderError?.let { error ->
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(

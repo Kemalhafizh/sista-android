@@ -69,7 +69,7 @@ class AchievementViewModel @Inject constructor(private val repository: Achieveme
         }
     }
 
-    /** [certificateImageBase64] must be a real photo the user picked — never a placeholder string. */
+    /** [certificateImageBase64] must be a real photo the user picked - never a placeholder string. */
     fun uploadAchievement(title: String, field: String, level: String, organizer: String, date: String, certificateImageBase64: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }

@@ -5,7 +5,7 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Shared "what time is it right now" source for the whole app — every date/day
+ * Shared "what time is it right now" source for the whole app - every date/day
  * lookup goes through here instead of a raw `Calendar.getInstance()` at the call
  * site, so it automatically benefits from [applyServerOffset] without touching
  * every caller.
@@ -21,7 +21,7 @@ import java.util.Locale
  * `DateUtils.now*()` call below is then corrected by that delta.
  *
  * Until the first successful sync, [nowMillis] simply returns the device clock
- * unmodified (offset 0) — the app must still work correctly offline / before
+ * unmodified (offset 0) - the app must still work correctly offline / before
  * the first server round-trip, just without the anti-tamper guarantee yet.
  */
 object DateUtils {
@@ -47,7 +47,7 @@ object DateUtils {
     /** True once at least one server time sync has succeeded this process lifetime. */
     fun isServerTimeSynced(): Boolean = serverSynced
 
-    /** Milliseconds since the last successful sync, via the boot-clock (immune to wall-clock edits) — for staleness checks. */
+    /** Milliseconds since the last successful sync, via the boot-clock (immune to wall-clock edits) - for staleness checks. */
     fun millisSinceLastSync(): Long =
         if (!serverSynced) Long.MAX_VALUE else android.os.SystemClock.elapsedRealtime() - lastSyncElapsedRealtimeMillis
 
@@ -56,7 +56,7 @@ object DateUtils {
 
     fun nowCalendar(): Calendar = Calendar.getInstance().apply { timeInMillis = nowMillis() }
 
-    /** e.g. "Senin" — matches the `day` column stored on the backend's Schedule rows. */
+    /** e.g. "Senin" - matches the `day` column stored on the backend's Schedule rows. */
     fun todayDayNameIndonesian(): String = INDONESIAN_DAYS[nowCalendar().get(Calendar.DAY_OF_WEEK) - 1]
 
     fun todayIso(): String = ISO_DATE_FORMAT.format(nowCalendar().time)
@@ -67,7 +67,7 @@ object DateUtils {
         return ISO_DATE_FORMAT.format(cal.time)
     }
 
-    /** Minutes since local midnight, server-corrected — the common unit for comparing against `HH:mm` schedule times. */
+    /** Minutes since local midnight, server-corrected - the common unit for comparing against `HH:mm` schedule times. */
     fun nowMinutesOfDay(): Int {
         val cal = nowCalendar()
         return cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)

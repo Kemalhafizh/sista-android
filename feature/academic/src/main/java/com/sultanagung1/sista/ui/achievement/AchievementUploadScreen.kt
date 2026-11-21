@@ -223,7 +223,7 @@ fun AchievementUploadScreen(
                                             )
                                         }
                                         LiveStatusChip(
-                                            text = if (isValidated) "✓ Disahkan Sekolah" else "⏳ Menunggu Verifikasi",
+                                            text = if (isValidated) "Disahkan Sekolah" else "Menunggu Verifikasi",
                                             color = if (isValidated) Emerald700 else AccentAmber
                                         )
                                     }
@@ -237,7 +237,7 @@ fun AchievementUploadScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = "Penyelenggara: ${ach.organizer} • Tanggal: ${ach.date}",
+                                        text = "Penyelenggara: ${ach.organizer} - Tanggal: ${ach.date}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -248,7 +248,7 @@ fun AchievementUploadScreen(
                                         color = Slate100
                                     ) {
                                         Text(
-                                            text = "🏅 Bidang: ${ach.field} (+${ach.pointsEarned} Poin Portofolio SNBP)",
+                                            text = "Bidang: ${ach.field} (+${ach.pointsEarned} Poin Portofolio SNBP)",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = Slate700,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

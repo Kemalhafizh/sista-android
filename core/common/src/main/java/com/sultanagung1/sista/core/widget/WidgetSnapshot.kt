@@ -6,7 +6,7 @@ package com.sultanagung1.sista.core.widget
  * Every field here was copied from a real API response the app already
  * fetched for the logged-in account; a section stays null until that fetch
  * happens. The widgets render "Belum ada data" for a null section instead of
- * the sample texts the layouts used to ship ("✅ HADIR", "LUNAS", three
+ * the sample texts the layouts used to ship ("HADIR", "LUNAS", three
  * invented lessons).
  *
  * The snapshot belongs to one account ([ownerUserId] + [role]). It is cleared

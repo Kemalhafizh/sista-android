@@ -70,8 +70,8 @@ private val PERIODS = listOf(0 to R.string.tj_today, 1 to R.string.tj_7days, 2 t
 /**
  * Jurnal mengajar: today's slots from `teacher/schedule` with whether each
  * has a journal in `teacher/journals`, and the journals of the last 7 or
- * 30 days. A filed journal cannot be changed — the server has no update
- * route — so only empty slots offer "Isi jurnal".
+ * 30 days. A filed journal cannot be changed - the server has no update
+ * route - so only empty slots offer "Isi jurnal".
  */
 @Composable
 fun TeachingJournalMobileScreen(

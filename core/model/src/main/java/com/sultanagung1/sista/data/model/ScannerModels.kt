@@ -3,10 +3,10 @@ package com.sultanagung1.sista.data.model
 import com.google.gson.annotations.SerializedName
 
 // Library scan mode reuses the existing real BorrowBookRequest/BookLoanItem
-// (LibraryModels.kt) via LibraryRepository.borrowBookByQr() — no separate
+// (LibraryModels.kt) via LibraryRepository.borrowBookByQr() - no separate
 // model needed here.
 
-// POST mobile/scanner/event-ticket — real EventTicketingService::scanTicket
+// POST mobile/scanner/event-ticket - real EventTicketingService::scanTicket
 data class EventTicketScanRequest(
     @SerializedName("ticket_code") val ticketCode: String
 )
@@ -21,7 +21,7 @@ data class EventTicketScanResult(
     val eventDatetime: String? = null
 )
 
-// POST mobile/scanner/visitor-pass — real VisitorService::scanBadge
+// POST mobile/scanner/visitor-pass - real VisitorService::scanBadge
 data class VisitorPassScanRequest(
     @SerializedName("badge_number") val badgeNumber: String
 )

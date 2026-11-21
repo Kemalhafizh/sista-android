@@ -46,7 +46,7 @@ data class AssessmentScoreRow(
 /**
  * Rules for the score sheet. Edits are the text typed per student, keyed by
  * student id; a student without an edit keeps the stored score. Only changed,
- * valid scores are sent — a blank is never sent as 0.
+ * valid scores are sent - a blank is never sent as 0.
  */
 object ScoreSheetRules {
     /** `batch-scores` accepts 0..100 whatever the assessment's max score. */

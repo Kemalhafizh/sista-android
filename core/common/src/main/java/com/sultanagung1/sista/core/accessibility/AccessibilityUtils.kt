@@ -22,9 +22,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-// ============================================================================
-// 1. Heading & Hierarchy Semantics (WCAG 2.4.6 & 1.3.1)
-// ============================================================================
+// Heading & Hierarchy Semantics (WCAG 2.4.6 & 1.3.1)
 
 /**
  * Marks this composable as an accessible heading for TalkBack navigation.
@@ -47,9 +45,7 @@ fun Modifier.sulaoneHeading(title: String? = null, isHeading: Boolean = true): M
     }
 }
 
-// ============================================================================
-// 2. Interactive Actions & Badges (WCAG 4.1.2 Name, Role, Value)
-// ============================================================================
+// Interactive Actions & Badges (WCAG 4.1.2)
 
 /**
  * Legacy TalkBack action modifier retained for backwards compatibility.
@@ -91,9 +87,7 @@ fun Modifier.sulaoneCustomAction(label: String, onAction: () -> Boolean): Modifi
     customActions = listOf(CustomAccessibilityAction(label, onAction))
 }
 
-// ============================================================================
-// 3. Touch Target Compliance (WCAG 2.2 AA SC 2.5.8 & SC 2.5.5)
-// ============================================================================
+// Touch Target Compliance (WCAG 2.2 AA SC 2.5.8 & SC 2.5.5)
 
 /**
  * Guarantees minimum interactive touch target of at least 48x48 dp.
@@ -103,9 +97,7 @@ fun Modifier.sulaoneInteractiveTouchTarget(minSize: Dp = 48.dp): Modifier = this
     .minimumInteractiveComponentSize()
     .defaultMinSize(minWidth = minSize, minHeight = minSize)
 
-// ============================================================================
-// 4. Canvas Chart & Media Semantics (WCAG 1.1.1 Non-text Content)
-// ============================================================================
+// Canvas Chart & Media Semantics (WCAG 1.1.1)
 
 /**
  * Enriches custom Canvas charts with descriptive TalkBack text and Role.Image.
@@ -132,9 +124,7 @@ fun Modifier.sulaoneLiveRegion(politeness: LiveRegionMode = LiveRegionMode.Polit
     liveRegion = politeness
 }
 
-// ============================================================================
-// 5. WCAG 2.2 Color Contrast Utilities & Relative Luminance
-// ============================================================================
+// WCAG 2.2 Color Contrast & Relative Luminance
 
 object AccessibilityContrastUtils {
 
@@ -192,9 +182,7 @@ object AccessibilityContrastUtils {
     }
 }
 
-// ============================================================================
-// 6. Accessibility Text Formatters for Screen Readers
-// ============================================================================
+// Screen Reader Formatting Helpers
 
 object AccessibilityFormatters {
 

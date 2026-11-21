@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 
 data class DisciplineUiState(
     val isLoading: Boolean = false,
-    // Null until the server answers — never a made-up "BAIK / 0 poin".
+    // Null until the server answers - never a made-up "BAIK / 0 poin".
     val summary: DisciplineSummary? = null,
     val records: List<DisciplineRecord> = emptyList(),
     val recordsLoaded: Boolean = false,

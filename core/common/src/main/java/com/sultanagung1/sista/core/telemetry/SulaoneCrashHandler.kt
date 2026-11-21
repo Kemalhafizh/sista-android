@@ -35,7 +35,7 @@ class SulaoneCrashHandler(
 
     override fun uncaughtException(thread: Thread, throwable: Throwable) {
         try {
-            Log.e(tag, "💥 CRITICAL UNCAUGHT EXCEPTION on thread [${thread.name}]: ${throwable.message}")
+            Log.e(tag, "CRITICAL UNCAUGHT EXCEPTION on thread [${thread.name}]: ${throwable.message}")
 
             val stackTraceStr = Log.getStackTraceString(throwable)
             val deviceInfo = collectDeviceInfo()
