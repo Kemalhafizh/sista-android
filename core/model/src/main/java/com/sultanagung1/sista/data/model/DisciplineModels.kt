@@ -19,7 +19,8 @@ data class DisciplineSummary(
     @SerializedName("total_violation_points") val totalViolationPoints: Int = 0,
     @SerializedName("total_reward_points") val totalRewardPoints: Int = 0,
     @SerializedName("total_cases") val totalCases: Int = 0,
-    // Null once SP3 has been reached.
+    @SerializedName("thresholds") val thresholds: Map<String, Int> = emptyMap(),
+    // Null once the highest configured warning stage has been reached.
     @SerializedName("next_warning_level") val nextWarningLevel: String? = null,
     @SerializedName("next_warning_threshold") val nextWarningThreshold: Int? = null,
     @SerializedName("last_updated") val lastUpdated: String? = null,
@@ -54,9 +55,12 @@ data class DisciplineRecord(
 
 data class WarningLetterItem(
     @SerializedName("id") val id: Long = 0,
-    @SerializedName("level") val level: String? = null, // SP1 | SP2 | SP3
+    @SerializedName("level") val level: String? = null,
     @SerializedName("point_threshold") val pointThreshold: Int = 0,
     @SerializedName("issued_at") val issuedAt: String? = null,
+    @SerializedName("issued_by") val issuedBy: Long? = null,
+    @SerializedName("counseling_session_id") val counselingSessionId: Long? = null,
+    @SerializedName("parent_notified_at") val parentNotifiedAt: String? = null,
     @SerializedName("is_signed") val isSigned: Boolean = false,
     @SerializedName("signed_at") val signedAt: String? = null,
     @SerializedName("notes") val notes: String? = null,

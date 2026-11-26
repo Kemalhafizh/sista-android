@@ -120,6 +120,9 @@
     <string name="disc_reward_points">نقاط التميز</string>
     <string name="disc_next_sp">%1$s عند رصيد %2$d نقطة</string>
     <string name="disc_sp3_reached">تم بلوغ حد الإنذار الثالث</string>
+    <string name="disc_max_stage_reached">تم بلوغ حد %1$s</string>
+    <string name="disc_thresholds_scale">حدود المدرسة: %1$s</string>
+    <string name="disc_letter_counseling_scheduled">تمت جدولة إرشاد إلزامي</string>
     <string name="disc_reward_hint">يخفض رصيد النقاط</string>
     <string name="disc_rules_header">لوائح نقاط السلوك</string>
     <string name="disc_rules_pending">تظهر لوائح النقاط بعد تحميل البيانات.</string>
