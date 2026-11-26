@@ -327,7 +327,7 @@ class SessionManager(
     /**
      * Stable per-install identifier used for biometric device registration
      * (backend correlates it with a registered public key). Generated once
-     * and persisted — not derived from ANDROID_ID to avoid cross-app tracking.
+     * and persisted - not derived from ANDROID_ID to avoid cross-app tracking.
      */
     suspend fun getOrCreateDeviceId(): String {
         val existing = dataStore.data.first()[KEY_DEVICE_ID]

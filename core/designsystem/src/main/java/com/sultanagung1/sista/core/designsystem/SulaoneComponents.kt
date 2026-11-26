@@ -438,7 +438,7 @@ fun SulaoneErrorBanner(
 fun ModernBentoCard(
     modifier: Modifier = Modifier,
     // sourced from SulaoneRadiusTokens.xl (also 20.dp) instead of
-    // a local magic number — same rendered value, now centrally controlled.
+    // a local magic number - same rendered value, now centrally controlled.
     shape: RoundedCornerShape = RoundedCornerShape(SulaoneRadiusTokens.xl),
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
     borderColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),

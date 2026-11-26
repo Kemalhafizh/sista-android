@@ -44,7 +44,7 @@ class FormDraftStore @Inject constructor(
         localStore.getDraft(formId)
     }
 
-    /** Cancels any pending debounced write and permanently deletes the draft — call after a successful submit or an explicit "Buang" (discard). */
+    /** Cancels any pending debounced write and permanently deletes the draft - call after a successful submit or an explicit "Buang" (discard). */
     fun clearDraft(formId: String) {
         pendingSaves[formId]?.cancel()
         pendingSaves.remove(formId)

@@ -70,7 +70,7 @@ fun KeepScreenAwake(enabled: Boolean, maxBrightness: Boolean = false) {
 
 /**
  * Blocks screenshots, screen recording and casting of this window while
- * [enabled] (FLAG_SECURE), and lifts it when the screen leaves — for codes a
+ * [enabled] (FLAG_SECURE), and lifts it when the screen leaves - for codes a
  * student must not be able to forward to a friend.
  */
 @Composable

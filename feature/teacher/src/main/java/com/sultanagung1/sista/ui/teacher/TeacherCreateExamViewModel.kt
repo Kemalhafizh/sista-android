@@ -106,7 +106,7 @@ data class TeacherCreateExamUiState(
     val isUploadingAnyImage: Boolean
         get() = questions.any { q -> q.image?.isUploading == true || q.options.any { it.image?.isUploading == true } }
 
-    /** Anything a teacher would lose by leaving — drives the discard confirmation. */
+    /** Anything a teacher would lose by leaving - drives the discard confirmation. */
     val hasUnsavedWork: Boolean
         get() = createdExam == null && (
             title.isNotBlank() || durationMinutes.isNotBlank() || passingScore.isNotBlank() ||
@@ -165,7 +165,7 @@ class TeacherCreateExamViewModel @Inject constructor(
         }
     }
 
-    // --- Exam-level fields ---------------------------------------------------
+    // Exam-level fields
 
     fun selectChoice(choice: ExamClassChoice) = _uiState.update { it.copy(selectedChoice = choice) }
     fun updateTitle(value: String) = _uiState.update { it.copy(title = value.take(MAX_TITLE_LENGTH)) }
@@ -184,7 +184,7 @@ class TeacherCreateExamViewModel @Inject constructor(
     fun setShuffleQuestions(value: Boolean) = _uiState.update { it.copy(shuffleQuestions = value) }
     fun setShuffleOptions(value: Boolean) = _uiState.update { it.copy(shuffleOptions = value) }
 
-    // --- Questions ------------------------------------------------------------
+    // Questions
 
     fun selectQuestion(index: Int) = _uiState.update { state ->
         state.copy(activeQuestionIndex = index.coerceIn(0, state.questions.lastIndex))
@@ -213,7 +213,7 @@ class TeacherCreateExamViewModel @Inject constructor(
         q.copy(options = q.options.map { if (it.key == key) it.copy(text = text.take(MAX_OPTION_TEXT)) else it })
     }
 
-    /** Adds the next letter (up to E) — the server accepts 2–5 options keyed A–E. */
+    /** Adds the next letter (up to E) - the server accepts 2–5 options keyed A–E. */
     fun addOption(questionId: String) = updateQuestion(questionId) { q ->
         val next = OPTION_KEYS.getOrNull(q.options.size) ?: return@updateQuestion q
         q.copy(options = q.options + DraftOption(next))
@@ -229,12 +229,12 @@ class TeacherCreateExamViewModel @Inject constructor(
         )
     }
 
-    // --- Images -----------------------------------------------------------------
+    // Images
 
     /**
      * Uploads right away so the payload only ever carries server URLs. The
      * result is applied only if the same image is still attached when the
-     * upload finishes — a teacher can remove or replace it mid-upload.
+     * upload finishes - a teacher can remove or replace it mid-upload.
      */
     fun attachImage(target: ImageTarget, previewUri: String, attachment: CbtImageAttachment) {
         imageRejectionReason(attachment)?.let { reason ->
@@ -297,7 +297,7 @@ class TeacherCreateExamViewModel @Inject constructor(
         }
     }
 
-    // --- Publish ----------------------------------------------------------------
+    // Publish
 
     fun publish() {
         val state = _uiState.value

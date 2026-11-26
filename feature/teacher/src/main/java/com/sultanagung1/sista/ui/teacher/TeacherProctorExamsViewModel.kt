@@ -19,12 +19,12 @@ data class TeacherProctorExamsUiState(
     val exams: List<TeacherCbtExamItem> = emptyList(),
     val errorMessage: String? = null,
     // Set once, after the first successful load, when exactly one of the
-    // teacher's exams is ongoing — the screen jumps straight to its proctor view.
+    // teacher's exams is ongoing - the screen jumps straight to its proctor view.
     val autoOpenExamId: Long? = null
 )
 
 /**
- * Backs Screen.TeacherProctorExams — the "Pengawas CBT" entry point. Lists the
+ * Backs Screen.TeacherProctorExams - the "Pengawas CBT" entry point. Lists the
  * exams this teacher really operates (GET teacher/cbt/exams: UTS/UAS as
  * operator, other types as creator), so the proctor screen is only ever opened
  * for a real exam id returned by the backend.

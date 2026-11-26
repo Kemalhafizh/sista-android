@@ -53,7 +53,7 @@ class NotificationChannelManager(private val context: Context) {
         deepLinkRoute: String? = null
     ) {
         // Resolved via the launcher intent rather than a direct MainActivity
-        // reference — core/notification can't depend on :app (where
+        // reference - core/notification can't depend on :app (where
         // MainActivity lives) without creating a module cycle, since :app
         // depends on every core/feature module already.
         val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)

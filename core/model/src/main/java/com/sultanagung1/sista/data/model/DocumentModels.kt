@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 /**
  * GET documents/reports (ReportCardPdf) and documents/certificates
- * (Achievement with a certificate_path) — mirrors DocumentMobileApiController
+ * (Achievement with a certificate_path) - mirrors DocumentMobileApiController
  * exactly. Both endpoints only return data for the student the row belongs
  * to; other roles get an empty list rather than someone else's documents.
  */
@@ -35,7 +35,7 @@ data class DownloadTaskItem(
     val downloadedAt: String = "Hari ini"
 )
 
-/** POST documents/ocr/scan response — the job is queued, so this is only an ack, not a result. */
+/** POST documents/ocr/scan response - the job is queued, so this is only an ack, not a result. */
 data class OcrScanStartResponse(
     @SerializedName("task_id") val taskId: Long,
     @SerializedName("status") val status: String
@@ -44,7 +44,7 @@ data class OcrScanStartResponse(
 /**
  * GET documents/ocr/{taskId} response. status is "pending" | "processing" |
  * "completed" | "failed" (OcrResult model). extracted_text is only present
- * once status is "completed" — the backend's OCR step (ProcessOcrDocument
+ * once status is "completed" - the backend's OCR step (ProcessOcrDocument
  * job) is itself a simulated placeholder pending a real OCR provider
  * integration (Tesseract / Google Cloud Vision), not real text recognition,
  * so this text is honestly a stand-in even once the pipeline around it is
@@ -56,7 +56,7 @@ data class OcrScanResult(
     @SerializedName("extracted_text") val extractedText: String? = null
 )
 
-/** POST documents/signature/submit request — mirrors DigitalSignature exactly. */
+/** POST documents/signature/submit request - mirrors DigitalSignature exactly. */
 data class SignatureSubmission(
     @SerializedName("document_type") val documentType: String,
     @SerializedName("document_id") val documentId: Long,

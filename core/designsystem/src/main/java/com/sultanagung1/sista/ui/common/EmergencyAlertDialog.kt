@@ -20,7 +20,7 @@ import com.sultanagung1.sista.core.designsystem.AccentRose
 import com.sultanagung1.sista.core.websocket.WebSocketEvent
 
 /**
- * "Tombol Siaran Darurat" — shown app-wide, for every role, the
+ * "Tombol Siaran Darurat" - shown app-wide, for every role, the
  * moment an App\Events\EmergencyBroadcastEvent arrives over the WebSocket.
  * Deliberately not dismissible by tapping outside; the user must acknowledge.
  */

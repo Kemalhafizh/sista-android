@@ -31,7 +31,7 @@ data class TahsinUiState(
 
 /**
  * Shared by the student's submission history and the teacher's review
- * queue — both list and view/annotate the same TahsinSubmission records,
+ * queue - both list and view/annotate the same TahsinSubmission records,
  * just through different endpoints and permissions (enforced server-side).
  */
 @HiltViewModel

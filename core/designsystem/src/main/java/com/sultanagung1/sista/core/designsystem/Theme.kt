@@ -24,13 +24,13 @@ import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
  * MaterialTheme.shapes formally sourced from [SulaoneRadiusTokens]
  * (which already existed but, like several other tokens in that
  * file, had zero real call sites anywhere in the app until now). Only
- * `small`/`medium`/`large` are overridden — those three happen to already
+ * `small`/`medium`/`large` are overridden - those three happen to already
  * equal Compose's own M3 defaults (8dp/12dp/16dp), so this is a genuine
  * zero-visual-change wiring, not a redesign. `extraSmall` (M3 default 4dp)
  * and `extraLarge` (M3 default 28dp, and asymmetric top-only in some
  * components like bottom sheets) are deliberately left at Compose's
  * defaults rather than mapped to a same-named SulaoneRadiusTokens value
- * that would actually change their rendered corner radius — that's a real
+ * that would actually change their rendered corner radius - that's a real
  * design decision for a later, dedicated pass, not an accidental side
  * effect of this token-wiring commit.
  */

@@ -25,9 +25,9 @@ import com.sultanagung1.sista.core.designsystem.Gold900
 
 /**
  * non-intrusive indicator shown after an optimistic offline-queued
- * mutation (CBT submit, GPS check-in, ...) — copy matches the roadmap spec
- * verbatim: "Disimpan offline — akan otomatis disinkronkan saat terhubung
- * kembali." Deliberately not a red error state — the action already
+ * mutation (CBT submit, GPS check-in, ...) - copy matches the roadmap spec
+ * verbatim: "Disimpan offline - akan otomatis disinkronkan saat terhubung
+ * kembali." Deliberately not a red error state - the action already
  * succeeded locally and will replay via [com.sultanagung1.sista.core.sync.OfflineActionQueue].
  */
 @Composable

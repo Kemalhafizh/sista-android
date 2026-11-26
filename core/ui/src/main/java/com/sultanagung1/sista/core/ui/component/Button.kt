@@ -39,7 +39,7 @@ enum class ButtonSize(val minHeight: Int, val horizontalPadding: Int) {
 
 /**
  * The one button of the app. [loading] keeps the button's size, shows a
- * spinner in place of the icon and ignores clicks — no double submits.
+ * spinner in place of the icon and ignores clicks - no double submits.
  */
 @Composable
 fun SistaButton(

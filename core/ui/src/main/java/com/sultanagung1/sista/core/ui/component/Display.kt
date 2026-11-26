@@ -171,7 +171,7 @@ fun SistaListItem(
     }
 }
 
-/** Icon inside a tinted rounded square — the leading visual of list rows and tiles. */
+/** Icon inside a tinted rounded square - the leading visual of list rows and tiles. */
 @Composable
 fun IconBadge(
     icon: ImageVector,

@@ -116,7 +116,7 @@ data class SessionAttendanceDto(
     val effectiveStatus: SessionAttendanceStatus get() = status ?: SessionAttendanceStatus.ALPHA
 }
 
-/** `GET student/class-session/active` — `data` is null when no class of the student is running. */
+/** `GET student/class-session/active` - `data` is null when no class of the student is running. */
 data class ActiveClassSessionDto(
     @SerializedName("session_id") val sessionId: Long = 0,
     @SerializedName("session_uuid") val sessionUuid: String? = null,
@@ -149,7 +149,7 @@ data class BulkAttendanceResultDto(
     @SerializedName("errors") val errors: List<String>? = null
 )
 
-/** `GET admin/class-sessions` — `{ items, current_page, last_page, per_page, total }`. */
+/** `GET admin/class-sessions` - `{ items, current_page, last_page, per_page, total }`. */
 data class ClassSessionPageDto(
     @SerializedName("items") val items: List<ClassSessionDto>? = null,
     @SerializedName("current_page") val currentPage: Int = 1,
@@ -190,7 +190,7 @@ data class AttendanceReportRowDto(
     @SerializedName("presence_rate") val presenceRate: Double = 0.0
 )
 
-// ── Requests ────────────────────────────────────────────────────────────────
+// Requests
 
 data class StartClassSessionRequest(
     @SerializedName("topic") val topic: String? = null
@@ -220,7 +220,7 @@ data class OverrideAttendanceRequest(
     @SerializedName("reason") val reason: String
 )
 
-// ── Errors ──────────────────────────────────────────────────────────────────
+// Errors
 
 /**
  * Error envelopes are `{ success: false, message, error_code, data, errors? }`.

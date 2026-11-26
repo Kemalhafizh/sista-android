@@ -40,7 +40,7 @@ internal fun dayHeader(date: LocalDate, today: LocalDate, locale: Locale = displ
     )
 }
 
-/** "16.20" in Indonesian, "16:20" otherwise — the day is in the header above. */
+/** "16.20" in Indonesian, "16:20" otherwise - the day is in the header above. */
 internal fun clock(time: ZonedDateTime, locale: Locale = displayLocale()): String =
     "%02d%s%02d".format(time.hour, if (locale.language == "id" || locale.language == "in") "." else ":", time.minute)
 

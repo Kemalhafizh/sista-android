@@ -31,11 +31,11 @@ import androidx.compose.ui.unit.dp
  * `SulaoneBottomSheet` (same single real caller, migrated) with two things
  * the roadmap calls for that the old one didn't have:
  *
- * 1. [fullHeight] — when true, the sheet skips the half-expanded anchor and
+ * 1. [fullHeight] - when true, the sheet skips the half-expanded anchor and
  *    opens straight to (near-)full height, for screens like
  *    "Semua Layanan SISTA" whose list is too long to fit half a screen.
  *    When false (default), the sheet starts at its natural content height
- *    and the user can still drag it further — M3's `SheetState` already
+ *    and the user can still drag it further - M3's `SheetState` already
  *    animates every drag/settle transition with a real spring
  *    (`AnchoredDraggableState` + `SpringSpec`), so this doesn't reinvent that.
  */

@@ -73,7 +73,7 @@ class ReverbWebSocketManager(
         _connectionState.value = ConnectionState.Connected
         reconnectAttempts = 0
 
-        // Public channels — no auth needed, safe to subscribe immediately.
+        // Public channels - no auth needed, safe to subscribe immediately.
         subscribeToChannel("school.announcements")
         subscribeToChannel("campus.emergency")
     }
@@ -81,7 +81,7 @@ class ReverbWebSocketManager(
     /**
      * Subscribes to a Reverb channel. Private channels (wire name prefixed
      * "private-") require a signed `auth` string from the backend's
-     * /broadcasting/auth endpoint before Reverb accepts the subscription — see
+     * /broadcasting/auth endpoint before Reverb accepts the subscription - see
      * routes/channels.php on the backend. That endpoint needs the socket_id
      * from the pusher:connection_established handshake, so a private-channel
      * request made before the handshake completes is queued and retried once
@@ -157,12 +157,12 @@ class ReverbWebSocketManager(
     }
 
     /**
-     * [studentId] must be the real numeric student PK — the channel a client
+     * [studentId] must be the real numeric student PK - the channel a client
      * event targets has to be the exact one the socket is subscribed to
      * (Pusher/Reverb protocol requirement), which for chat is always
      * "private-chat.{studentId}" (see openConversation()'s subscribeToChannel
      * call), never a synthetic id or the bare "chat.{id}" without the
-     * "private-" prefix — a client event sent to a channel the socket isn't
+     * "private-" prefix - a client event sent to a channel the socket isn't
      * actually a member of is silently dropped by Reverb.
      */
     fun sendTypingStatus(studentId: String, senderId: String, isTyping: Boolean) {
@@ -202,7 +202,7 @@ class ReverbWebSocketManager(
                     }
                 }
                 // AttendanceLoggedEvent broadcasts its two constructor properties
-                // (userId, attendanceRecord) as top-level keys — see
+                // (userId, attendanceRecord) as top-level keys - see
                 // App\Events\AttendanceLoggedEvent::broadcastOn()/broadcastAs()
                 // on the backend ("Status Gerbang Real-time").
                 "App\\Events\\AttendanceLoggedEvent", "attendance.logged" -> {
@@ -221,7 +221,7 @@ class ReverbWebSocketManager(
                     }
                 }
                 // EmergencyBroadcastEvent broadcasts its single "emergencyData"
-                // array property as one top-level key — see
+                // array property as one top-level key - see
                 // App\Events\EmergencyBroadcastEvent on the backend (                // "Tombol Siaran Darurat").
                 "App\\Events\\EmergencyBroadcastEvent", "emergency.alert" -> {
                     val alert = parseDataPayload(json.get("data")).getAsJsonObject("emergencyData")
@@ -239,7 +239,7 @@ class ReverbWebSocketManager(
                     }
                 }
                 // CampusAnnouncementEvent broadcasts its single "announcementData"
-                // array property as one top-level key — see
+                // array property as one top-level key - see
                 // App\Events\CampusAnnouncementEvent on the backend.
                 "App\\Events\\CampusAnnouncementEvent", "announcement.published" -> {
                     val announcement = parseDataPayload(json.get("data")).getAsJsonObject("announcementData")
@@ -259,7 +259,7 @@ class ReverbWebSocketManager(
                 }
                 // ChatMessageSent broadcasts its single "message" property, the
                 // ParentMessage model serialized via toArray() (plus the eager
-                // -loaded "sender" relation for sender_name) — see
+                // -loaded "sender" relation for sender_name) - see
                 // App\Events\ChatMessageSent on the backend.
                 "App\\Events\\ChatMessageSent", "message-sent" -> {
                     val message = parseDataPayload(json.get("data")).getAsJsonObject("message")
@@ -267,8 +267,8 @@ class ReverbWebSocketManager(
                     val senderId = message.get("sender_id")?.asString ?: return
                     val recipientId = message.get("recipient_id")?.asString ?: return
                     val studentId = message.get("student_id")?.asString ?: return
-                    // Mirrors ChatRepository.conversationKey() exactly — "the other
-                    // party, scoped to this child" — so an incoming push matches
+                    // Mirrors ChatRepository.conversationKey() exactly - "the other
+                    // party, scoped to this child" - so an incoming push matches
                     // the same ConversationItem.id the REST-derived list already
                     // uses, not just the raw studentId (which would collide across
                     // different teachers consulted about the same child).
@@ -288,7 +288,7 @@ class ReverbWebSocketManager(
                         )
                     }
                 }
-                // A Pusher/Reverb client event (whisper) — Reverb relays it to every
+                // A Pusher/Reverb client event (whisper) - Reverb relays it to every
                 // other subscriber on the channel except the sender itself, so
                 // whoever we receive this from is, by definition, always "the other
                 // party" (no need to compare against activeUserId like above).

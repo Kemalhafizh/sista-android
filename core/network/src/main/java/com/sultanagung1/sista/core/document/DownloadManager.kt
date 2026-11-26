@@ -19,7 +19,7 @@ import java.util.Locale
 import android.app.DownloadManager as SystemDownloadManager
 
 /**
- * Wraps Android's own DownloadManager system service — the standard,
+ * Wraps Android's own DownloadManager system service - the standard,
  * dependency-free way to download a file reliably in the background with
  * real progress and a persisted history, instead of faking a progress bar
  * over a local timer with no actual network transfer.

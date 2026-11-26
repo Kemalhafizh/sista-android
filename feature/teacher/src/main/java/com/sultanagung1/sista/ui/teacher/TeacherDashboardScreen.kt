@@ -99,7 +99,7 @@ val TEACHER_SHORTCUTS = listOf(
 )
 
 /**
- * The teacher's Beranda — the same layout as every role's home: who is
+ * The teacher's Beranda - the same layout as every role's home: who is
  * signed in, what to do now (the class session), today's teaching slots,
  * shortcuts this account may use, and the latest journals. All from
  * `teacher/classes`, `teacher/schedule`, `teacher/journals` and

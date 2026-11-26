@@ -22,7 +22,7 @@ data class ParsedScanResult(
 )
 
 /**
- * Every branch here calls a real backend check/mutation — there is no
+ * Every branch here calls a real backend check/mutation - there is no
  * client-side fabrication of "verified"/"valid" results. A scan failure
  * (wrong code, already used, network error) is surfaced honestly via
  * isValid = false with the server's real message, not papered over.

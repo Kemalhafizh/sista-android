@@ -39,7 +39,7 @@ class ScannerViewModel @Inject constructor(
         _isTorchOn.value = !_isTorchOn.value
     }
 
-    /** [rawCode] is a real decoded barcode/QR payload from the camera analyzer — never a fabricated sample. */
+    /** [rawCode] is a real decoded barcode/QR payload from the camera analyzer - never a fabricated sample. */
     fun onCodeScanned(rawCode: String) {
         if (!_isScanning.value || _isProcessing.value) return
         _isScanning.value = false

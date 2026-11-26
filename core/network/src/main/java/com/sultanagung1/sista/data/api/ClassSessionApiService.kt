@@ -34,7 +34,7 @@ import retrofit2.http.Query
  */
 interface ClassSessionApiService {
 
-    // ── Guru ────────────────────────────────────────────────────────────
+    // Guru
 
     @GET("teacher/class-sessions/today")
     suspend fun getTodaySessions(): Response<ApiEnvelope<List<ClassSessionDto>>>
@@ -67,7 +67,7 @@ interface ClassSessionApiService {
         @Body request: BulkAttendanceRequest
     ): Response<ApiEnvelope<BulkAttendanceResultDto>>
 
-    // ── Siswa ───────────────────────────────────────────────────────────
+    // Siswa
 
     @GET("student/class-session/active")
     suspend fun getActiveSessionForStudent(): Response<ApiEnvelope<ActiveClassSessionDto?>>
@@ -81,7 +81,7 @@ interface ClassSessionApiService {
         @Body request: ScanClassQrRequest
     ): Response<ApiEnvelope<ScanQrResultDto>>
 
-    // ── Admin / Waka Kurikulum / TU ─────────────────────────────────────
+    // Admin / Waka Kurikulum / TU
 
     @GET("admin/class-sessions")
     suspend fun getAdminSessions(

@@ -32,12 +32,12 @@ data class ChatUiState(
     val isRecipientTyping: Boolean = false,
     val availableTeachers: List<TeacherDirectoryItem> = emptyList(),
     val isLoadingTeachers: Boolean = false,
-    // Needed to pick which child a brand-new consultation is about — every
+    // Needed to pick which child a brand-new consultation is about - every
     // send requires a student_uuid, and a parent can have more than one child.
     val availableChildren: List<ParentChildItem> = emptyList(),
     val isLoadingChildren: Boolean = false,
     // "New Consultation" (picking a teacher + child) only makes sense for a
-    // parent — a teacher/BK only ever replies to a thread a parent already
+    // parent - a teacher/BK only ever replies to a thread a parent already
     // started, since parent/children (needed to list students) is role:parent
     // only. Defaults true so the FAB doesn't flash-hide before role loads.
     val isParentRole: Boolean = true,
@@ -87,7 +87,7 @@ class ChatViewModel @Inject constructor(
             // Screen.Chat gets its own fresh ChatViewModel instance (Hilt scopes
             // hiltViewModel() to the destination's back stack entry), so the
             // in-memory list from ConversationListScreen's instance usually isn't
-            // populated yet here — fetch it directly rather than relying on it.
+            // populated yet here - fetch it directly rather than relying on it.
             var conv = _uiState.value.conversations.find { it.id == conversationId }
             if (conv == null) {
                 chatRepository.getConversations().collect { result ->
@@ -103,7 +103,7 @@ class ChatViewModel @Inject constructor(
             }
             conv?.let { resolved ->
                 _uiState.update { it.copy(activeConversation = resolved, isRecipientTyping = false) }
-                // real-time — subscribe to this child's private chat
+                // real-time - subscribe to this child's private chat
                 // channel so a reply from the teacher shows up without waiting
                 // on a REST poll.
                 if (resolved.studentId.isNotBlank()) {
@@ -116,7 +116,7 @@ class ChatViewModel @Inject constructor(
 
     /**
      * Starts a chat with a teacher chosen from the real directory, about a
-     * specific child (New Consultation) — a parent can have more than one
+     * specific child (New Consultation) - a parent can have more than one
      * child, and POST parent/messages requires student_uuid, so both must be
      * chosen explicitly rather than guessed. The numeric studentId isn't known
      * yet (only the backend assigns it, on the first real message), so
@@ -205,7 +205,7 @@ class ChatViewModel @Inject constructor(
                             // A brand-new consultation's placeholder id/studentId
                             // (from startConsultationWith) only gets resolved to
                             // the backend's real numeric student_id once this
-                            // first send comes back — reconcile it now, and only
+                            // first send comes back - reconcile it now, and only
                             // then subscribe to the private-chat WebSocket channel.
                             val resolvedConv = if (active != null && active.id != sent.conversationId) {
                                 webSocketManager?.subscribeToChannel("private-chat.${sent.studentId}")

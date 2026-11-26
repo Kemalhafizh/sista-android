@@ -91,7 +91,7 @@ val ADMIN_SHORTCUTS = listOf(
 private data class PendingDecision(val item: PendingApprovalItem, val approve: Boolean)
 
 /**
- * The admin and leadership Beranda — the same layout as every role's home:
+ * The admin and leadership Beranda - the same layout as every role's home:
  * who is signed in, the school's numbers today, the requests waiting on this
  * account's step, finance and exam figures, the emergency broadcast, and the
  * shortcuts this account may use.

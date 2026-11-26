@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Real FCM entry point — until now the app had a backend (real
+ * Real FCM entry point - until now the app had a backend (real
  * PushNotificationService/UserDeviceToken), a Retrofit call
  * (NotificationApiService.registerDevice), and a Repository method
  * (registerDeviceToken), but no FCM SDK anywhere and nothing ever actually

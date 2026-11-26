@@ -35,7 +35,7 @@ fun SpmbRegistrationScreen(
     var agreedToIntegrity by remember { mutableStateOf(false) }
     var pendingDocType by remember { mutableStateOf<String?>(null) }
 
-    // Real file picker — GetContent() hands back a content:// Uri, which
+    // Real file picker - GetContent() hands back a content:// Uri, which
     // is read into raw bytes here (needs ContentResolver/Context) before
     // being handed to the ViewModel as a plain SpmbDocumentAttachment.
     val documentPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->

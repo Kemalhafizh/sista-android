@@ -70,7 +70,7 @@ data class JournalMobileUiState(
     val draftCatatan: String = "",
     val draftTindakLanjut: String = "",
     // a persisted draft from a fully-closed previous session was found for
-    // the currently-open schedule slot — the screen should offer to restore it.
+    // the currently-open schedule slot - the screen should offer to restore it.
     val restorableDraftAvailable: Boolean = false
 ) : UiState {
     val compliance: JournalSummaryCompliance
@@ -96,7 +96,7 @@ data class JournalMobileUiState(
 
 
 /**
- * Real KBM journal state, backed by [TeachingJournalRepository] — real
+ * Real KBM journal state, backed by [TeachingJournalRepository] - real
  * `teacher/schedule` (weekly recurring slots) merged with real
  * `teacher/journals` (dated, persisted entries). No sample/hardcoded
  * fallback: a load failure surfaces as a real error, an empty result
@@ -161,7 +161,7 @@ class JournalMobileViewModel @Inject constructor(
             )
         }
         // Only a genuinely blank slot (no filed journal yet) is worth checking for a
-        // leftover local draft — an already-filled entry has nothing to "resume".
+        // leftover local draft - an already-filled entry has nothing to "resume".
         if (schedule == null || !schedule.isFilled) {
             checkForRestorableDraft(scheduleId)
         }
@@ -375,7 +375,7 @@ class JournalMobileViewModel @Inject constructor(
             attendanceAbsent = studentsAbsent,
             notes = obstacles,
             followUp = notes,
-            // The backend exposes no update endpoint for a filed journal — editing a past entry is not possible.
+            // The backend exposes no update endpoint for a filed journal - editing a past entry is not possible.
             isEditable = false,
             status = status
         )
@@ -454,7 +454,7 @@ class JournalMobileViewModel @Inject constructor(
                             it.copy(
                                 isSubmitting = false,
                                 // The backend saves this as status "draft" awaiting
-                                // review, not an already-validated record — see
+                                // review, not an already-validated record - see
                                 // ApiTeacherController::storeJournal's comment.
                                 successMessage = UiText.Res(R.string.jf_saved)
                             )

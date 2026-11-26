@@ -30,7 +30,7 @@ data class TeacherUiState(
     val nip: String = "",
     val totalClasses: Int = 0,
     // Sum of every scheduled session's duration this week (real, computed from
-    // teacher/schedule's session_start/session_end) — not a hardcoded "24 jam" target.
+    // teacher/schedule's session_start/session_end) - not a hardcoded "24 jam" target.
     val teachingHoursThisWeek: Double = 0.0,
     val todaySchedules: List<TeacherScheduleSlot> = emptyList(),
     val recentJournals: List<TeachingJournalEntry> = emptyList(),
@@ -46,12 +46,12 @@ data class TeacherUiState(
 /**
  * Real teacher dashboard state. Previously this ViewModel called
  * `mobile/teacher/dashboard` / `mobile/teacher/classes/{id}/students` /
- * `mobile/teacher/attendance/submit` — routes that do not exist anywhere in
+ * `mobile/teacher/attendance/submit` - routes that do not exist anywhere in
  * the backend (confirmed against routes/api.php), so every load unconditionally
  * fell back to a hardcoded "Ustadz Ahmad Fauzi, M.Pd" identity and fabricated
  * schedule/journal data. It now composes [TeacherRepository] (classes,
  * students, attendance submit) with [TeachingJournalRepository] (schedule,
- * journals — the same real source JournalMobileViewModel uses) and
+ * journals - the same real source JournalMobileViewModel uses) and
  * [SessionManager] (real logged-in identity). No fallback of any kind: a
  * load failure surfaces as a real error.
  */

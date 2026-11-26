@@ -316,7 +316,7 @@ class StudentRepository(
             val response = apiClient.contextualHomeApi.getContextualHome()
             if (response.isSuccessful) {
                 // A successful response with no data field is a real "nothing
-                // contextual today" state — Success(null) is honest here.
+                // contextual today" state - Success(null) is honest here.
                 // A non-2xx response is a real failure and must not be
                 // repainted as an empty success (that's how the Home screen
                 // ended up permanently showing a fabricated 14-day streak
@@ -672,7 +672,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
     }.flowOn(Dispatchers.IO)
 
     /**
-     * fire-and-forget liveness ping while an exam is active — a
+     * fire-and-forget liveness ping while an exam is active - a
      * dropped heartbeat is not itself a violation (network blip, brief
      * background), so failures are swallowed rather than surfaced as an
      * error the student would need to dismiss.
@@ -681,7 +681,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
         try {
             apiClient.cbtApi.sendHeartbeat(examId)
         } catch (e: Exception) {
-            // Best-effort — next tick retries.
+            // Best-effort - next tick retries.
         }
     }
 
@@ -689,7 +689,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
      * Reports a client-detected anti-cheat violation (screenshot attempt,
      * root/emulator/USB-debug detected, window focus lost) to the backend so
      * it reaches the proctor's live dashboard in real time via
-     * StudentCheatedEvent — CbtAntiCheatEngine only tracked these locally
+     * StudentCheatedEvent - CbtAntiCheatEngine only tracked these locally
      * before, so a proctor never saw anything short of an app-minimize/
      * split-screen (which already goes through forceCloseExam()).
      */
@@ -710,7 +710,7 @@ class CbtRepository(private val apiClient: ApiClient, private val messages: Fall
 }
 
 /**
- * Real teacher/guru data — no fallback of any kind. "Today's schedule" and
+ * Real teacher/guru data - no fallback of any kind. "Today's schedule" and
  * "recent journals" are intentionally NOT owned here; they come from
  * [TeachingJournalRepository] (teacher/schedule, teacher/journals), which
  * TeacherViewModel composes alongside these calls instead of duplicating them.
@@ -912,7 +912,7 @@ class AdminRepository(private val apiClient: ApiClient) {
     }.flowOn(Dispatchers.IO)
 
     // real KPI (SPP ratio per cohort, CBT server usage)
-    // — replaces the "Dummy or expanded KPI details" backend placeholder.
+    // - replaces the "Dummy or expanded KPI details" backend placeholder.
     fun getSchoolKpi(): Flow<NetworkResult<SchoolKpiSummary>> = flow {
         emit(NetworkResult.Loading)
         try {
@@ -985,7 +985,7 @@ class AdminRepository(private val apiClient: ApiClient) {
 }
 
 /**
- * NOTE ON BACKEND STATE: the backend has no "conversation" entity — both
+ * NOTE ON BACKEND STATE: the backend has no "conversation" entity - both
  * sides of a parent<->teacher thread read/write the same flat ParentMessage
  * log, exposed via two symmetric endpoint pairs (parent/messages,
  * teacher/messages) so each role only ever sees the recipient set its own
@@ -1015,7 +1015,7 @@ class ChatRepository(
             val response = fetchMessages()
             val messages = response.body()?.data
             if (response.isSuccessful && messages != null) {
-                // Backend orders by latest() — groupBy preserves scan order, so each
+                // Backend orders by latest() - groupBy preserves scan order, so each
                 // group's key first appears at its own most recent message, which
                 // means the resulting groups are already ordered newest-first.
                 val conversations = messages
@@ -1032,8 +1032,8 @@ class ChatRepository(
                             studentUuid = latest.studentUuid.orEmpty(),
                             lastMessage = latest.message.ifBlank {
                                 when (latest.attachmentType) {
-                                    "pdf" -> "📎 Dokumen PDF"
-                                    "image" -> "📷 Gambar"
+                                    "pdf" -> "Dokumen PDF"
+                                    "image" -> "Gambar"
                                     else -> ""
                                 }
                             },
@@ -1077,7 +1077,7 @@ class ChatRepository(
      * backend needs to know which teacher to notify); a teacher/BK reply
      * derives its recipient server-side from the student's registered
      * parent_id, so recipientId is ignored on that path. [attachment], when
-     * present, is uploaded as a real multipart file — the server stores it
+     * present, is uploaded as a real multipart file - the server stores it
      * and returns a real attachment_url, not a magic string in the message
      * text.
      */
@@ -1159,7 +1159,7 @@ class NotificationRepository(private val apiClient: ApiClient) {
             if (response.isSuccessful) {
                 emit(NetworkResult.Success(true))
             } else {
-                // A failed registration must surface as a failure — silently
+                // A failed registration must surface as a failure - silently
                 // claiming success here previously meant a device could go
                 // an entire app lifetime never actually reachable by push
                 // notifications, with no way to notice or retry.

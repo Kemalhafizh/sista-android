@@ -5,8 +5,8 @@ import java.util.Locale
 
 /**
  * Pure rules behind the student's timetable (ScheduleScreen), so the screen
- * shows what `student/schedule` returned — per day, in time order, with a
- * status computed from the clock — instead of the sample lessons, the fixed
+ * shows what `student/schedule` returned - per day, in time order, with a
+ * status computed from the clock - instead of the sample lessons, the fixed
  * date and the always-"Berlangsung" first card it used to draw.
  */
 object ScheduleRules {

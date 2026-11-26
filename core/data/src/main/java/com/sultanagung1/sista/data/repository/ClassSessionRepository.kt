@@ -61,7 +61,7 @@ class ClassSessionRepository(
 
     fun cachedAdminSession(sessionId: Long): ClassSessionDto? = adminSessionCache[sessionId]
 
-    // ── Guru ────────────────────────────────────────────────────────────
+    // Guru
 
     suspend fun getTodaySessions(): ClassSessionResult<List<ClassSessionDto>> =
         call(emptyOnNull = { emptyList() }) { api.getTodaySessions() }
@@ -97,7 +97,7 @@ class ClassSessionRepository(
             )
         }
 
-    // ── Siswa ───────────────────────────────────────────────────────────
+    // Siswa
 
     /** Success(null) means no class of this student is running right now. */
     suspend fun getActiveSessionForStudent(): ClassSessionResult<ActiveClassSessionDto?> =
@@ -117,7 +117,7 @@ class ClassSessionRepository(
             }
         }
 
-    // ── Admin / Waka Kurikulum / TU ─────────────────────────────────────
+    // Admin / Waka Kurikulum / TU
 
     suspend fun getAdminSessions(date: String?, status: ClassSessionStatus?, page: Int): ClassSessionResult<ClassSessionPageDto> =
         call { api.getAdminSessions(date, status?.let(::wireValueOf), page) }.also { result ->
@@ -139,7 +139,7 @@ class ClassSessionRepository(
     suspend fun getAttendanceReport(startDate: String, endDate: String, groupBy: String): ClassSessionResult<AttendanceReportDto> =
         call { api.getAttendanceReport(startDate, endDate, groupBy) }
 
-    // ── Plumbing ────────────────────────────────────────────────────────
+    // Plumbing
 
     /**
      * @param emptyOnNull value for a successful response whose `data` is null

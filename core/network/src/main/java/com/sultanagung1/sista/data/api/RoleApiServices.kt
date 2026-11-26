@@ -5,7 +5,7 @@ import retrofit2.Response
 import retrofit2.http.*
 
 /**
- * Teacher / Guru API Service — matches ApiTeacherController (routes/api.php
+ * Teacher / Guru API Service - matches ApiTeacherController (routes/api.php
  * prefix('teacher'), role:guru,bk). Schedule and journal endpoints live on
  * [TeachingJournalMobileApiService] since both features share the same
  * underlying data.
@@ -22,7 +22,7 @@ interface TeacherApiService {
 }
 
 /**
- * Parent / Wali Murid API Service — matches ApiParentController (routes/api.php
+ * Parent / Wali Murid API Service - matches ApiParentController (routes/api.php
  * prefix('parent'), role:parent).
  */
 interface ParentApiService {
@@ -54,7 +54,7 @@ interface AdminApiService {
     suspend fun getSchoolKpi(): Response<com.sultanagung1.sista.core.network.ApiEnvelope<SchoolKpiSummary>>
 
     // real list backing "Persetujuan Menunggu Tindakan"
-    // — previously only the count from getAdminDashboard() existed.
+    // - previously only the count from getAdminDashboard() existed.
     @GET("mobile/admin/approvals")
     suspend fun getPendingApprovals(): Response<com.sultanagung1.sista.core.network.ApiEnvelope<List<PendingApprovalItem>>>
 
@@ -65,7 +65,7 @@ interface AdminApiService {
         @Query("notes") notes: String? = null
     ): Response<Map<String, Any>>
 
-    // "Tombol Siaran Darurat" — pushes an EmergencyBroadcastEvent to
+    // "Tombol Siaran Darurat" - pushes an EmergencyBroadcastEvent to
     // every connected mobile app over the campus.emergency WebSocket channel.
     @POST("mobile/admin/emergency-broadcast")
     suspend fun broadcastEmergency(

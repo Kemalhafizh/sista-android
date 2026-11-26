@@ -27,7 +27,7 @@ import java.io.File
 
 /**
  * Renders a real PDF (downloaded to app cache, paged via Android's built-in
- * PdfRenderer — no external library needed) instead of a static mockup of one
+ * PdfRenderer - no external library needed) instead of a static mockup of one
  * specific student's report card. [fileUrl] must be a real, reachable URL
  * (see Constants.resolveStorageUrl for backend relative-path resolution).
  */

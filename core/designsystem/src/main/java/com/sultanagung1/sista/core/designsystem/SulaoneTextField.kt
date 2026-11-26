@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
  * shortcuts, so both existing call sites keep working unchanged.
  *
  * Note: the border stays at Material 3's default thickness (1dp unfocused /
- * 2dp focused) — thinning it to 0.5dp requires M3's `container` decoration
+ * 2dp focused) - thinning it to 0.5dp requires M3's `container` decoration
  * slot, which this codebase's pinned Compose BOM support is unverified without
  * a working build in this environment, so it was left alone rather than risk
  * shipping code that cannot be verified to compile.

@@ -29,7 +29,7 @@ class QuestionBankRepository(
     }.flowOn(Dispatchers.IO)
 
     /**
-     * Never fabricate exam content on failure — auto-generate must pull
+     * Never fabricate exam content on failure - auto-generate must pull
      * real QuestionBankItem rows or surface a real error, the same
      * standard already enforced for manually-authored exams.
      */

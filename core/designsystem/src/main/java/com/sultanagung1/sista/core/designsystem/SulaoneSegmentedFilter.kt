@@ -36,7 +36,7 @@ import com.sultanagung1.sista.core.designsystem.tokens.SulaoneMotionTokens
 /**
  * pill-shaped segmented filter with a single sliding indicator
  * that animates its position/width between segments (spring physics, no
- * per-frame recomposition of the segments themselves — only the indicator's
+ * per-frame recomposition of the segments themselves - only the indicator's
  * offset and each label's color animate). Supersedes `SulaoneSegmentedButton`,
  * which flipped each segment's background instantly with no motion at all and
  * had zero real callers in the app.
@@ -65,13 +65,13 @@ fun SulaoneSegmentedFilter(
         val segmentWidth = maxWidth / segmentCount
         val indicatorOffset by animateDpAsState(
             targetValue = segmentWidth * selectedIndex.coerceIn(0, segmentCount - 1),
-            // was a bespoke spring(0.8f, 380f) — consolidated into
+            // was a bespoke spring(0.8f, 380f) - consolidated into
             // the shared subtle tier (0.75f/400f, imperceptibly close).
             animationSpec = SulaoneMotionTokens.springSubtleOf<Dp>(),
             label = "segment_indicator_offset"
         )
 
-        // Sliding pill indicator — the only thing that moves; segments below stay put.
+        // Sliding pill indicator - the only thing that moves; segments below stay put.
         Box(
             modifier = Modifier
                 .padding(3.dp)

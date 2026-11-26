@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
  * Shows only what the backend (GET mobile/config) actually reports: whether an
  * update is available/required, and the Play Store link. There is no APK-hosting
  * endpoint anywhere in sistem-terpadu, so there is no real in-app download to
- * show progress for — this opens the Play Store instead of faking a download.
+ * show progress for - this opens the Play Store instead of faking a download.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

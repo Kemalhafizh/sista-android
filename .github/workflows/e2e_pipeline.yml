@@ -76,3 +76,4 @@ jobs:
         with:
           name: e2e-appium-report
           path: e2e/build/reports/tests/test/
+          retention-days: 3

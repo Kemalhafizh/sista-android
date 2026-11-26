@@ -131,7 +131,7 @@ internal fun decimal(value: Double): String {
     return if (rounded % 1.0 == 0.0) rounded.toLong().toString() else String.format(Locale.US, "%.1f", rounded).replace('.', ',')
 }
 
-/** Rp 950.000 · Rp 12,5 jt · Rp 1,2 M — short enough for a tile. */
+/** Rp 950.000 · Rp 12,5 jt · Rp 1,2 M - short enough for a tile. */
 internal fun rupiahShort(amount: Double): String = when {
     amount >= 1_000_000_000 -> "Rp ${decimal(amount / 1_000_000_000)} M"
     amount >= 1_000_000 -> "Rp ${decimal(amount / 1_000_000)} jt"

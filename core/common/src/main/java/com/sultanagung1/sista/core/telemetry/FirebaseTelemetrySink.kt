@@ -30,8 +30,8 @@ class FirebaseTelemetrySink(private val context: Context) {
             // The google-services plugin (app module) turns app/google-services.json
             // into resources and FirebaseInitProvider initializes from them at startup.
             // This call only retries from the same resources; the config (API key,
-            // project id) must never be hardcoded here — it leaked once and was
-            // flagged by GitHub secret scanning.
+            // project id) must never be hardcoded here (it leaked once and was
+            // flagged by GitHub secret scanning).
             if (FirebaseApp.getApps(context).isEmpty() && FirebaseApp.initializeApp(context) == null) {
                 throw IllegalStateException("Firebase config missing (app/google-services.json)")
             }
@@ -39,10 +39,10 @@ class FirebaseTelemetrySink(private val context: Context) {
             performance = FirebasePerformance.getInstance()
             analytics = FirebaseAnalytics.getInstance(context)
             isInitialized = true
-            Log.i(tag, "🔥 Firebase Telemetry Sink initialized successfully (Crashlytics & Perf Active)")
+            Log.i(tag, "Firebase Telemetry Sink initialized successfully (Crashlytics & Perf Active)")
         } catch (e: Throwable) {
             isInitialized = false
-            Log.w(tag, "⚠️ Firebase Telemetry Sink unavailable (safe fallback active): ${e.message}")
+            Log.w(tag, "Firebase Telemetry Sink unavailable (safe fallback active): ${e.message}")
         }
     }
 

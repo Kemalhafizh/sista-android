@@ -35,7 +35,7 @@ fun AssignmentSubmitScreen(
     var notesText by remember {
         mutableStateOf(assignment?.submission?.content ?: "")
     }
-    // The already-submitted file (if any) lives on the server — only a real,
+    // The already-submitted file (if any) lives on the server - only a real,
     // freshly-picked attachment (below) can be uploaded from this screen.
     var attachedFileName by remember {
         mutableStateOf(assignment?.submission?.filePath?.substringAfterLast('/'))
@@ -126,7 +126,7 @@ fun AssignmentSubmitScreen(
                 shape = RoundedCornerShape(12.dp)
             )
 
-            // Real file picker — reads actual bytes via ContentResolver
+            // Real file picker - reads actual bytes via ContentResolver
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -29,14 +29,14 @@ data class CounselingUiState(
     val appointmentRequestedSuccess: Boolean = false,
     val errorMessage: String? = null,
     // an in-progress counseling note is sensitive, hard-to-recreate
-    // work — surviving process death instead of silently wiping it matters here.
+    // work - surviving process death instead of silently wiping it matters here.
     val draftStudentId: String = "",
     val draftCategory: String = "akademik",
     val draftNotes: String = "",
     val draftActionPlan: String = "",
     val draftIsConfidential: Boolean = true,
     // a persisted draft from a PREVIOUS session (full app close, not just
-    // a process-death-and-restore) was found — the screen should offer to restore it.
+    // a process-death-and-restore) was found - the screen should offer to restore it.
     val restorableDraftAvailable: Boolean = false
 )
 
@@ -77,7 +77,7 @@ class CounselingViewModel @Inject constructor(
         checkForRestorableDraft()
     }
 
-    /** Only offers restore when SavedStateHandle came back empty — a live in-memory draft always wins. */
+    /** Only offers restore when SavedStateHandle came back empty - a live in-memory draft always wins. */
     private fun checkForRestorableDraft() {
         val state = _uiState.value
         val hasLiveDraft = state.draftNotes.isNotBlank() || state.draftActionPlan.isNotBlank() || state.draftStudentId.isNotBlank()

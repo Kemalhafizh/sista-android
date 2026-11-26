@@ -97,7 +97,7 @@ class AudioRecorderManager(private val context: Context) {
                 _recordingSeconds.value += 1
 
                 // maxAmplitude is the real peak PCM amplitude (0..32767) since the
-                // last call — 0f when momentarily silent is a genuine reading, not
+                // last call - 0f when momentarily silent is a genuine reading, not
                 // a failure, so it must render as a genuinely quiet bar, never a
                 // randomized one.
                 val amp = try {
@@ -196,7 +196,7 @@ class AudioRecorderManager(private val context: Context) {
         }
     }
 
-    /** Seeks to [positionMs] — used when tapping a point on the waveform. */
+    /** Seeks to [positionMs] - used when tapping a point on the waveform. */
     fun seekTo(positionMs: Int) {
         try {
             mediaPlayer?.seekTo(positionMs)

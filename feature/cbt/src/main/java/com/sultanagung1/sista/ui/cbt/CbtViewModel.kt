@@ -71,7 +71,7 @@ data class CbtUiState(
     val forceCloseReason: String? = null,
     val tokenValidated: Boolean = false,
     val tokenValidationState: TokenValidationState = TokenValidationState.Idle,
-    // === Live Proctoring — the student's own numeric id, resolved
+    // === Live Proctoring - the student's own numeric id, resolved
     // once from validateExamToken()'s response, needed to subscribe to the
     // per-student private proctor-intervention channel. ===
     val studentId: Long? = null,
@@ -80,7 +80,7 @@ data class CbtUiState(
     val maxViolations: Int? = null,
     /** log-violation answered is_blocked: the server closed and graded the attempt. */
     val isBlockedByServer: Boolean = false,
-    // === Resilient submission — a true network failure (not a
+    // === Resilient submission - a true network failure (not a
     // server-side rejection) queues the submission offline instead of
     // just showing an error the student can do nothing about. ===
     val isQueuedOffline: Boolean = false
@@ -135,7 +135,7 @@ class CbtViewModel @Inject constructor(
         )
     }
 
-    /** Persists exactly the fields a process-death restore needs — called after every mutation to those fields. */
+    /** Persists exactly the fields a process-death restore needs - called after every mutation to those fields. */
     private fun persistSnapshot(state: CbtUiState) {
         savedStateHandle[KEY_ANSWERS] = gson.toJson(state.selectedAnswers)
         savedStateHandle[KEY_QUESTION_INDEX] = state.currentQuestionIndex
@@ -336,7 +336,7 @@ class CbtViewModel @Inject constructor(
 
     /**
      * [violationType] is one of CbtAntiCheatEngine's ExamViolationType.name
-     * values (e.g. "SCREENSHOT_ATTEMPT") — reported to the backend so the
+     * values (e.g. "SCREENSHOT_ATTEMPT") - reported to the backend so the
      * proctor sees it live (StudentCheatedEvent). When the server answers
      * is_blocked it has closed and graded the attempt; the screen locks.
      */
@@ -375,7 +375,7 @@ class CbtViewModel @Inject constructor(
     /**
      * subscribes to this student's private proctor-intervention
      * channel and starts listening for ProctorInterventionEvent, without
-     * pausing the exam timer — interventions render as a dismissible
+     * pausing the exam timer - interventions render as a dismissible
      * overlay, not a blocking gate. No-op if studentId isn't known yet or the
      * socket is unavailable.
      */
@@ -447,7 +447,7 @@ class CbtViewModel @Inject constructor(
                         )
                     }
                     is NetworkResult.Error -> {
-                        // a genuine connectivity failure (no HTTP code — the
+                        // a genuine connectivity failure (no HTTP code - the
                         // request never reached the server) queues the submission for
                         // automatic replay instead of stranding the student's answers.
                         // A real server-side rejection still surfaces as an error.

@@ -31,7 +31,7 @@ class SulaoneApplication : Application() {
         // 2. Inisialisasi SulaoneTelemetryHub & Global Crash Handler
         com.sultanagung1.sista.core.telemetry.SulaoneTelemetryHub.instance.initialize(this)
 
-        // 3. Real FCM device registration — fires on app start when a
+        // 3. Real FCM device registration - fires on app start when a
         // session already exists, and again on every fresh login (both are
         // just authTokenFlow transitioning to a non-null value). Token
         // rotation after that is handled separately in
@@ -51,7 +51,7 @@ class SulaoneApplication : Application() {
                             ?: "unknown-device"
                         notificationRepository.registerDeviceToken(deviceId, token).collect { }
                     } catch (e: Exception) {
-                        // Best-effort — a missed registration here just means push
+                        // Best-effort - a missed registration here just means push
                         // notifications won't reach this device until the next
                         // successful attempt (next login, or FCM's own token
                         // rotation via SulaoneFirebaseMessagingService.onNewToken).

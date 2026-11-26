@@ -61,7 +61,7 @@ import com.sultanagung1.sista.core.ui.R as CoreUiR
 import com.sultanagung1.sista.core.designsystem.ClassSessionText
 
 /**
- * "Sesi Kelas Hari Ini" — the teacher's teaching slots of today
+ * "Sesi Kelas Hari Ini" - the teacher's teaching slots of today
  * from `teacher/class-sessions/today`, each with what can be done now:
  * start (inside the server's window), open the running class, or review.
  */

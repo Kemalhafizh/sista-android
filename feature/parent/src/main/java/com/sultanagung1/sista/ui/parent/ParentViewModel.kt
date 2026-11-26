@@ -45,7 +45,7 @@ data class ParentUiState(
     /** A per-child section failed to load; the rest of the screen still shows. */
     val childErrorMessage: String? = null,
     // a live gate check-in for the selected child, pushed over the
-    // backend's AttendanceLoggedEvent broadcast — null until one arrives.
+    // backend's AttendanceLoggedEvent broadcast - null until one arrives.
     val liveGateStatus: WebSocketEvent.LiveAttendanceRecorded? = null,
     val unreadNotifications: Int = 0,
 )
@@ -54,7 +54,7 @@ data class ParentUiState(
  * The parent's children and, for the chosen child, everything the school
  * recorded: `parent/children`, `parent/child/{uuid}/summary|attendance|grades`
  * and `parent/child/{uuid}/feed|digest|benchmark`. Every per-child request
- * names the chosen child — a parent of two used to see the first child's feed
+ * names the chosen child - a parent of two used to see the first child's feed
  * under the second child's name.
  */
 @HiltViewModel

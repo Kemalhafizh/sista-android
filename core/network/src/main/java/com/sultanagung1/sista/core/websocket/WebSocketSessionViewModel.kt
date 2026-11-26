@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Has no UI of its own — its only job is to open/close the shared Reverb
+ * Has no UI of its own - its only job is to open/close the shared Reverb
  * WebSocket connection as the session's login state changes, since nothing
  * else in the app was calling ReverbWebSocketManager.connect()/disconnect(),
  * and to surface app-wide events (emergency alerts) that any role's

@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
 class MainActivity : FragmentActivity() {
 
     // The manifest's <uses-permission android:name="POST_NOTIFICATIONS" />
-    // alone does nothing on Android 13+ — it's a runtime permission there,
+    // alone does nothing on Android 13+ - it's a runtime permission there,
     // so without this request, both FCM push and the local widgets/reminder
     // notifications this app dispatches would silently never show.
     private val notificationPermissionLauncher =
@@ -126,7 +126,7 @@ class MainActivity : FragmentActivity() {
                         )
                 ) {
                     // Compose's testTag() is invisible to an external
-                    // UiAutomator2/Appium driver by default — it only lives in
+                    // UiAutomator2/Appium driver by default - it only lives in
                     // Compose's own semantics tree, not the native accessibility
                     // tree ADB/Appium walk. testTagsAsResourceId republishes every
                     // testTag as a real resource-id in that tree so E2E scripts can

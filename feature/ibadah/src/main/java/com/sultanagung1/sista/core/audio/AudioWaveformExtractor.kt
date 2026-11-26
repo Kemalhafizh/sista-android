@@ -9,12 +9,12 @@ import kotlin.math.abs
 import kotlin.math.sqrt
 
 /**
- * Decodes a real audio file (local path or a plain http/https URL — Android's
+ * Decodes a real audio file (local path or a plain http/https URL - Android's
  * MediaExtractor streams network sources directly, no manual download needed)
  * into [bucketCount] amplitude buckets, so a previously-recorded submission
  * gets a genuine waveform on review, not a synthesized placeholder shape.
  * Used by TahsinAudioPlayer for the teacher's review screen and the
- * student's own submission history — anywhere a waveform is shown for audio
+ * student's own submission history - anywhere a waveform is shown for audio
  * that wasn't just recorded live (which already has real-time amplitude
  * samples from AudioRecorderManager).
  */

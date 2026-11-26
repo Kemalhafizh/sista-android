@@ -30,7 +30,7 @@ fun NavGraphBuilder.teacherNavGraph(
             },
             // The per-schedule "Isi Jurnal" quick action opens the real journal list/
             // compliance screen (Screen.TeachingJournalMobile) instead of a standalone
-            // form — that screen already has the tabs, compliance %, and per-slot fill
+            // form - that screen already has the tabs, compliance %, and per-slot fill
             // status wired to real data; no need for a second, narrower journal flow.
             onNavigateToJournal = {
                 navController.navigate(Screen.TeachingJournalMobile.route)
@@ -199,7 +199,7 @@ fun NavGraphBuilder.teacherNavGraph(
         )
     }
 
-    // ── Sesi Kelas Hidup (guru) ─────────────────────────────────
+    // Sesi Kelas Hidup (guru)
     // Backend teacher routes are role:guru,bk; admins have their own screens (77.6).
 
     guardedComposable(Screen.TeacherTodaySessions.route) {

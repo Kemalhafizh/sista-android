@@ -35,9 +35,9 @@ class EvaluationRepository(private val apiService: EvaluationApiService) {
 
     /**
      * The backend has one [rating] (1-5) + [comments] column, not separate
-     * pedagogy/punctuality/manner columns — the three UI sliders are
+     * pedagogy/punctuality/manner columns, so the three UI sliders are
      * averaged into [rating] and their individual values are folded into
-     * [comments] so they aren't silently dropped by the real submission.
+     * [comments].
      */
     fun submitTeacherEvaluation(
         teacherId: Long,
@@ -50,7 +50,7 @@ class EvaluationRepository(private val apiService: EvaluationApiService) {
         try {
             val rating = ((pedagogy + punctuality + islamicManner) / 3.0).roundToInt().coerceIn(1, 5)
             val comments = buildString {
-                append("Pedagogik: $pedagogy★, Ketepatan Waktu: $punctuality★, Karakter Islami: $islamicManner★.")
+                append("Pedagogik: $pedagogy/5, Ketepatan Waktu: $punctuality/5, Karakter Islami: $islamicManner/5.")
                 if (feedback.isNotBlank()) append(" Catatan: $feedback")
             }
             val response = apiService.submitTeacherEvaluation(SubmitEvaluationRequest(teacherId, rating, comments))

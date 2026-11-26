@@ -44,7 +44,7 @@ import com.sultanagung1.sista.core.designsystem.SulaoneTopBar
 import com.sultanagung1.sista.data.model.TahsinSubmissionItem
 
 /**
- * Student's own submission history — the other half of the recorder loop:
+ * Student's own submission history - the other half of the recorder loop:
  * without this, a student who submits a recording has no way to ever see
  * whether their teacher listened to it or what feedback was left.
  */

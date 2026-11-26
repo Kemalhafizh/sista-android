@@ -51,7 +51,7 @@ import com.sultanagung1.sista.core.designsystem.ClassSessionText
 import com.sultanagung1.sista.feature.admin.R
 
 /**
- * "Koreksi Absensi" — every change needs a reason and is logged.
+ * "Koreksi Absensi" - every change needs a reason and is logged.
  */
 @Composable
 fun AdminAttendanceOverrideScreen(

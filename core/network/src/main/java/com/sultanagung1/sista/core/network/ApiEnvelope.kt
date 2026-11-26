@@ -8,7 +8,7 @@ import com.google.gson.annotations.SerializedName
  * errorResponse(): { success, message, data }. Retrofit interfaces that
  * declare a bare payload type (e.g. Response<List<Foo>>) instead of
  * Response<ApiEnvelope<List<Foo>>> will fail Gson deserialization on every
- * real call — this was the root cause behind several screens silently
+ * real call - this was the root cause behind several screens silently
  * falling back to hardcoded mock data.
  */
 data class ApiEnvelope<T>(

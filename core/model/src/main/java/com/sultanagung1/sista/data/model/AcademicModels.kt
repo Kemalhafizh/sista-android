@@ -11,21 +11,21 @@ data class ScheduleItem(
     @SerializedName("subject_name") val subjectName: String?,
     /** Null when the teacher account was removed. */
     @SerializedName("teacher_name") val teacherName: String?,
-    /** The class this lesson belongs to (e.g. "XII MIPA 1") — not a room. Null when unknown. */
+    /** The class this lesson belongs to (e.g. "XII MIPA 1") - not a room. Null when unknown. */
     @SerializedName("classroom_name") val room: String?,
     /** The physical room, when the schedule has one. */
     @SerializedName("room_name") val roomName: String? = null
 )
 
-/** Minimal projection of NotificationResource.php — enough to compute an unread count without pulling in the full notification-center model. */
+/** Minimal projection of NotificationResource.php - enough to compute an unread count without pulling in the full notification-center model. */
 data class NotificationSummaryItem(
     @SerializedName("id") val id: Long,
     @SerializedName("read_at") val readAt: String? = null
 )
 
 /**
- * GET student/grades — mirrors GradeResource exactly. One entry per graded
- * assessment (e.g. one UH, one UTS, one UAS), not a per-subject rollup — the
+ * GET student/grades - mirrors GradeResource exactly. One entry per graded
+ * assessment (e.g. one UH, one UTS, one UAS), not a per-subject rollup - the
  * backend's Grade model has no assignment/midterm/final/GPA/class-rank
  * concept, so those are grouped and derived client-side in GradesScreen
  * rather than expected from the API.
@@ -33,7 +33,7 @@ data class NotificationSummaryItem(
 data class GradeEntry(
     @SerializedName("id") val id: Long,
     @SerializedName("subject") val subject: String,
-    @SerializedName("type") val type: String, // e.g. "UH", "UTS", "UAS" — whatever the teacher recorded
+    @SerializedName("type") val type: String, // e.g. "UH", "UTS", "UAS" - whatever the teacher recorded
     @SerializedName("score") val score: Double,
     @SerializedName("description") val description: String? = null,
     @SerializedName("date") val date: String

@@ -59,7 +59,7 @@ const val QUICK_ACCESS_LIMIT = 6
 
 /**
  * The account's shortcuts. Once this phone has opened them often enough,
- * the most used come first — a plain tap counter kept on the device, and
+ * the most used come first - a plain tap counter kept on the device, and
  * labelled as such ("Sering Dipakai"), with a way to reset it.
  */
 @Composable

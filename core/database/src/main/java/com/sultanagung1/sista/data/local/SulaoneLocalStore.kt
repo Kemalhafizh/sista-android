@@ -36,7 +36,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         private const val COL_QUEUE_RETRY = "retry_count"
         private const val COL_QUEUE_STATUS = "status"
 
-        // local form-draft persistence — survives full app restarts,
+        // local form-draft persistence - survives full app restarts,
         // unlike SavedStateHandle which only survives within the same Activity task.
         private const val TABLE_DRAFTS = "form_drafts"
         private const val COL_DRAFT_FORM_ID = "form_id"
@@ -102,9 +102,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         onCreate(db)
     }
 
-    // ==========================================
-    // 1. Generic Offline Cache Operations
-    // ==========================================
+    // Generic Offline Cache Operations
 
     @Synchronized
     fun <T> saveCache(key: String, data: T, category: String = "general") {
@@ -168,9 +166,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         }
     }
 
-    // ==========================================
-    // 2. Offline Action Queue (Mutations)
-    // ==========================================
+    // Offline Action Queue (Mutations)
 
     @Synchronized
     fun <T> enqueueAction(actionType: String, payload: T): String {
@@ -252,9 +248,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         } catch (_: Exception) {}
     }
 
-    // ==========================================
-    // 3. Local Form Draft Persistence 
-    // ==========================================
+    // Local Form Draft Persistence 
 
     @Synchronized
     fun saveDraft(formId: String, userId: String?, payloadJson: String) {
@@ -304,9 +298,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         } catch (_: Exception) {}
     }
 
-    // ==========================================
-    // 4. Typed Helpers for Modules
-    // ==========================================
+    // Typed Helpers for Modules
 
     fun saveSchedule(schedules: List<ScheduleItem>) {
         saveCache("schedules_cache", schedules, "academic")
@@ -364,9 +356,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         }
     }
 
-    // ==========================================
-    // 5. Tombstone Handling (Ghost Data Purge)
-    // ==========================================
+    // Tombstone Handling (Ghost Data Purge)
 
     @Synchronized
     fun removeCacheKey(key: String) {

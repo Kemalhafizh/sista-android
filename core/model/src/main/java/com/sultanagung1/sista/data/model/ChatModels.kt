@@ -6,7 +6,7 @@ import com.google.gson.annotations.SerializedName
  * Data Models for In-App Messaging & Announcements
  */
 data class ConversationItem(
-    // Synthetic — GET parent/messages (ApiParentController::messages) returns a
+    // Synthetic - GET parent/messages (ApiParentController::messages) returns a
     // flat message log, not a conversation entity with its own id, so this is
     // built client-side as "{recipientId}_{studentId}" (see ChatRepository).
     @SerializedName("id") val id: String,
@@ -15,10 +15,10 @@ data class ConversationItem(
     @SerializedName("recipient_role") val recipientRole: String, // "Wali Kelas XII MIPA 1", "Guru BK", "Ustadz Tahfidz"
     // Every ParentMessage row is keyed by (sender_id, recipient_id, student_id)
     // on the backend, and App\Events\ChatMessageSent broadcasts on
-    // chat.{studentId} (the numeric PK) — needed to open the right private
+    // chat.{studentId} (the numeric PK) - needed to open the right private
     // WebSocket channel.
     @SerializedName("student_id") val studentId: String,
-    // uuid counterpart of studentId — needed to call POST parent/messages,
+    // uuid counterpart of studentId - needed to call POST parent/messages,
     // which (like every other child-scoped endpoint) takes a uuid, never the
     // raw numeric id.
     @SerializedName("student_uuid") val studentUuid: String,
@@ -32,7 +32,7 @@ data class ConversationItem(
 data class ChatMessage(
     @SerializedName("id") val id: String,
     @SerializedName("conversation_id") val conversationId: String,
-    // Numeric student PK — resolves a just-sent message's real ConversationItem
+    // Numeric student PK - resolves a just-sent message's real ConversationItem
     // identity (see ChatViewModel.sendMessage) and opens the matching
     // private-chat.{studentId} WebSocket channel. Blank for a WebSocket-pushed
     // message, which already arrives inside an already-resolved conversation.
@@ -42,7 +42,7 @@ data class ChatMessage(
     @SerializedName("text") val text: String,
     @SerializedName("timestamp") val timestamp: String,
     @SerializedName("is_me") val isMe: Boolean = false,
-    // Only "sent"/"read" are real — the backend has no "delivered" concept
+    // Only "sent"/"read" are real - the backend has no "delivered" concept
     // (no delivered_at column, no delivery-ack event), so that state is never
     // actually produced; don't reintroduce it in UI as if it were tracked.
     @SerializedName("status") val status: String = "read",
@@ -50,14 +50,14 @@ data class ChatMessage(
     @SerializedName("attachment_type") val attachmentType: String? = null // "image" or "pdf"
 )
 
-/** A picked image/PDF ready to upload alongside a chat message — see ChatRepository.sendMessage(). */
+/** A picked image/PDF ready to upload alongside a chat message - see ChatRepository.sendMessage(). */
 data class ChatAttachment(
     val bytes: ByteArray,
     val fileName: String,
     val mimeType: String
 )
 
-/** GET/POST parent/messages response item — mirrors ParentMessageResource exactly. */
+/** GET/POST parent/messages response item - mirrors ParentMessageResource exactly. */
 data class ParentMessageDto(
     @SerializedName("id") val id: String,
     @SerializedName("sender_id") val senderId: String,
@@ -79,7 +79,7 @@ data class ParentMessageDto(
 
 /**
  * Real teacher directory from GET evaluations/teachers (EvaluationMobileApiController)
- * — the only backend endpoint that returns actual guru/bk id+name pairs any
+ * - the only backend endpoint that returns actual guru/bk id+name pairs any
  * authenticated user (including parents) can call. Its "subject" field is
  * itself a hardcoded backend placeholder ("Guru Mata Pelajaran" for every
  * teacher), not a real per-teacher subject.
@@ -99,7 +99,7 @@ data class AnnouncementItem(
     @SerializedName("title") val title: String,
     @SerializedName("summary") val summary: String = "",
     @SerializedName("content") val content: String = "",
-    /** akademik, keuangan, kegiatan, keislaman, umum — as the web form stores it. */
+    /** akademik, keuangan, kegiatan, keislaman, umum - as the web form stores it. */
     @SerializedName("category") val category: String = "umum",
     @SerializedName("author") val author: String = "",
     /** Server-formatted "2 jam yang lalu"; prefer [publishedAt]. */

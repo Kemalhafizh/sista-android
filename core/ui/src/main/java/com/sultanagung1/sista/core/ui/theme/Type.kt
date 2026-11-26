@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.sp
 import com.sultanagung1.sista.core.ui.R
 
 /*
- * Plus Jakarta Sans, bundled (variable font, OFL — see FONT-LICENSE-OFL.txt).
+ * Plus Jakarta Sans, bundled (variable font, OFL - see FONT-LICENSE-OFL.txt).
  * Bundled rather than downloaded so text looks the same offline, on devices
  * without Play Services, and in screenshot tests.
  */

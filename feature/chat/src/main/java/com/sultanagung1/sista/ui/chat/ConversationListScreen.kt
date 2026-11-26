@@ -99,7 +99,7 @@ fun ConversationListScreen(
     var showNewConsultationDialog by remember { mutableStateOf(false) }
 
     // A new consultation's ConversationItem only gets a real (numeric-backed)
-    // id once its first message round-trips through the backend — navigate
+    // id once its first message round-trips through the backend - navigate
     // to the chat room only once that resolution actually happens, instead of
     // passing a placeholder id the destination screen could never look up.
     var pendingNewConsultation by remember { mutableStateOf(false) }

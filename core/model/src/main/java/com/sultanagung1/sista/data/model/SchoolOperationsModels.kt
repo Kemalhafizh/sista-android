@@ -72,7 +72,7 @@ data class UksRecordVisitItem(
 )
 
 /**
- * Every field but studentId is nullable — a student with no screening
+ * Every field but studentId is nullable - a student with no screening
  * result yet, or no blood type recorded, gets a real null rather than a
  * fabricated placeholder value.
  */

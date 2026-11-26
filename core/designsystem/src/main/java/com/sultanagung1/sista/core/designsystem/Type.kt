@@ -16,28 +16,28 @@ val fontProvider = GoogleFont.Provider(
     certificates = R.array.com_google_android_gms_fonts_certs
 )
 
-// 1. Primary Institutional UI Font — Plus Jakarta Sans
+// 1. Primary Institutional UI Font - Plus Jakarta Sans
 val PlusJakartaSansName = GoogleFont("Plus Jakarta Sans")
 val PlusJakartaSansFontFamily = FontFamily(
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.Normal),
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.Medium),
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.SemiBold),
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.Bold),
-    // added for SulaoneEmphasizedTypography below — the
+    // added for SulaoneEmphasizedTypography below - the
     // roles that were already at Bold (display/headline/titleLarge) had no
     // weight headroom left to express Material 3 Expressive's "emphasized"
     // tier without this.
     Font(googleFont = PlusJakartaSansName, fontProvider = fontProvider, weight = FontWeight.ExtraBold)
 )
 
-// 2. Classical Arabic & Quranic Font — Amiri (Tahsin, Mutabaah, Doa, Hadith)
+// 2. Classical Arabic & Quranic Font - Amiri (Tahsin, Mutabaah, Doa, Hadith)
 val AmiriName = GoogleFont("Amiri")
 val AmiriFontFamily = FontFamily(
     Font(googleFont = AmiriName, fontProvider = fontProvider, weight = FontWeight.Normal),
     Font(googleFont = AmiriName, fontProvider = fontProvider, weight = FontWeight.Bold)
 )
 
-// 3. Technical & Monospace Font — JetBrains Mono (CBT Token, QR Payload, NISN, Logs)
+// 3. Technical & Monospace Font - JetBrains Mono (CBT Token, QR Payload, NISN, Logs)
 val JetBrainsMonoName = GoogleFont("JetBrains Mono")
 val JetBrainsMonoFontFamily = FontFamily(
     Font(googleFont = JetBrainsMonoName, fontProvider = fontProvider, weight = FontWeight.Normal),
@@ -45,7 +45,7 @@ val JetBrainsMonoFontFamily = FontFamily(
     Font(googleFont = JetBrainsMonoName, fontProvider = fontProvider, weight = FontWeight.Bold)
 )
 
-// 4. Dyslexia-Friendly Font — Lexend (Engineered to reduce visual stress and boost readability)
+// 4. Dyslexia-Friendly Font - Lexend (Engineered to reduce visual stress and boost readability)
 val DyslexicFontName = GoogleFont("Lexend")
 val DyslexicFontFamily = FontFamily(
     Font(googleFont = DyslexicFontName, fontProvider = fontProvider, weight = FontWeight.Normal),
@@ -181,15 +181,15 @@ val SulaoneTypography = Typography(
  * This is NOT a blanket font-size increase. Real M3 Expressive documentation
  * (m3.material.io) defines "emphasized" as a *parallel* style set with the
  * SAME size/line-height/letter-spacing as baseline but one weight step
- * heavier — meant for selective highlight moments (a hero score, a primary
+ * heavier - meant for selective highlight moments (a hero score, a primary
  * CTA, an unread-message count), explicitly NOT for applying wholesale to
- * a screen ("never use all emphasized styles on a single screen" — M3 spec).
+ * a screen ("never use all emphasized styles on a single screen" - M3 spec).
  *
  * Every value below is copy-identical to [SulaoneTypography] except
  * fontWeight, which is why this is safe to ship without an emulator/visual
  * pass: nothing that affects layout (size, line height, tracking) changes,
  * so there is no overflow/clipping/reflow risk on any of the 85 existing
- * screens — none of which reference this object yet. It is not wired as the
+ * screens - none of which reference this object yet. It is not wired as the
  * app's default Typography (see SulaoneTheme in Theme.kt, unchanged).
  *
  * It is a reference table of the tier (pinned to Plus Jakarta Sans). In UI
@@ -315,7 +315,7 @@ val SulaoneEmphasizedTypography = Typography(
 fun TextStyle.emphasized(): TextStyle = copy(fontWeight = emphasizedWeight(fontWeight))
 
 /**
- * One step heavier than [weight], capped at ExtraBold (800) — the heaviest
+ * One step heavier than [weight], capped at ExtraBold (800) - the heaviest
  * weight declared for PlusJakartaSansFontFamily. For families without
  * ExtraBold (Lexend, Amiri) Compose falls back to their nearest declared
  * weight, i.e. Bold, which is still visibly emphasized.

@@ -7,7 +7,7 @@
  * WebSocket whisper (see ChatViewModel.sendTypingStatus / ReverbWebSocketManager's
  * "client-typing" handling) instead of only ever displaying a receive-side
  * boolean nothing produced; attachments are a real image/PDF picker uploaded
- * via multipart and rendered from the server's real attachment_url — the old
+ * via multipart and rendered from the server's real attachment_url - the old
  * "attachment sheet" sent a literal text string like
  * "[LAMPIRAN DOKUMEN: Surat_Keterangan_Dokter.pdf]" for one of two hardcoded
  * fake documents regardless of what (if anything) existed on device.
@@ -81,7 +81,7 @@ fun ChatScreen(
     val cardBg = if (isDark) MaterialTheme.colorScheme.surface else Color.White
 
     val quickReplies = listOf(
-        "Wa'alaikumsalam Ustadz 🙏",
+        "Wa'alaikumsalam Ustadz.",
         "Baik Ustadz, terima kasih atas bimbingannya.",
         "Mohon izin ananda sakit hari ini, surat dokter terlampir.",
         "Bagaimana perkembangan hafalan tahfidz ananda?",
@@ -109,7 +109,7 @@ fun ChatScreen(
         }
     }
 
-    // broadcast a real typing whisper — restarts a 2s "stopped
+    // broadcast a real typing whisper - restarts a 2s "stopped
     // typing" countdown on every keystroke instead of only ever listening.
     LaunchedEffect(textInput) {
         if (textInput.isNotBlank()) {
@@ -271,7 +271,7 @@ fun ChatScreen(
                             border = androidx.compose.foundation.BorderStroke(0.5.dp, borderColor)
                         ) {
                             Text(
-                                text = "🔒 Percakapan resmi terjaga & terpantau sistem SISTA",
+                                text = "Percakapan resmi terjaga dan terpantau sistem SISTA",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (isDark) Slate400 else Slate500,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
@@ -549,7 +549,7 @@ private fun ChatBubbleItem(
                 }
 
                 // real attachment preview from the server's real
-                // attachment_url/attachment_type — previously a fake bubble
+                // attachment_url/attachment_type - previously a fake bubble
                 // was drawn whenever the message text happened to start with
                 // the literal string "[LAMPIRAN", which was itself only ever
                 // produced by the old fake attachment sheet.

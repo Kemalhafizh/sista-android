@@ -3,14 +3,14 @@ package com.sultanagung1.sista.data.model
 import com.google.gson.annotations.SerializedName
 
 /**
- * Models for Teacher / Guru role — matches ApiTeacherController (role:guru,bk)
+ * Models for Teacher / Guru role - matches ApiTeacherController (role:guru,bk)
  * exactly. "Today's schedule" and "recent journals" are NOT provided by these
  * models: they're composed from the already-real TeacherScheduleSlot /
  * TeachingJournalEntry (TeachingJournalMobileModels.kt) shared with the
  * KBM journal feature, instead of duplicating a second copy of the same data.
  */
 
-/** GET teacher/classes — real classroom roster the teacher is assigned to. */
+/** GET teacher/classes - real classroom roster the teacher is assigned to. */
 data class TeacherClassSummary(
     val id: Long,
     val name: String,
@@ -20,7 +20,7 @@ data class TeacherClassSummary(
     @SerializedName("students_count") val studentsCount: Int
 )
 
-/** GET teacher/classes/{id}/students — real roster row (Student::select id,name,nis,nisn,gender). */
+/** GET teacher/classes/{id}/students - real roster row (Student::select id,name,nis,nisn,gender). */
 data class TeacherClassStudent(
     val id: Long,
     val name: String,

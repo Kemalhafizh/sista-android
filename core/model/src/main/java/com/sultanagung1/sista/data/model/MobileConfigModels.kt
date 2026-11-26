@@ -2,7 +2,7 @@ package com.sultanagung1.sista.data.model
 
 import com.google.gson.annotations.SerializedName
 
-/** Matches MobileConfigController::getConfig() exactly — a real, working, unauthenticated endpoint. */
+/** Matches MobileConfigController::getConfig() exactly - a real, working, unauthenticated endpoint. */
 data class MobileConfigResponse(
     @SerializedName("success") val success: Boolean = false,
     @SerializedName("app_name") val appName: String? = null,
@@ -11,7 +11,7 @@ data class MobileConfigResponse(
     @SerializedName("version_check") val versionCheck: VersionCheckInfo? = null,
     @SerializedName("features") val features: Map<String, Boolean>? = null,
     @SerializedName("contact_support") val contactSupport: ContactSupportInfo? = null,
-    // Name, NPSN and contacts for the "Tentang" page — App\Support\School.
+    // Name, NPSN and contacts for the "Tentang" page - App\Support\School.
     @SerializedName("school") val school: SchoolIdentity? = null
 )
 

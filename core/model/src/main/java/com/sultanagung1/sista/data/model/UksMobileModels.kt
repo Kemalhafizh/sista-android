@@ -59,7 +59,7 @@ data class HealthRecord(
 )
 
 /**
- * All fields nullable except identity — a real student may genuinely have
+ * All fields nullable except identity - a real student may genuinely have
  * no blood type on file, no screening result yet, etc. The previous version
  * of this class forced non-null with hardcoded fallback values wherever the
  * ViewModel couldn't get a real one.

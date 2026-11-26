@@ -31,7 +31,7 @@ fun NavGraphBuilder.adminNavGraph(
         )
     }
 
-    // ── Sesi Kelas — admin, superadmin, Waka Kurikulum, TU ──
+    // Sesi Kelas - admin, superadmin, Waka Kurikulum, TU
 
     guardedComposable(Screen.AdminSessionManagement.route) {
         val viewModel: AdminSessionManagementViewModel = hiltViewModel()
