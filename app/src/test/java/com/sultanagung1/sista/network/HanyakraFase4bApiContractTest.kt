@@ -1,15 +1,16 @@
 package com.sultanagung1.sista.network
 
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import com.google.gson.GsonBuilder
 import com.sultanagung1.sista.core.network.AuthInterceptor
 import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.core.storage.TokenCipher
 import com.sultanagung1.sista.data.api.AdminApiService
 import com.sultanagung1.sista.data.api.DisciplineApiService
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -23,16 +24,24 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 class HanyakraFase4bApiContractTest {
 
-    @get:Rule
-    val tempFolder = TemporaryFolder()
+    private class InMemoryPreferencesDataStore(
+        initial: Preferences = emptyPreferences()
+    ) : DataStore<Preferences> {
+        private val state = MutableStateFlow(initial)
+        override val data: Flow<Preferences> = state
+
+        override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences {
+            val updated = transform(state.value)
+            state.value = updated
+            return updated
+        }
+    }
 
     private lateinit var server: MockWebServer
     private lateinit var disciplineApi: DisciplineApiService
@@ -96,7 +105,7 @@ class HanyakraFase4bApiContractTest {
                 )
         )
 
-        val summaryResp = disciplineApi.getSummary("stu-uuid-1")
+        val summaryResp = disciplineApi.getDisciplineSummary("stu-uuid-1")
         val req1 = server.takeRequest()
         assertTrue(req1.path!!.contains("discipline/summary?student_uuid=stu-uuid-1"))
         assertTrue(summaryResp.isSuccessful)
@@ -220,11 +229,7 @@ class HanyakraFase4bApiContractTest {
 
     @Test
     fun authInterceptorClearsSessionOnlyOnHttp403AccountInactiveAndPreservesErrorBody() = runBlocking {
-        val dsScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-        val dataStore = PreferenceDataStoreFactory.create(
-            scope = dsScope,
-            produceFile = { tempFolder.newFile("fase4b_session.preferences_pb") }
-        )
+        val dataStore = InMemoryPreferencesDataStore()
         val sessionManager = SessionManager(dataStore, plainTestCipher)
         sessionManager.saveAuthSession(
             token = "mutated-student-token",
