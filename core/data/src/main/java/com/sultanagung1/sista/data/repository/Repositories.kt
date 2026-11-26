@@ -58,6 +58,7 @@ import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.data.model.SchoolKpiSummary
 import com.sultanagung1.sista.data.model.SmartSuggestion
 import com.sultanagung1.sista.data.model.SubmitClassAttendanceRequest
+import com.sultanagung1.sista.data.model.UnifiedApprovalInboxData
 import com.sultanagung1.sista.data.model.TahfidzLogItem
 import com.sultanagung1.sista.data.model.TeacherCbtExamItem
 import com.sultanagung1.sista.data.model.TeacherClassStudent
