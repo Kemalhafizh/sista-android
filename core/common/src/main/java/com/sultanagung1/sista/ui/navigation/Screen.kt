@@ -210,6 +210,14 @@ sealed class Screen(val route: String, val title: String = "") {
     object AdminAttendanceOverride : Screen("admin_attendance_override/{sessionId}", "Koreksi Absensi") {
         fun createRoute(sessionId: Long) = "admin_attendance_override/$sessionId"
     }
+
+    // Pengajuan Izin & Sakit Siswa serta Perubahan Identitas Terverifikasi
+    object ParentLeaveRequests : Screen("parent_leave_requests?studentUuid={studentUuid}", "Izin & Sakit Anak") {
+        fun createRoute(studentUuid: String? = null) =
+            if (!studentUuid.isNullOrBlank()) "parent_leave_requests?studentUuid=$studentUuid" else "parent_leave_requests"
+    }
+    object TeacherLeaveRequests : Screen("teacher_leave_requests", "Persetujuan Izin Siswa")
+    object ProfileChangeRequests : Screen("profile_change_requests", "Perubahan Data Identitas")
 }
 
 

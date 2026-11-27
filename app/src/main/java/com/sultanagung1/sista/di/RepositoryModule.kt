@@ -211,4 +211,18 @@ object RepositoryModule {
         sessionManager: SessionManager,
         messages: FallbackMessages
     ): AccountSecurityRepository = AccountSecurityRepository(apiClient, sessionManager, messages)
+
+    @Provides
+    @Singleton
+    fun provideStudentLeaveRepository(
+        studentLeaveApi: StudentLeaveApiService,
+        messages: FallbackMessages
+    ): StudentLeaveRepository = StudentLeaveRepository(studentLeaveApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideProfileChangeRepository(
+        profileChangeApi: ProfileChangeApiService,
+        messages: FallbackMessages
+    ): ProfileChangeRepository = ProfileChangeRepository(profileChangeApi, messages)
 }

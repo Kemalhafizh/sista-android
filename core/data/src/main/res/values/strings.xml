@@ -66,4 +66,15 @@
     <string name="contact_update_failed">Kontak belum bisa diperbarui (kode %1$d).</string>
     <string name="whatsapp_otp_request_failed">Kode OTP WhatsApp belum bisa dikirim (kode %1$d).</string>
     <string name="whatsapp_otp_reset_failed">Reset kata sandi melalui WhatsApp gagal (kode %1$d).</string>
+
+    <!-- Izin & sakit siswa serta perubahan identitas -->
+    <string name="leave_requests_load_failed">Daftar pengajuan izin atau sakit belum bisa dimuat (kode %1$d).</string>
+    <string name="leave_request_submit_failed">Pengajuan izin atau sakit belum terkirim (kode %1$d).</string>
+    <string name="leave_request_cancel_failed">Pengajuan izin belum bisa dibatalkan (kode %1$d).</string>
+    <string name="leave_request_decision_failed">Keputusan izin siswa belum tersimpan (kode %1$d).</string>
+    <string name="leave_attachment_load_failed">Lampiran surat izin belum bisa dibuka (kode %1$d).</string>
+    <string name="profile_changes_load_failed">Daftar pengajuan perubahan identitas belum bisa dimuat (kode %1$d).</string>
+    <string name="profile_change_submit_failed">Pengajuan perubahan identitas belum terkirim (kode %1$d).</string>
+    <string name="profile_change_cancel_failed">Pengajuan perubahan identitas belum bisa dibatalkan (kode %1$d).</string>
+    <string name="profile_evidence_load_failed">Dokumen bukti pendukung belum bisa dibuka (kode %1$d).</string>
 </resources>

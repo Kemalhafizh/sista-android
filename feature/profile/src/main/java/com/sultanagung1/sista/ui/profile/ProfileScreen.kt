@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Edit
@@ -201,6 +202,7 @@ fun ProfileContent(
                 val account = listOfNotNull(
                     MenuEntry(Icons.Outlined.AccountCircle, R.string.profile_full, R.string.profile_full_hint, Screen.StudentProfileComprehensive.createRoute())
                         .takeIf { state.profile?.studentData != null },
+                    MenuEntry(Icons.Outlined.Badge, R.string.profile_identity_changes, R.string.profile_identity_changes_hint, Screen.ProfileChangeRequests.route),
                     MenuEntry(Icons.Outlined.Notifications, R.string.profile_notifications, R.string.profile_notifications_hint, Screen.NotificationCenter.route),
                     MenuEntry(Icons.Outlined.Campaign, R.string.profile_announcements, R.string.profile_announcements_hint, Screen.AnnouncementFeed.route),
                 ).filter { canOpen(it.route) }

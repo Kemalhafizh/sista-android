@@ -187,4 +187,21 @@ class FeatureCatalogTest {
         assertEquals(listOf("parent.messages", "announcements"), FeatureCatalog.menuFeatures(capabilities).single().second.map { it.key })
         assertEquals(listOf("announcements"), FeatureCatalog.menuFeatures(capabilities, " umum ").single().second.map { it.key })
     }
+
+    @Test
+    fun `leave requests and identity profile changes respect audience gates and menu entries`() {
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(CapabilityState.Loading, Screen.ProfileChangeRequests.route))
+        assertEquals(Screen.ProfileChangeRequests.route, FeatureCatalog.ENTRY["profile.change_requests"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.children"), Screen.ParentLeaveRequests.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.leave_requests"), Screen.ParentLeaveRequests.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.schedule"), Screen.ParentLeaveRequests.route))
+        assertEquals(Screen.ParentLeaveRequests.createRoute(), FeatureCatalog.ENTRY["parent.leave_requests"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("teacher.classes"), Screen.TeacherLeaveRequests.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("teacher.sessions"), Screen.TeacherLeaveRequests.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("teacher.leave_requests"), Screen.TeacherLeaveRequests.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("parent.children"), Screen.TeacherLeaveRequests.route))
+        assertEquals(Screen.TeacherLeaveRequests.route, FeatureCatalog.ENTRY["teacher.leave_requests"])
+    }
 }

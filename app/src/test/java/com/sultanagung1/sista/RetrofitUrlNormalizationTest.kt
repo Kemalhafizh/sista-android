@@ -50,7 +50,9 @@ class RetrofitUrlNormalizationTest {
         ScannerMobileApiService::class.java,
         MobileConfigApiService::class.java,
         // Sesi Kelas Hidup 
-        ClassSessionApiService::class.java
+        ClassSessionApiService::class.java,
+        StudentLeaveApiService::class.java,
+        ProfileChangeApiService::class.java,
     )
 
     /** Every `interface …ApiService` declared under data/api, from the source files. */

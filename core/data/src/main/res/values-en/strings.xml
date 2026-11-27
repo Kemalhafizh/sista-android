@@ -66,4 +66,15 @@
     <string name="contact_update_failed">Contact details couldn\'t be updated (code %1$d).</string>
     <string name="whatsapp_otp_request_failed">Couldn\'t send WhatsApp OTP code (code %1$d).</string>
     <string name="whatsapp_otp_reset_failed">WhatsApp password reset failed (code %1$d).</string>
+
+    <!-- Izin & sakit siswa serta perubahan identitas -->
+    <string name="leave_requests_load_failed">Couldn\'t load student leave requests (code %1$d).</string>
+    <string name="leave_request_submit_failed">Couldn\'t submit the leave request (code %1$d).</string>
+    <string name="leave_request_cancel_failed">Couldn\'t cancel the leave request (code %1$d).</string>
+    <string name="leave_request_decision_failed">Couldn\'t save the leave decision (code %1$d).</string>
+    <string name="leave_attachment_load_failed">Couldn\'t open the leave attachment (code %1$d).</string>
+    <string name="profile_changes_load_failed">Couldn\'t load identity change requests (code %1$d).</string>
+    <string name="profile_change_submit_failed">Couldn\'t submit the identity change request (code %1$d).</string>
+    <string name="profile_change_cancel_failed">Couldn\'t cancel the identity change request (code %1$d).</string>
+    <string name="profile_evidence_load_failed">Couldn\'t open the supporting evidence document (code %1$d).</string>
 </resources>

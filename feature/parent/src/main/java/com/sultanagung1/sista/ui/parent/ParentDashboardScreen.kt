@@ -81,6 +81,7 @@ data class ParentShortcut(@StringRes val title: Int, val icon: ImageVector, val 
 /** Shortcuts for the chosen child; routes carry the child so every screen shows the same one. */
 fun parentShortcuts(childUuid: String?): List<ParentShortcut> = listOfNotNull(
     childUuid?.let { ParentShortcut(R.string.shortcut_child_detail, Icons.Outlined.Person, Screen.ChildDetail.createRoute(it)) },
+    ParentShortcut(R.string.shortcut_leave_requests, Icons.Outlined.EventAvailable, Screen.ParentLeaveRequests.createRoute(childUuid)),
     ParentShortcut(R.string.shortcut_activity, Icons.Outlined.Timeline, Screen.ChildActivityFeed.createRoute(childUuid)),
     ParentShortcut(R.string.stat_bills, Icons.Outlined.AccountBalanceWallet, Screen.Billing.route),
     ParentShortcut(R.string.shortcut_rules, Icons.Outlined.Gavel, Screen.Discipline.createRoute(childUuid)),
