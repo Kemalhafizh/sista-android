@@ -37,6 +37,8 @@ import com.sultanagung1.sista.ui.ibadah.TahsinRecorderScreen
 import com.sultanagung1.sista.ui.library.LibraryCatalogScreen
 import com.sultanagung1.sista.ui.library.LibraryViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
+import com.sultanagung1.sista.ui.profile.ProfileChangeRequestsScreen
+import com.sultanagung1.sista.ui.profile.ProfileChangeRequestsViewModel
 import com.sultanagung1.sista.ui.profile.ProfileScreen
 import com.sultanagung1.sista.ui.profile.ProfileViewModel
 import com.sultanagung1.sista.ui.profile.StudentProfileComprehensiveScreen
@@ -85,6 +87,14 @@ fun NavGraphBuilder.settingsNavGraph(
                 }
             )
         }
+    }
+
+    guardedComposable(Screen.ProfileChangeRequests.route) {
+        val viewModel: ProfileChangeRequestsViewModel = hiltViewModel()
+        ProfileChangeRequestsScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
     }
 
     guardedComposable(Screen.Settings.route) {

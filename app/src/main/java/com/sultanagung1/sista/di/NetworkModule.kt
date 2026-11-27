@@ -240,4 +240,14 @@ object NetworkModule {
     @Singleton
     fun provideScannerApiService(retrofit: Retrofit): ScannerMobileApiService =
         retrofit.create(ScannerMobileApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideStudentLeaveApiService(retrofit: Retrofit): StudentLeaveApiService =
+        retrofit.create(StudentLeaveApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideProfileChangeApiService(retrofit: Retrofit): ProfileChangeApiService =
+        retrofit.create(ProfileChangeApiService::class.java)
 }

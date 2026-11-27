@@ -240,6 +240,14 @@ fun NavGraphBuilder.teacherNavGraph(
             onNavigateBack = { navController.popBackStack() }
         )
     }
+
+    guardedComposable(Screen.TeacherLeaveRequests.route) {
+        val viewModel: TeacherLeaveRequestsViewModel = hiltViewModel()
+        TeacherLeaveRequestsScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
 }
 
 /** Matches the backend `teacher/…` group (role:guru,bk); "teacher" is the app's own spelling of guru. */

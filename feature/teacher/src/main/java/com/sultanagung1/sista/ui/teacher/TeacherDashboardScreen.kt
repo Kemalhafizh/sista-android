@@ -89,6 +89,7 @@ data class TeacherShortcut(@StringRes val title: Int, val icon: ImageVector, val
 
 val TEACHER_SHORTCUTS = listOf(
     TeacherShortcut(R.string.th_shortcut_sessions, Icons.Outlined.CoPresent, Screen.TeacherTodaySessions.route),
+    TeacherShortcut(R.string.th_shortcut_leave_requests, Icons.Outlined.EventAvailable, Screen.TeacherLeaveRequests.route),
     TeacherShortcut(R.string.th_shortcut_journal, Icons.Outlined.EditNote, Screen.TeachingJournalMobile.route),
     TeacherShortcut(R.string.th_shortcut_assessment, Icons.Outlined.Grade, Screen.DailyAssessmentList.route),
     TeacherShortcut(R.string.th_shortcut_exams, Icons.Outlined.Quiz, Screen.TeacherProctorExams.route),

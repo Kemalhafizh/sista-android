@@ -22,7 +22,7 @@ object FeatureCatalog {
     /** Destinations any signed-in account may open. */
     val OPEN: Set<String> = setOf(
         Screen.Login, Screen.ForgotPasswordWhatsapp, Screen.ChangePassword,
-        Screen.ServicesHub, Screen.Profile, Screen.Settings,
+        Screen.ServicesHub, Screen.Profile, Screen.ProfileChangeRequests, Screen.Settings,
         Screen.LanguageSettings, Screen.SecuritySettings,
         Screen.NotificationSettings,
         Screen.InAppUpdate, Screen.PdfViewer, Screen.DownloadHistory,
@@ -96,6 +96,7 @@ object FeatureCatalog {
         put(Screen.TeacherActiveSession, "teacher.sessions")
         put(Screen.TeacherAttendanceList, "teacher.sessions")
         put(Screen.TeacherAttendance, "teacher.classes")
+        put(Screen.TeacherLeaveRequests, "teacher.leave_requests", "teacher.classes", "teacher.sessions")
         put(Screen.TeachingJournalMobile, "teacher.journal")
         put(Screen.JournalForm, "teacher.journal")
         put(Screen.DailyAssessmentList, "teacher.assessments")
@@ -110,6 +111,7 @@ object FeatureCatalog {
         // Anak saya
         put(Screen.ChildDetail, "parent.children")
         put(Screen.ChildProgress, "parent.progress")
+        put(Screen.ParentLeaveRequests, "parent.leave_requests", "parent.children")
 
         // Komunikasi
         put(Screen.ConversationList, "parent.messages", "teacher.messages")
@@ -156,6 +158,7 @@ object FeatureCatalog {
         "activity.feed" to Screen.ChildActivityFeed.createRoute(),
         "teacher.sessions" to Screen.TeacherTodaySessions.route,
         "teacher.classes" to Screen.TeacherDashboard.route,
+        "teacher.leave_requests" to Screen.TeacherLeaveRequests.route,
         "teacher.journal" to Screen.TeachingJournalMobile.route,
         "teacher.assessments" to Screen.DailyAssessmentList.route,
         "teacher.elearning" to Screen.ElearningClassList.route,
@@ -166,7 +169,9 @@ object FeatureCatalog {
         "uks.record" to Screen.UksVisit.route,
         "parent.children" to Screen.ParentDashboard.route,
         "parent.progress" to Screen.ChildProgress.createRoute(),
+        "parent.leave_requests" to Screen.ParentLeaveRequests.createRoute(),
         "parent.messages" to Screen.ConversationList.route,
+        "profile.change_requests" to Screen.ProfileChangeRequests.route,
         "admin.dashboard" to Screen.AdminDashboard.route,
         "admin.class_sessions" to Screen.AdminSessionManagement.route,
         "announcements" to Screen.AnnouncementFeed.route,

@@ -75,7 +75,10 @@ class CleanArchitectureTest {
         com.sultanagung1.sista.ui.admin.sessions.AdminSessionManagementViewModel::class.java,
         com.sultanagung1.sista.ui.admin.sessions.AdminAttendanceOverrideViewModel::class.java,
         com.sultanagung1.sista.ui.auth.ForgotPasswordViewModel::class.java,
-        com.sultanagung1.sista.ui.settings.ChangePasswordViewModel::class.java
+        com.sultanagung1.sista.ui.settings.ChangePasswordViewModel::class.java,
+        com.sultanagung1.sista.ui.parent.ParentLeaveRequestsViewModel::class.java,
+        com.sultanagung1.sista.ui.teacher.TeacherLeaveRequestsViewModel::class.java,
+        com.sultanagung1.sista.ui.profile.ProfileChangeRequestsViewModel::class.java
     )
     /**
      * Every `@HiltViewModel class` in the main source sets of all modules. The
