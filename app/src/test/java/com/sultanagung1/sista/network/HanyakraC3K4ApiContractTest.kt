@@ -66,9 +66,10 @@ class HanyakraC3K4ApiContractTest {
         sessionManager.saveAuthSession(
             token = "sanctum-test-token-c3k4",
             role = "orang_tua",
-            userId = 42L,
             name = "Hendra Wijaya",
             email = "hendra@wali.sch.id",
+            identifier = "081234567890",
+            userId = "42",
         )
 
         val client = OkHttpClient.Builder()
