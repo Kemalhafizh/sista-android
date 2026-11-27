@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.Draw
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -314,9 +315,17 @@ private fun DisciplineSummarySection(
     showStudentIdentity: Boolean,
 ) {
     val netPoints = summary?.totalPoints ?: 0
+    val sortedStages = remember(summary?.thresholds) {
+        summary?.thresholds?.entries?.sortedBy { it.value }.orEmpty()
+    }
+    val firstWarningThreshold = sortedStages.firstOrNull()?.value ?: summary?.nextWarningThreshold ?: 50
+    val attentionThreshold = ((firstWarningThreshold * 3) / 5).coerceAtLeast(1)
+    val highestStage = sortedStages.lastOrNull()
+    val maxStageReached = summary != null && summary.nextWarningLevel == null && netPoints > 0
+
     val statusTone = when {
         summary == null -> StatusTone.Neutral
-        netPoints >= 30 -> StatusTone.Danger
+        maxStageReached || netPoints >= attentionThreshold -> StatusTone.Danger
         netPoints > 0 -> StatusTone.Warning
         else -> StatusTone.Success
     }
@@ -363,6 +372,31 @@ private fun DisciplineSummarySection(
                     tone = statusTone,
                 )
             }
+
+            if (sortedStages.isNotEmpty()) {
+                val maxCeiling = (highestStage?.value ?: firstWarningThreshold).coerceAtLeast(1)
+                val progressFraction = (netPoints.coerceAtLeast(0).toFloat() / maxCeiling.toFloat()).coerceIn(0f, 1f)
+                Spacer(modifier = Modifier.height(Spacing.md))
+                LinearProgressIndicator(
+                    progress = { progressFraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(SistaTheme.shapes.extraSmall),
+                    color = if (netPoints >= firstWarningThreshold) SistaTheme.colors.error else SistaTheme.colors.primary,
+                    trackColor = SistaTheme.colors.surfaceContainerHigh,
+                    drawStopIndicator = {},
+                )
+                Spacer(modifier = Modifier.height(Spacing.xs))
+                Text(
+                    text = stringResource(
+                        R.string.disc_thresholds_scale,
+                        sortedStages.joinToString(" · ") { "${it.key}: ${it.value}" },
+                    ),
+                    style = SistaTheme.typography.labelSmall.tabular(),
+                    color = SistaTheme.colors.onSurfaceVariant,
+                )
+            }
         }
 
         Row(
@@ -375,6 +409,8 @@ private fun DisciplineSummarySection(
                 summary == null -> "–"
                 nextLevel != null && nextThreshold != null ->
                     stringResource(R.string.disc_next_sp, nextLevel, nextThreshold)
+                highestStage != null ->
+                    stringResource(R.string.disc_max_stage_reached, highestStage.key)
                 else -> stringResource(R.string.disc_sp3_reached)
             }
 
@@ -385,7 +421,7 @@ private fun DisciplineSummarySection(
                 icon = Icons.Outlined.WarningAmber,
                 tone = when {
                     summary == null -> StatusTone.Neutral
-                    netPoints >= 30 -> StatusTone.Danger
+                    maxStageReached || netPoints >= attentionThreshold -> StatusTone.Danger
                     else -> StatusTone.Warning
                 },
                 modifier = Modifier.weight(1f),
@@ -558,6 +594,14 @@ private fun WarningLetterCard(
             style = SistaTheme.typography.labelMedium.tabular(),
             color = SistaTheme.colors.onSurfaceVariant,
         )
+
+        if (letter.counselingSessionId != null) {
+            Spacer(modifier = Modifier.height(Spacing.xs))
+            StatusPill(
+                text = stringResource(R.string.disc_letter_counseling_scheduled),
+                tone = StatusTone.Info,
+            )
+        }
 
         letter.notes?.takeIf { it.isNotBlank() }?.let { notes ->
             Spacer(modifier = Modifier.height(Spacing.xs))

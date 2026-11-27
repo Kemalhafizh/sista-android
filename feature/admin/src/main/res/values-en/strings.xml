@@ -42,4 +42,6 @@
     <string name="ao_cancel">Cancel</string>
     <string name="ao_save">Save correction</string>
     <string name="ao_corrected">%1$s\'s attendance was corrected to %2$s.</string>
+    <string name="admin_approval_urgent">High priority</string>
+    <string name="admin_approval_web_only">Review full document details on the Sulaone web portal.</string>
 </resources>

@@ -42,4 +42,6 @@
     <string name="ao_cancel">إلغاء</string>
     <string name="ao_save">حفظ التصحيح</string>
     <string name="ao_corrected">تم تصحيح حضور %1$s إلى %2$s.</string>
+    <string name="admin_approval_urgent">أولوية عالية</string>
+    <string name="admin_approval_web_only">راجع تفاصيل المستند الكاملة عبر بوابة الويب Sulaone.</string>
 </resources>

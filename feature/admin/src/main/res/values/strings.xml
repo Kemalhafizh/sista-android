@@ -42,4 +42,6 @@
     <string name="ao_cancel">Batal</string>
     <string name="ao_save">Simpan Koreksi</string>
     <string name="ao_corrected">Kehadiran %1$s dikoreksi menjadi %2$s.</string>
+    <string name="admin_approval_urgent">Prioritas tinggi</string>
+    <string name="admin_approval_web_only">Tinjau rincian dokumen lengkap di portal web Sulaone.</string>
 </resources>

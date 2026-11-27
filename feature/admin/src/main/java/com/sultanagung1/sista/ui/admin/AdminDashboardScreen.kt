@@ -45,9 +45,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.SulaonePullToRefreshBox
+import com.sultanagung1.sista.feature.admin.R
 import com.sultanagung1.sista.core.ui.component.ButtonVariant
 import com.sultanagung1.sista.core.ui.component.EmptyState
 import com.sultanagung1.sista.core.ui.component.ErrorState
@@ -207,7 +209,7 @@ fun AdminHomeContent(
                                 modifier = Modifier.padding(horizontal = Spacing.screen),
                             )
                         }
-                        else -> items(state.pendingApprovals, key = { "approval_${it.id}" }, contentType = { "approval" }) { item ->
+                        else -> items(state.pendingApprovals, key = { "approval_${it.modelType}_${it.id}" }, contentType = { "approval" }) { item ->
                             ApprovalCard(
                                 item = item,
                                 nowMillis = nowMillis,
@@ -327,28 +329,43 @@ private fun ApprovalCard(
                         color = SistaTheme.colors.onSurfaceVariant,
                     )
                 }
-                item.totalSteps?.let { total -> StatusPill("Langkah ${item.currentStep} dari $total", StatusTone.Neutral) }
+                item.totalSteps?.let { total ->
+                    StatusPill("Langkah ${item.currentStep} dari $total", StatusTone.Neutral)
+                } ?: if (item.urgency == "high") {
+                    StatusPill(stringResource(R.string.admin_approval_urgent), StatusTone.Danger)
+                } else Unit
+            }
+            if (item.totalSteps != null && item.urgency == "high") {
+                StatusPill(stringResource(R.string.admin_approval_urgent), StatusTone.Danger)
             }
             item.notes?.takeIf { it.isNotBlank() }?.let {
                 Text(it, style = SistaTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
             dueLabel(item, nowMillis)?.let { (label, tone) -> StatusPill(label, tone, icon = if (item.isOverdue) Icons.Outlined.Warning else null) }
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                SistaButton(
-                    "Tolak",
-                    onReject,
-                    variant = ButtonVariant.Outlined,
-                    leadingIcon = Icons.Outlined.Close,
-                    enabled = enabled,
-                    modifier = Modifier.weight(1f),
-                )
-                SistaButton(
-                    "Setujui",
-                    onApprove,
-                    leadingIcon = Icons.Outlined.Check,
-                    enabled = enabled,
-                    loading = processing,
-                    modifier = Modifier.weight(1f),
+            if (item.canDecideInline) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    SistaButton(
+                        "Tolak",
+                        onReject,
+                        variant = ButtonVariant.Outlined,
+                        leadingIcon = Icons.Outlined.Close,
+                        enabled = enabled,
+                        modifier = Modifier.weight(1f),
+                    )
+                    SistaButton(
+                        "Setujui",
+                        onApprove,
+                        leadingIcon = Icons.Outlined.Check,
+                        enabled = enabled,
+                        loading = processing,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            } else {
+                Text(
+                    text = stringResource(R.string.admin_approval_web_only),
+                    style = SistaTheme.typography.bodySmall,
+                    color = SistaTheme.colors.onSurfaceVariant,
                 )
             }
         }

@@ -59,11 +59,38 @@ data class PendingApprovalItem(
     @SerializedName("requester_name") val requesterName: String,
     @SerializedName("requester_role") val requesterRole: String? = null,
     @SerializedName("notes") val notes: String? = null,
-    @SerializedName("current_step") val currentStep: Int,
+    @SerializedName("current_step") val currentStep: Int = 1,
     @SerializedName("total_steps") val totalSteps: Int? = null,
     @SerializedName("due_at") val dueAt: String? = null,
     @SerializedName("is_overdue") val isOverdue: Boolean = false,
-    @SerializedName("created_at") val createdAt: String? = null
+    @SerializedName("created_at") val createdAt: String? = null,
+    @SerializedName("urgency") val urgency: String? = null,
+    @SerializedName("module_group") val moduleGroup: String? = null,
+    @SerializedName("model_type") val modelType: String = "WorkflowRequest",
+    @SerializedName("can_decide_inline") val canDecideInline: Boolean = true
+)
+
+/** Unified Approval Inbox response (`GET /api/v1/approvals/pending`). */
+data class UnifiedApprovalInboxData(
+    @SerializedName("summary") val summary: Map<String, Int> = emptyMap(),
+    @SerializedName("items") val items: List<UnifiedApprovalItem> = emptyList()
+)
+
+data class UnifiedApprovalItem(
+    @SerializedName("module") val module: String = "",
+    @SerializedName("module_group") val moduleGroup: String = "",
+    @SerializedName("module_label") val moduleLabel: String = "",
+    @SerializedName("title") val title: String = "",
+    @SerializedName("subtitle") val subtitle: String? = null,
+    @SerializedName("requester_name") val requesterName: String = "",
+    @SerializedName("submitted_at") val submittedAt: String? = null,
+    @SerializedName("due_at") val dueAt: String? = null,
+    @SerializedName("is_overdue") val isOverdue: Boolean = false,
+    @SerializedName("urgency") val urgency: String? = null,
+    @SerializedName("url") val url: String? = null,
+    @SerializedName("model_type") val modelType: String = "",
+    @SerializedName("model_id") val modelId: Long = 0,
+    @SerializedName("can_decide_inline") val canDecideInline: Boolean = false
 )
 
 /** POST body for AdminMobileDashboardController::broadcastEmergency. */

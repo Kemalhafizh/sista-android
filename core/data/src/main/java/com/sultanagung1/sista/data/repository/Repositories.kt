@@ -58,6 +58,7 @@ import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.data.model.SchoolKpiSummary
 import com.sultanagung1.sista.data.model.SmartSuggestion
 import com.sultanagung1.sista.data.model.SubmitClassAttendanceRequest
+import com.sultanagung1.sista.data.model.UnifiedApprovalInboxData
 import com.sultanagung1.sista.data.model.TahfidzLogItem
 import com.sultanagung1.sista.data.model.TeacherCbtExamItem
 import com.sultanagung1.sista.data.model.TeacherClassStudent
@@ -928,10 +929,48 @@ class AdminRepository(private val apiClient: ApiClient) {
         }
     }.flowOn(Dispatchers.IO)
 
-    // real pending-approvals list.
+    fun getUnifiedPendingApprovals(module: String? = null): Flow<NetworkResult<UnifiedApprovalInboxData>> = flow {
+        emit(NetworkResult.Loading)
+        try {
+            val response = apiClient.adminApi.getUnifiedPendingApprovals(module)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                emit(NetworkResult.Success(data))
+            } else {
+                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat kotak masuk persetujuan", response.code()))
+            }
+        } catch (e: Exception) {
+            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+        }
+    }.flowOn(Dispatchers.IO)
+
+    // Unified cross-module pending approvals (`GET /api/v1/approvals/pending`, including
+    // graduation_approval and mutation_approval), with fallback to `mobile/admin/approvals`.
     fun getPendingApprovals(): Flow<NetworkResult<List<PendingApprovalItem>>> = flow {
         emit(NetworkResult.Loading)
         try {
+            val unifiedResponse = runCatching { apiClient.adminApi.getUnifiedPendingApprovals() }.getOrNull()
+            val unifiedData = unifiedResponse?.body()?.data
+            if (unifiedResponse != null && unifiedResponse.isSuccessful && unifiedData != null) {
+                val mapped = unifiedData.items.map { item ->
+                    PendingApprovalItem(
+                        id = item.modelId,
+                        typeName = item.title.ifBlank { item.moduleLabel },
+                        requesterName = item.requesterName,
+                        notes = item.subtitle,
+                        dueAt = item.dueAt,
+                        isOverdue = item.isOverdue,
+                        createdAt = item.submittedAt,
+                        urgency = item.urgency,
+                        moduleGroup = item.moduleGroup,
+                        modelType = item.modelType.ifBlank { "WorkflowRequest" },
+                        canDecideInline = item.canDecideInline && item.modelType == "WorkflowRequest",
+                    )
+                }
+                emit(NetworkResult.Success(mapped))
+                return@flow
+            }
+
             val response = apiClient.adminApi.getPendingApprovals()
             val data = response.body()?.data
             if (response.isSuccessful && data != null) {

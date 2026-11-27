@@ -120,6 +120,9 @@
     <string name="disc_reward_points">Merit points</string>
     <string name="disc_next_sp">%1$s at %2$d net pts</string>
     <string name="disc_sp3_reached">SP3 threshold reached</string>
+    <string name="disc_max_stage_reached">%1$s threshold reached</string>
+    <string name="disc_thresholds_scale">School thresholds: %1$s</string>
+    <string name="disc_letter_counseling_scheduled">Mandatory counseling scheduled</string>
     <string name="disc_reward_hint">Reduces net point balance</string>
     <string name="disc_rules_header">Conduct point rules</string>
     <string name="disc_rules_pending">Point rules appear once data is loaded.</string>

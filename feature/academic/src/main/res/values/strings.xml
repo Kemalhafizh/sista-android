@@ -120,6 +120,9 @@
     <string name="disc_reward_points">Poin kebaikan</string>
     <string name="disc_next_sp">%1$s saat saldo %2$d poin</string>
     <string name="disc_sp3_reached">Batas SP3 sudah tercapai</string>
+    <string name="disc_max_stage_reached">Batas %1$s sudah tercapai</string>
+    <string name="disc_thresholds_scale">Ambang sekolah: %1$s</string>
+    <string name="disc_letter_counseling_scheduled">Konseling wajib BK terjadwal</string>
     <string name="disc_reward_hint">Mengurangi saldo poin</string>
     <string name="disc_rules_header">Aturan poin tata tertib</string>
     <string name="disc_rules_pending">Aturan poin tampil setelah data dimuat.</string>

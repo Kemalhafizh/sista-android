@@ -58,6 +58,11 @@ interface AdminApiService {
     @GET("mobile/admin/approvals")
     suspend fun getPendingApprovals(): Response<com.sultanagung1.sista.core.network.ApiEnvelope<List<PendingApprovalItem>>>
 
+    @GET("approvals/pending")
+    suspend fun getUnifiedPendingApprovals(
+        @Query("module") module: String? = null
+    ): Response<com.sultanagung1.sista.core.network.ApiEnvelope<UnifiedApprovalInboxData>>
+
     @POST("mobile/admin/approvals/{id}/action")
     suspend fun processApproval(
         @Path("id") id: String,

@@ -33,7 +33,16 @@ class AuthInterceptor(private val sessionManager: SessionManager) : Interceptor 
             requestBuilder.addHeader("Authorization", "Bearer $token")
         }
 
-        return chain.proceed(requestBuilder.build())
+        val response = chain.proceed(requestBuilder.build())
+        if (response.code == 403 && !normalizedUrl.encodedPath.endsWith("/login")) {
+            val preview = runCatching { response.peekBody(4096).string() }.getOrNull().orEmpty()
+            if (preview.contains("\"ACCOUNT_INACTIVE\"")) {
+                runBlocking {
+                    sessionManager.clearSession()
+                }
+            }
+        }
+        return response
     }
 }
 
