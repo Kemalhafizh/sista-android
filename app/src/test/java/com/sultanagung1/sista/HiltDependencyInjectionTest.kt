@@ -201,6 +201,8 @@ class HiltDependencyInjectionTest {
         assertTrue("NetworkModule harus menyediakan ERaporApiService", returnTypes.contains("ERaporApiService"))
         assertTrue("NetworkModule harus menyediakan SpmbMobileApiService", returnTypes.contains("SpmbMobileApiService"))
         assertTrue("NetworkModule harus menyediakan UksMobileApiService", returnTypes.contains("UksMobileApiService"))
+        assertTrue("NetworkModule harus menyediakan P5ReportApiService", returnTypes.contains("P5ReportApiService"))
+        assertTrue("NetworkModule harus menyediakan AssetDamageReportApiService", returnTypes.contains("AssetDamageReportApiService"))
     }
 
     @Test
@@ -231,5 +233,7 @@ class HiltDependencyInjectionTest {
         assertTrue("RepositoryModule harus menyediakan RaporRepository", returnTypes.contains("RaporRepository"))
         assertTrue("RepositoryModule harus menyediakan QuestionBankRepository", returnTypes.contains("QuestionBankRepository"))
         assertTrue("RepositoryModule harus menyediakan DailyAssessmentRepository", returnTypes.contains("DailyAssessmentRepository"))
+        assertTrue("RepositoryModule harus menyediakan P5ReportRepository", returnTypes.contains("P5ReportRepository"))
+        assertTrue("RepositoryModule harus menyediakan AssetDamageReportRepository", returnTypes.contains("AssetDamageReportRepository"))
     }
 }

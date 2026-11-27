@@ -53,6 +53,8 @@ class RetrofitUrlNormalizationTest {
         ClassSessionApiService::class.java,
         StudentLeaveApiService::class.java,
         ProfileChangeApiService::class.java,
+        P5ReportApiService::class.java,
+        AssetDamageReportApiService::class.java,
     )
 
     /** Every `interface …ApiService` declared under data/api, from the source files. */

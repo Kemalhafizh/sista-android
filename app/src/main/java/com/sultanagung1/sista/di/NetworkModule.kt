@@ -250,4 +250,14 @@ object NetworkModule {
     @Singleton
     fun provideProfileChangeApiService(retrofit: Retrofit): ProfileChangeApiService =
         retrofit.create(ProfileChangeApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideP5ReportApiService(retrofit: Retrofit): P5ReportApiService =
+        retrofit.create(P5ReportApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAssetDamageReportApiService(retrofit: Retrofit): AssetDamageReportApiService =
+        retrofit.create(AssetDamageReportApiService::class.java)
 }

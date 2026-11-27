@@ -77,4 +77,17 @@
     <string name="profile_change_submit_failed">لم يتم إرسال طلب تعديل البيانات الشخصية (الرمز %1$d).</string>
     <string name="profile_change_cancel_failed">تعذّر إلغاء طلب تعديل البيانات الشخصية (الرمز %1$d).</string>
     <string name="profile_evidence_load_failed">تعذّر فتح مستند الإثبات الداعم (الرمز %1$d).</string>
+
+    <!-- Rapor akademik, Projek P5, dan inventaris Sarpras -->
+    <string name="rapor_load_failed">تعذّر تحميل التقرير الأكاديمي (الرمز %1$d).</string>
+    <string name="rapor_pdf_generate_failed">تعذّر تجهيز ملف PDF للتقرير الأكاديمي (الرمز %1$d).</string>
+    <string name="rapor_pdf_generate_done">ملف PDF للتقرير الأكاديمي جاهز للتنزيل.</string>
+    <string name="rapor_pdf_download_failed">تعذّر تنزيل ملف PDF للتقرير الأكاديمي (الرمز %1$d).</string>
+    <string name="rapor_verify_failed">تعذّر التحقق من شهادة التقرير الأكاديمي (الرمز %1$d).</string>
+    <string name="p5_report_load_failed">تعذّر تحميل تقرير مشاريع P5 (الرمز %1$d).</string>
+    <string name="asset_scan_failed">تعذّر تحميل بيانات الأصل من رمز QR (الرمز %1$d).</string>
+    <string name="asset_qr_invalid">رمز QR الخاص بأصول المدرسة غير صالح.</string>
+    <string name="asset_damage_submit_failed">لم يتم إرسال بلاغ تلف الأصل (الرمز %1$d).</string>
+    <string name="asset_damage_list_failed">تعذّر تحميل سجل بلاغات تلف الأصول (الرمز %1$d).</string>
+    <string name="asset_damage_photo_load_failed">تعذّر فتح صورة إثبات تلف الأصل (الرمز %1$d).</string>
 </resources>

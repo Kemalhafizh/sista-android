@@ -143,8 +143,8 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideRaporRepository(raporApi: ERaporApiService): RaporRepository =
-        RaporRepository(raporApi)
+    fun provideRaporRepository(raporApi: ERaporApiService, messages: FallbackMessages): RaporRepository =
+        RaporRepository(raporApi, messages)
 
     @Provides
     @Singleton
@@ -225,4 +225,18 @@ object RepositoryModule {
         profileChangeApi: ProfileChangeApiService,
         messages: FallbackMessages
     ): ProfileChangeRepository = ProfileChangeRepository(profileChangeApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideP5ReportRepository(
+        p5ReportApi: P5ReportApiService,
+        messages: FallbackMessages
+    ): P5ReportRepository = P5ReportRepository(p5ReportApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideAssetDamageReportRepository(
+        assetDamageReportApi: AssetDamageReportApiService,
+        messages: FallbackMessages
+    ): AssetDamageReportRepository = AssetDamageReportRepository(assetDamageReportApi, messages)
 }
