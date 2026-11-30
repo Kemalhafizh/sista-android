@@ -80,5 +80,7 @@ class ApiClient(private val context: Context) {
     val scannerApi: ScannerMobileApiService by lazy { retrofit.create(ScannerMobileApiService::class.java) }
     val studentLeaveApi: StudentLeaveApiService by lazy { retrofit.create(StudentLeaveApiService::class.java) }
     val profileChangeApi: ProfileChangeApiService by lazy { retrofit.create(ProfileChangeApiService::class.java) }
+    val p5ReportApi: P5ReportApiService by lazy { retrofit.create(P5ReportApiService::class.java) }
+    val assetDamageReportApi: AssetDamageReportApiService by lazy { retrofit.create(AssetDamageReportApiService::class.java) }
 }
 

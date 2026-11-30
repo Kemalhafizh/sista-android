@@ -20,8 +20,8 @@ data class RaporAcademicSummary(
 data class RaporEntryItem(
     val id: Long,
     @SerializedName("subject_name") val subjectName: String? = null,
-    val score: Double,
-    val predikat: String,
+    @SerializedName(value = "score", alternate = ["final_score"]) val score: Double = 0.0,
+    @SerializedName(value = "predikat", alternate = ["grade_letter"]) val predikat: String? = null,
     @SerializedName("capaian_kompetensi") val capaianKompetensi: String? = null,
     @SerializedName("catatan_guru") val catatanGuru: String? = null
 )
@@ -39,6 +39,15 @@ data class RaporPdfStatus(
     @SerializedName("sha256_hash") val sha256Hash: String? = null,
     @SerializedName("generated_at") val generatedAt: String? = null,
     @SerializedName("is_official") val isOfficial: Boolean = false
+)
+
+data class RaporVerificationData(
+    @SerializedName("student_name") val studentName: String? = null,
+    val nisn: String? = null,
+    val semester: String? = null,
+    val phase: String? = null,
+    @SerializedName("sha256_hash") val sha256Hash: String? = null,
+    @SerializedName("generated_at") val generatedAt: String? = null,
 )
 
 data class RaporDetailData(

@@ -77,4 +77,17 @@
     <string name="profile_change_submit_failed">Couldn\'t submit the identity change request (code %1$d).</string>
     <string name="profile_change_cancel_failed">Couldn\'t cancel the identity change request (code %1$d).</string>
     <string name="profile_evidence_load_failed">Couldn\'t open the supporting evidence document (code %1$d).</string>
+
+    <!-- Rapor akademik, Projek P5, dan inventaris Sarpras -->
+    <string name="rapor_load_failed">Couldn\'t load the report card (code %1$d).</string>
+    <string name="rapor_pdf_generate_failed">Couldn\'t prepare the report card PDF (code %1$d).</string>
+    <string name="rapor_pdf_generate_done">The report card PDF is ready to download.</string>
+    <string name="rapor_pdf_download_failed">Couldn\'t download the report card PDF (code %1$d).</string>
+    <string name="rapor_verify_failed">Couldn\'t verify the report card certificate (code %1$d).</string>
+    <string name="p5_report_load_failed">Couldn\'t load the P5 Project report card (code %1$d).</string>
+    <string name="asset_scan_failed">Couldn\'t load asset details from the QR code (code %1$d).</string>
+    <string name="asset_qr_invalid">Unrecognized school asset QR code.</string>
+    <string name="asset_damage_submit_failed">Couldn\'t submit the asset damage report (code %1$d).</string>
+    <string name="asset_damage_list_failed">Couldn\'t load your asset damage reports (code %1$d).</string>
+    <string name="asset_damage_photo_load_failed">Couldn\'t open the asset damage photo (code %1$d).</string>
 </resources>

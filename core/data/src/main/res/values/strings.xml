@@ -77,4 +77,17 @@
     <string name="profile_change_submit_failed">Pengajuan perubahan identitas belum terkirim (kode %1$d).</string>
     <string name="profile_change_cancel_failed">Pengajuan perubahan identitas belum bisa dibatalkan (kode %1$d).</string>
     <string name="profile_evidence_load_failed">Dokumen bukti pendukung belum bisa dibuka (kode %1$d).</string>
+
+    <!-- Rapor akademik, Projek P5, dan inventaris Sarpras -->
+    <string name="rapor_load_failed">Data rapor belum bisa dimuat (kode %1$d).</string>
+    <string name="rapor_pdf_generate_failed">Berkas PDF rapor belum bisa disiapkan (kode %1$d).</string>
+    <string name="rapor_pdf_generate_done">Berkas PDF rapor siap diunduh.</string>
+    <string name="rapor_pdf_download_failed">Berkas PDF rapor belum bisa diunduh (kode %1$d).</string>
+    <string name="rapor_verify_failed">Sertifikat rapor belum bisa diverifikasi (kode %1$d).</string>
+    <string name="p5_report_load_failed">Rapor Projek P5 belum bisa dimuat (kode %1$d).</string>
+    <string name="asset_scan_failed">Data aset belum bisa dimuat dari kode QR (kode %1$d).</string>
+    <string name="asset_qr_invalid">Kode QR inventaris aset tidak dikenali.</string>
+    <string name="asset_damage_submit_failed">Laporan kerusakan aset belum terkirim (kode %1$d).</string>
+    <string name="asset_damage_list_failed">Riwayat laporan kerusakan aset belum bisa dimuat (kode %1$d).</string>
+    <string name="asset_damage_photo_load_failed">Foto bukti kerusakan aset belum bisa dibuka (kode %1$d).</string>
 </resources>
