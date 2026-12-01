@@ -240,11 +240,12 @@ fun AssetDamageReportContent(
                     verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     item(key = "tabs") {
+                        val tabLabels = SarprasTab.entries.associateWith { stringResource(it.labelRes) }
                         FilterChipFlowRow(
                             options = SarprasTab.entries,
                             selected = selectedTab,
                             onSelect = { selectedTab = it },
-                            label = { stringResource(it.labelRes) },
+                            label = { tabLabels[it].orEmpty() },
                             contentPadding = PaddingValues(),
                         )
                     }
@@ -356,11 +357,14 @@ fun AssetDamageReportContent(
                                                 style = SistaTheme.typography.labelLarge,
                                                 color = SistaTheme.colors.onSurface,
                                             )
+                                            val priorityLabels = DamagePriority.entries.associateWith {
+                                                stringResource(it.labelRes)
+                                            }
                                             FilterChipFlowRow(
                                                 options = DamagePriority.entries,
                                                 selected = selectedPriority,
                                                 onSelect = { selectedPriority = it },
-                                                label = { stringResource(it.labelRes) },
+                                                label = { priorityLabels[it].orEmpty() },
                                                 contentPadding = PaddingValues(),
                                             )
                                         }

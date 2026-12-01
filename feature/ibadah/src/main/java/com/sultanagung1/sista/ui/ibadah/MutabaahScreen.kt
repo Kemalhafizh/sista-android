@@ -434,6 +434,7 @@ private fun FardhuPrayerPicker(
     onSelect: (Int) -> Unit,
 ) {
     val selectedOption = PrayerOption.entries.firstOrNull { it.score == selectedScore } ?: PrayerOption.NONE
+    val optionLabels = PrayerOption.entries.associateWith { stringResource(it.labelRes) }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         Text(
             text = stringResource(labelRes),
@@ -444,7 +445,7 @@ private fun FardhuPrayerPicker(
             options = PrayerOption.entries,
             selected = selectedOption,
             onSelect = { onSelect(it.score) },
-            label = { stringResource(it.labelRes) },
+            label = { optionLabels[it].orEmpty() },
             contentPadding = PaddingValues(),
         )
     }
