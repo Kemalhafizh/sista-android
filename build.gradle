@@ -24,3 +24,17 @@ plugins {
 // Kotlin 2.2.x (this project's version, see gradle/libs.versions.toml), so
 // every module building with the `kotlin.plugin.compose` alias already gets
 // it without extra DSL.
+
+// Route Robolectric's runtime android-all artifact downloads through Google's
+// Maven Central mirror by default so GitHub Actions runners do not fail with
+// HTTP 429 Too Many Requests from repo1.maven.org / repo.maven.apache.org.
+def robolectricRepoUrl = providers
+    .systemProperty('robolectric.dependency.repo.url')
+    .orElse('https://maven-central.storage-download.googleapis.com/maven2')
+    .get()
+
+subprojects {
+    tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+        systemProperty('robolectric.dependency.repo.url', robolectricRepoUrl)
+    }
+}
