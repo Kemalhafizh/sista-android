@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Grade
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Timeline
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -82,6 +83,7 @@ data class ParentShortcut(@StringRes val title: Int, val icon: ImageVector, val 
 fun parentShortcuts(childUuid: String?): List<ParentShortcut> = listOfNotNull(
     childUuid?.let { ParentShortcut(R.string.shortcut_child_detail, Icons.Outlined.Person, Screen.ChildDetail.createRoute(it)) },
     ParentShortcut(R.string.shortcut_leave_requests, Icons.Outlined.EventAvailable, Screen.ParentLeaveRequests.createRoute(childUuid)),
+    ParentShortcut(R.string.shortcut_p5_report, Icons.Outlined.WorkspacePremium, Screen.P5Report.createRoute(childUuid)),
     ParentShortcut(R.string.shortcut_activity, Icons.Outlined.Timeline, Screen.ChildActivityFeed.createRoute(childUuid)),
     ParentShortcut(R.string.stat_bills, Icons.Outlined.AccountBalanceWallet, Screen.Billing.route),
     ParentShortcut(R.string.shortcut_rules, Icons.Outlined.Gavel, Screen.Discipline.createRoute(childUuid)),

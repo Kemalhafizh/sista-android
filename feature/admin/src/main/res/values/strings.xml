@@ -44,4 +44,22 @@
     <string name="ao_corrected">Kehadiran %1$s dikoreksi menjadi %2$s.</string>
     <string name="admin_approval_urgent">Prioritas tinggi</string>
     <string name="admin_approval_web_only">Tinjau rincian dokumen lengkap di portal web Sulaone.</string>
+
+    <string name="inbox_title">Kotak Masuk Persetujuan</string>
+    <string name="inbox_subtitle">Pengajuan yang menunggu keputusan pada tahap Anda</string>
+    <string name="inbox_empty_title">Tidak ada antrean persetujuan</string>
+    <string name="inbox_empty_body">Seluruh dokumen pada tahap jabatan Anda telah selesai ditindaklanjuti.</string>
+    <string name="inbox_error_title">Antrean persetujuan belum bisa dimuat</string>
+    <string name="inbox_step_badge">Langkah %1$d dari %2$d</string>
+    <string name="inbox_overdue_badge">Melewati batas SLA</string>
+    <string name="inbox_approve_btn">Setujui</string>
+    <string name="inbox_revise_btn">Minta Revisi</string>
+    <string name="inbox_reject_btn">Tolak</string>
+    <string name="inbox_dialog_approve_title">Setujui pengajuan?</string>
+    <string name="inbox_dialog_revise_title">Kembalikan untuk revisi?</string>
+    <string name="inbox_dialog_reject_title">Tolak pengajuan?</string>
+    <string name="inbox_notes_optional_label">Catatan keputusan (opsional)</string>
+    <string name="inbox_notes_required_label">Catatan revisi / penolakan (wajib)</string>
+    <string name="inbox_cancel_btn">Batal</string>
+    <string name="inbox_confirm_btn">Kirim Keputusan</string>
 </resources>

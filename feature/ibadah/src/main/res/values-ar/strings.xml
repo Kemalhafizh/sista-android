@@ -24,4 +24,16 @@
     <string name="mutabaah_sedekah">الصدقة</string>
     <string name="mutabaah_dzikir_pagi">أذكار الصباح</string>
     <string name="mutabaah_dzikir_sore">أذكار المساء</string>
+
+    <string name="mutabaah_record_today_btn">تسجيل عبادات اليوم</string>
+    <string name="mutabaah_saved_banner">تم حفظ سجل المتابعة اليومية بنجاح.</string>
+    <string name="mutabaah_sheet_title">إدخال المتابعة اليومية</string>
+    <string name="mutabaah_prayer_none">لم أصلِّ</string>
+    <string name="mutabaah_prayer_munfarid">منفرد</string>
+    <string name="mutabaah_prayer_jamaah">جماعة</string>
+    <string name="mutabaah_sunnah_done">تم</string>
+    <string name="mutabaah_tadarus_label">التلاوة (عدد الصفحات)</string>
+    <string name="mutabaah_daily_note_label">ملاحظة يومية (اختياري)</string>
+    <string name="mutabaah_save_btn">حفظ المتابعة</string>
+    <string name="mutabaah_cancel_btn">إلغاء</string>
 </resources>

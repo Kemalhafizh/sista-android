@@ -204,4 +204,21 @@ class FeatureCatalogTest {
         assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("parent.children"), Screen.TeacherLeaveRequests.route))
         assertEquals(Screen.TeacherLeaveRequests.route, FeatureCatalog.ENTRY["teacher.leave_requests"])
     }
+
+    @Test
+    fun `p5 reports, sarpras damage reports, and unified approval inbox respect capability gates`() {
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("academic.p5_reports"), Screen.P5Report.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.children"), Screen.P5Report.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.schedule"), Screen.P5Report.route))
+        assertEquals(Screen.P5Report.createRoute(), FeatureCatalog.ENTRY["academic.p5_reports"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("sarpras.damage_reports"), Screen.AssetDamageReport.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.schedule"), Screen.AssetDamageReport.route))
+        assertEquals(Screen.AssetDamageReport.createRoute(), FeatureCatalog.ENTRY["sarpras.damage_reports"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("approvals.inbox"), Screen.ApprovalInbox.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("admin.dashboard"), Screen.ApprovalInbox.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.schedule"), Screen.ApprovalInbox.route))
+        assertEquals(Screen.ApprovalInbox.route, FeatureCatalog.ENTRY["approvals.inbox"])
+    }
 }

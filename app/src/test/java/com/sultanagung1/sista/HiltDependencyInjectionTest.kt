@@ -73,7 +73,10 @@ class HiltDependencyInjectionTest {
         com.sultanagung1.sista.ui.settings.ChangePasswordViewModel::class.java,
         com.sultanagung1.sista.ui.parent.ParentLeaveRequestsViewModel::class.java,
         com.sultanagung1.sista.ui.teacher.TeacherLeaveRequestsViewModel::class.java,
-        com.sultanagung1.sista.ui.profile.ProfileChangeRequestsViewModel::class.java
+        com.sultanagung1.sista.ui.profile.ProfileChangeRequestsViewModel::class.java,
+        com.sultanagung1.sista.ui.academic.P5ReportViewModel::class.java,
+        com.sultanagung1.sista.ui.sarpras.AssetDamageReportViewModel::class.java,
+        com.sultanagung1.sista.ui.admin.ApprovalInboxViewModel::class.java
     )
     /**
      * Every `@HiltViewModel class` in the main source sets of all modules. The

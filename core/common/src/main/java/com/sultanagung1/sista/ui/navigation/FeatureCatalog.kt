@@ -50,6 +50,7 @@ object FeatureCatalog {
         put(Screen.Schedule, "student.schedule")
         put(Screen.Grades, "student.grades")
         put(Screen.RaporDetail, "student.rapor", "parent.children")
+        put(Screen.P5Report, "academic.p5_reports", "student.rapor", "parent.children")
         put(Screen.RemedialList, "student.remedials")
         put(Screen.CbtList, "student.cbt")
         put(Screen.CbtTokenEntry, "student.cbt")
@@ -91,6 +92,9 @@ object FeatureCatalog {
         // Anyone signed in may report; the report goes to BK.
         put(Screen.BullyingReport, "counseling.bullying_report")
 
+        // Layanan & Sarpras
+        put(Screen.AssetDamageReport, "sarpras.damage_reports")
+
         // Mengajar
         put(Screen.TeacherTodaySessions, "teacher.sessions")
         put(Screen.TeacherActiveSession, "teacher.sessions")
@@ -121,6 +125,7 @@ object FeatureCatalog {
         put(Screen.NotificationCenter, "notifications")
 
         // Manajemen
+        put(Screen.ApprovalInbox, "approvals.inbox", "admin.dashboard")
         put(Screen.AdminSessionManagement, "admin.class_sessions")
         put(Screen.AdminAttendanceOverride, "admin.class_sessions")
     }
@@ -134,6 +139,7 @@ object FeatureCatalog {
         "student.schedule" to Screen.Schedule.route,
         "student.grades" to Screen.Grades.route,
         "student.rapor" to Screen.RaporDetail.route,
+        "academic.p5_reports" to Screen.P5Report.createRoute(),
         "student.remedials" to Screen.RemedialList.route,
         "student.cbt" to Screen.CbtList.route,
         "student.elearning" to Screen.ElearningClassList.route,
@@ -156,6 +162,7 @@ object FeatureCatalog {
         "achievements" to Screen.AchievementUpload.route,
         "student.evaluations" to Screen.TeacherEvaluation.route,
         "activity.feed" to Screen.ChildActivityFeed.createRoute(),
+        "sarpras.damage_reports" to Screen.AssetDamageReport.createRoute(),
         "teacher.sessions" to Screen.TeacherTodaySessions.route,
         "teacher.classes" to Screen.TeacherDashboard.route,
         "teacher.leave_requests" to Screen.TeacherLeaveRequests.route,
@@ -172,6 +179,7 @@ object FeatureCatalog {
         "parent.leave_requests" to Screen.ParentLeaveRequests.createRoute(),
         "parent.messages" to Screen.ConversationList.route,
         "profile.change_requests" to Screen.ProfileChangeRequests.route,
+        "approvals.inbox" to Screen.ApprovalInbox.route,
         "admin.dashboard" to Screen.AdminDashboard.route,
         "admin.class_sessions" to Screen.AdminSessionManagement.route,
         "announcements" to Screen.AnnouncementFeed.route,

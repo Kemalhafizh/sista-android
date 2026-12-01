@@ -38,7 +38,6 @@ class HardcodedUiTextTest {
         "core/designsystem/src/main/java/com/sultanagung1/sista/ui/common/SulaoneExecutiveHeader.kt" to 6,
         "core/designsystem/src/main/java/com/sultanagung1/sista/ui/common/SyncStatusHeader.kt" to 3,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/academic/GradesScreen.kt" to 13,
-        "feature/academic/src/main/java/com/sultanagung1/sista/ui/academic/RaporDetailScreen.kt" to 10,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/academic/ScheduleScreen.kt" to 8,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/achievement/AchievementUploadScreen.kt" to 20,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/analytics/AcademicAnalyticsScreen.kt" to 9,

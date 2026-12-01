@@ -218,6 +218,17 @@ sealed class Screen(val route: String, val title: String = "") {
     }
     object TeacherLeaveRequests : Screen("teacher_leave_requests", "Persetujuan Izin Siswa")
     object ProfileChangeRequests : Screen("profile_change_requests", "Perubahan Data Identitas")
+
+    // Rapor Projek P5, QR Sarpras, & Kotak Masuk Persetujuan Terpadu
+    object P5Report : Screen("p5_report?studentUuid={studentUuid}", "Rapor Projek P5") {
+        fun createRoute(studentUuid: String? = null) =
+            if (!studentUuid.isNullOrBlank()) "p5_report?studentUuid=$studentUuid" else "p5_report"
+    }
+    object AssetDamageReport : Screen("asset_damage_report?assetUuid={assetUuid}", "Lapor Kerusakan Aset") {
+        fun createRoute(assetUuid: String? = null) =
+            if (!assetUuid.isNullOrBlank()) "asset_damage_report?assetUuid=$assetUuid" else "asset_damage_report"
+    }
+    object ApprovalInbox : Screen("approval_inbox", "Kotak Masuk Persetujuan")
 }
 
 

@@ -125,4 +125,6 @@
     <string name="plr_status_rejected">Ditolak</string>
     <string name="plr_status_cancelled">Dibatalkan</string>
     <string name="plr_status_revoked">Dicabut</string>
+
+    <string name="shortcut_p5_report">Rapor Projek P5</string>
 </resources>

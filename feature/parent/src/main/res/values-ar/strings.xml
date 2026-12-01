@@ -125,4 +125,6 @@
     <string name="plr_status_rejected">مرفوض</string>
     <string name="plr_status_cancelled">ملغى</string>
     <string name="plr_status_revoked">ملغى بعد الاعتماد</string>
+
+    <string name="shortcut_p5_report">تقرير مشاريع P5</string>
 </resources>
