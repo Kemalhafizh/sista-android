@@ -90,4 +90,18 @@
     <string name="asset_damage_submit_failed">لم يتم إرسال بلاغ تلف الأصل (الرمز %1$d).</string>
     <string name="asset_damage_list_failed">تعذّر تحميل سجل بلاغات تلف الأصول (الرمز %1$d).</string>
     <string name="asset_damage_photo_load_failed">تعذّر فتح صورة إثبات تلف الأصل (الرمز %1$d).</string>
+
+    <!-- Nilai, Mutaba'ah, Tahfidz, dan Dasbor/Persetujuan Terpadu -->
+    <string name="grades_load_failed">تعذّر تحميل الدرجات (الرمز %1$d).</string>
+    <string name="mutabaah_load_failed">تعذّر تحميل سجل المتابعة اليومية (الرمز %1$d).</string>
+    <string name="mutabaah_save_failed">لم يتم حفظ سجل المتابعة اليومية (الرمز %1$d).</string>
+    <string name="tahfidz_load_failed">تعذّر تحميل سجل التحفيظ (الرمز %1$d).</string>
+    <string name="admin_dashboard_load_failed">تعذّر تحميل لوحة تحكم المدرسة (الرمز %1$d).</string>
+    <string name="admin_kpi_load_failed">تعذّر تحميل مؤشرات أداء المدرسة (الرمز %1$d).</string>
+    <string name="approvals_load_failed">تعذّر تحميل قائمة الموافقات المعلقة (الرمز %1$d).</string>
+    <string name="approval_decision_failed">لم يتم حفظ قرار الموافقة (الرمز %1$d).</string>
+    <string name="approval_approved_done">تمت الموافقة على الطلب.</string>
+    <string name="approval_rejected_done">تم رفض الطلب.</string>
+    <string name="approval_revised_done">تمت إعادة الطلب للمراجعة.</string>
+    <string name="emergency_broadcast_failed">لم يتم إرسال البث الطارئ (الرمز %1$d).</string>
 </resources>

@@ -90,4 +90,18 @@
     <string name="asset_damage_submit_failed">Couldn\'t submit the asset damage report (code %1$d).</string>
     <string name="asset_damage_list_failed">Couldn\'t load your asset damage reports (code %1$d).</string>
     <string name="asset_damage_photo_load_failed">Couldn\'t open the asset damage photo (code %1$d).</string>
+
+    <!-- Nilai, Mutaba'ah, Tahfidz, dan Dasbor/Persetujuan Terpadu -->
+    <string name="grades_load_failed">Couldn\'t load your grades (code %1$d).</string>
+    <string name="mutabaah_load_failed">Couldn\'t load Mutaba\'ah history (code %1$d).</string>
+    <string name="mutabaah_save_failed">Couldn\'t save your Mutaba\'ah entry (code %1$d).</string>
+    <string name="tahfidz_load_failed">Couldn\'t load Tahfidz history (code %1$d).</string>
+    <string name="admin_dashboard_load_failed">Couldn\'t load the school dashboard (code %1$d).</string>
+    <string name="admin_kpi_load_failed">Couldn\'t load school KPI metrics (code %1$d).</string>
+    <string name="approvals_load_failed">Couldn\'t load pending approvals (code %1$d).</string>
+    <string name="approval_decision_failed">Couldn\'t save the approval decision (code %1$d).</string>
+    <string name="approval_approved_done">Request approved.</string>
+    <string name="approval_rejected_done">Request rejected.</string>
+    <string name="approval_revised_done">Request returned for revision.</string>
+    <string name="emergency_broadcast_failed">Couldn\'t send the emergency broadcast (code %1$d).</string>
 </resources>

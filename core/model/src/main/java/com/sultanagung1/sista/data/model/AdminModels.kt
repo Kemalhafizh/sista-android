@@ -21,13 +21,10 @@ data class AdminDashboardData(
 )
 
 /**
- * AdminMobileDashboardController::kpiDetail()
- * now computes sppPaymentRatioByCohort and cbtServerUsage for real (previously
- * the backend comment literally said "Dummy or expanded KPI details").
- * teacherAttendanceRate stays null on purpose - there is still no backing
- * data anywhere in the schema for a teacher's own attendance (Attendance is
- * student_id-scoped only); teacherAttendanceRateNote carries the backend's
- * explanation for why, instead of a fabricated percentage.
+ * Matches AdminMobileDashboardController::kpiDetail().
+ * teacherAttendanceRate is computed from today's HRD employee_attendances rows
+ * for teacher accounts, and stays null (never fabricated) when no teacher
+ * attendance records exist yet for today.
  */
 data class SchoolKpiSummary(
     @SerializedName("monthly_revenue") val monthlyRevenue: Double = 0.0,
@@ -91,6 +88,12 @@ data class UnifiedApprovalItem(
     @SerializedName("model_type") val modelType: String = "",
     @SerializedName("model_id") val modelId: Long = 0,
     @SerializedName("can_decide_inline") val canDecideInline: Boolean = false
+)
+
+/** Request body for POST /api/v1/approvals/{id}/action (approve, reject, revise). */
+data class ApprovalDecisionRequest(
+    @SerializedName("action") val action: String,
+    @SerializedName("notes") val notes: String? = null
 )
 
 /** POST body for AdminMobileDashboardController::broadcastEmergency. */

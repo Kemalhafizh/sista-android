@@ -90,4 +90,18 @@
     <string name="asset_damage_submit_failed">Laporan kerusakan aset belum terkirim (kode %1$d).</string>
     <string name="asset_damage_list_failed">Riwayat laporan kerusakan aset belum bisa dimuat (kode %1$d).</string>
     <string name="asset_damage_photo_load_failed">Foto bukti kerusakan aset belum bisa dibuka (kode %1$d).</string>
+
+    <!-- Nilai, Mutaba'ah, Tahfidz, dan Dasbor/Persetujuan Terpadu -->
+    <string name="grades_load_failed">Daftar nilai belum bisa dimuat (kode %1$d).</string>
+    <string name="mutabaah_load_failed">Riwayat mutaba\'ah belum bisa dimuat (kode %1$d).</string>
+    <string name="mutabaah_save_failed">Catatan mutaba\'ah belum tersimpan (kode %1$d).</string>
+    <string name="tahfidz_load_failed">Riwayat setoran tahfidz belum bisa dimuat (kode %1$d).</string>
+    <string name="admin_dashboard_load_failed">Dasbor eksekutif belum bisa dimuat (kode %1$d).</string>
+    <string name="admin_kpi_load_failed">Data KPI sekolah belum bisa dimuat (kode %1$d).</string>
+    <string name="approvals_load_failed">Daftar persetujuan belum bisa dimuat (kode %1$d).</string>
+    <string name="approval_decision_failed">Keputusan persetujuan belum tersimpan (kode %1$d).</string>
+    <string name="approval_approved_done">Pengajuan disetujui.</string>
+    <string name="approval_rejected_done">Pengajuan ditolak.</string>
+    <string name="approval_revised_done">Pengajuan dikembalikan untuk direvisi.</string>
+    <string name="emergency_broadcast_failed">Siaran darurat belum terkirim (kode %1$d).</string>
 </resources>

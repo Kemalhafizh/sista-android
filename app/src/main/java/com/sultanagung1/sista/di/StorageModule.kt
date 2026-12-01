@@ -125,9 +125,10 @@ object StorageModule {
         apiClient: ApiClient,
         localStore: SulaoneLocalStore,
         actionQueue: OfflineActionQueue,
-        connectivityObserver: NetworkConnectivityObserver
+        connectivityObserver: NetworkConnectivityObserver,
+        sessionManager: SessionManager
     ): SyncManager {
-        return SyncManager(context, apiClient, localStore, actionQueue, connectivityObserver)
+        return SyncManager(context, apiClient, localStore, actionQueue, connectivityObserver, sessionManager)
     }
 
     @Provides

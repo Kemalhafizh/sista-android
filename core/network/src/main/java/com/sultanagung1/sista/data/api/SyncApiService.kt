@@ -17,10 +17,7 @@ interface SyncApiService {
         @Query("since") sinceTimestamp: Long
     ): Response<ApiEnvelope<DeltaSyncResponse>>
 
-    // Backend catch-up (SyncController::catchUp / OfflineSyncService::getCatchUpEvents)
-    // is itself a simulated placeholder - it only ever returns real events for
-    // one hardcoded test event id, so this realistically always reports "no
-    // new events" regardless of the envelope fix below.
+    // Fetches persisted user notification catch-up events after [lastEventId].
     @GET("sync/catch-up")
     suspend fun getCatchUp(
         @Query("last_event_id") lastEventId: String = "0"
