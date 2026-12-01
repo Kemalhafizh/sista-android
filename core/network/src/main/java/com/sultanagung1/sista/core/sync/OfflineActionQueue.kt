@@ -1,4 +1,4 @@
-﻿package com.sultanagung1.sista.core.sync
+package com.sultanagung1.sista.core.sync
 
 import android.util.Log
 import com.google.gson.Gson
@@ -32,6 +32,10 @@ class OfflineActionQueue(
         return localStore.enqueueAction("MUTABAAH_LOG", activities)
     }
 
+    fun queueMutabaahSubmission(request: StoreMutabaahRequest): String {
+        return localStore.enqueueAction("MUTABAAH_SUBMIT", request)
+    }
+
     fun queueJournal(request: StoreJournalRequest): String {
         return localStore.enqueueAction("TEACHING_JOURNAL", request)
     }
@@ -58,9 +62,40 @@ class OfflineActionQueue(
                     when (action.actionType) {
                         "MUTABAAH_LOG" -> {
                             val activities = gson.fromJson(action.payloadJson, Array<MutabaahLogItem>::class.java).toList()
-                            localStore.saveMutabaah(activities)
-                            isSuccess = true
-                            statusCode = 200
+                            if (activities.isEmpty()) {
+                                isSuccess = true
+                                statusCode = 200
+                            } else {
+                                var allOk = true
+                                var lastCode = 200
+                                val savedItems = mutableListOf<MutabaahLogItem>()
+                                for (item in activities) {
+                                    val req = StoreMutabaahRequest.fromLogItem(item)
+                                    val response = apiClient.studentApi.submitMutabaah(req)
+                                    lastCode = response.code()
+                                    if (!response.isSuccessful) {
+                                        allOk = false
+                                        break
+                                    }
+                                    response.body()?.data?.let { savedItems.add(it) }
+                                }
+                                if (allOk) {
+                                    localStore.saveMutabaah(if (savedItems.isNotEmpty()) savedItems else activities)
+                                }
+                                isSuccess = allOk
+                                statusCode = lastCode
+                            }
+                        }
+                        "MUTABAAH_SUBMIT" -> {
+                            val req = gson.fromJson(action.payloadJson, StoreMutabaahRequest::class.java)
+                            val response = apiClient.studentApi.submitMutabaah(req)
+                            statusCode = response.code()
+                            isSuccess = response.isSuccessful
+                            val saved = response.body()?.data
+                            if (isSuccess && saved != null) {
+                                val cached = localStore.getCachedMutabaah().orEmpty().filterNot { it.date == saved.date }
+                                localStore.saveMutabaah(listOf(saved) + cached)
+                            }
                         }
                         "TEACHING_JOURNAL" -> {
                             val req = gson.fromJson(action.payloadJson, StoreJournalRequest::class.java)

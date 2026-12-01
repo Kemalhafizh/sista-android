@@ -83,8 +83,8 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideAdminRepository(apiClient: ApiClient): AdminRepository =
-        AdminRepository(apiClient)
+    fun provideAdminRepository(apiClient: ApiClient, messages: FallbackMessages): AdminRepository =
+        AdminRepository(apiClient, messages)
 
     @Provides
     @Singleton

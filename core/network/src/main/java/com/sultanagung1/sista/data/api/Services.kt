@@ -20,6 +20,11 @@ interface StudentApiService {
     @GET("student/mutabaah")
     suspend fun getMutabaah(): Response<ApiEnvelope<List<MutabaahLogItem>>>
 
+    @POST("student/mutabaah")
+    suspend fun submitMutabaah(
+        @Body request: StoreMutabaahRequest
+    ): Response<ApiEnvelope<MutabaahLogItem>>
+
     @GET("student/tahfidz")
     suspend fun getTahfidzHistory(): Response<ApiEnvelope<List<TahfidzLogItem>>>
 

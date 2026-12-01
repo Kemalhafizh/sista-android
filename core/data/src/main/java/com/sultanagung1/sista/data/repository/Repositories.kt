@@ -14,6 +14,7 @@ import com.sultanagung1.sista.data.local.dao.UserDao
 import com.sultanagung1.sista.data.local.entity.UserEntity
 import com.sultanagung1.sista.data.model.AdminDashboardData
 import com.sultanagung1.sista.data.model.AnnouncementItem
+import com.sultanagung1.sista.data.model.ApprovalDecisionRequest
 import com.sultanagung1.sista.data.model.AttendanceHistoryItem
 import com.sultanagung1.sista.data.model.AttendanceRecordedResponse
 import com.sultanagung1.sista.data.model.BillingInvoice
@@ -57,6 +58,7 @@ import com.sultanagung1.sista.data.model.RegisterBiometricRequest
 import com.sultanagung1.sista.data.model.ScheduleItem
 import com.sultanagung1.sista.data.model.SchoolKpiSummary
 import com.sultanagung1.sista.data.model.SmartSuggestion
+import com.sultanagung1.sista.data.model.StoreMutabaahRequest
 import com.sultanagung1.sista.data.model.SubmitClassAttendanceRequest
 import com.sultanagung1.sista.data.model.UnifiedApprovalInboxData
 import com.sultanagung1.sista.data.model.TahfidzLogItem
@@ -243,10 +245,10 @@ class StudentRepository(
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat nilai (Kode: ${response.code()}).", response.code()))
+                emit(NetworkResult.Error(messages.failure(response, R.string.grades_load_failed), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(messages.connection(e)))
         }
     }.flowOn(Dispatchers.IO)
 
@@ -272,12 +274,30 @@ class StudentRepository(
             val response = apiClient.studentApi.getMutabaah()
             val data = response.body()?.data
             if (response.isSuccessful && data != null) {
+                localStore?.saveMutabaah(data)
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat riwayat mutaba'ah", response.code()))
+                emit(NetworkResult.Error(messages.failure(response, R.string.mutabaah_load_failed), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(messages.connection(e)))
+        }
+    }.flowOn(Dispatchers.IO)
+
+    fun submitMutabaah(request: StoreMutabaahRequest): Flow<NetworkResult<MutabaahLogItem>> = flow {
+        emit(NetworkResult.Loading)
+        try {
+            val response = apiClient.studentApi.submitMutabaah(request)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                val cached = localStore?.getCachedMutabaah().orEmpty().filterNot { it.date == data.date }
+                localStore?.saveMutabaah(listOf(data) + cached)
+                emit(NetworkResult.Success(data))
+            } else {
+                emit(NetworkResult.Error(messages.failure(response, R.string.mutabaah_save_failed), response.code()))
+            }
+        } catch (e: Exception) {
+            emit(NetworkResult.Error(messages.connection(e)))
         }
     }.flowOn(Dispatchers.IO)
 
@@ -289,10 +309,10 @@ class StudentRepository(
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat riwayat setoran tahfidz", response.code()))
+                emit(NetworkResult.Error(messages.failure(response, R.string.tahfidz_load_failed), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(messages.connection(e)))
         }
     }.flowOn(Dispatchers.IO)
 
@@ -895,7 +915,18 @@ class ParentRepository(
     }.flowOn(Dispatchers.IO)
 }
 
-class AdminRepository(private val apiClient: ApiClient) {
+class AdminRepository(
+    private val apiClient: ApiClient,
+    private val messages: FallbackMessages? = null,
+) {
+
+    private fun failMessage(response: Response<*>, resId: Int, fallback: String): String =
+        messages?.failure(response, resId)
+            ?: serverMessageOf(response.errorBody()?.string())
+            ?: fallback
+
+    private fun connMessage(e: Exception): String =
+        messages?.connection(e) ?: (e.localizedMessage ?: "Koneksi terputus.")
 
     fun getDashboard(): Flow<NetworkResult<AdminDashboardData>> = flow {
         emit(NetworkResult.Loading)
@@ -905,15 +936,14 @@ class AdminRepository(private val apiClient: ApiClient) {
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat dashboard eksekutif", response.code()))
+                emit(NetworkResult.Error(failMessage(response, R.string.admin_dashboard_load_failed, "Gagal memuat dashboard eksekutif"), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(connMessage(e)))
         }
     }.flowOn(Dispatchers.IO)
 
-    // real KPI (SPP ratio per cohort, CBT server usage)
-    // - replaces the "Dummy or expanded KPI details" backend placeholder.
+    // Real KPI aggregation (SPP ratio per cohort, CBT server usage, teacher attendance rate).
     fun getSchoolKpi(): Flow<NetworkResult<SchoolKpiSummary>> = flow {
         emit(NetworkResult.Loading)
         try {
@@ -922,10 +952,10 @@ class AdminRepository(private val apiClient: ApiClient) {
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat KPI sekolah", response.code()))
+                emit(NetworkResult.Error(failMessage(response, R.string.admin_kpi_load_failed, "Gagal memuat KPI sekolah"), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(connMessage(e)))
         }
     }.flowOn(Dispatchers.IO)
 
@@ -937,10 +967,10 @@ class AdminRepository(private val apiClient: ApiClient) {
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat kotak masuk persetujuan", response.code()))
+                emit(NetworkResult.Error(failMessage(response, R.string.approvals_load_failed, "Gagal memuat kotak masuk persetujuan"), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(connMessage(e)))
         }
     }.flowOn(Dispatchers.IO)
 
@@ -976,35 +1006,59 @@ class AdminRepository(private val apiClient: ApiClient) {
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal memuat daftar persetujuan", response.code()))
+                emit(NetworkResult.Error(failMessage(response, R.string.approvals_load_failed, "Gagal memuat daftar persetujuan"), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(connMessage(e)))
         }
     }.flowOn(Dispatchers.IO)
 
     /**
-     * Decides the current step of a request. Success carries the server's own
-     * outcome ("diteruskan ke langkah berikutnya" / "disetujui" / "ditolak");
-     * a refusal carries its reason (e.g. the step belongs to another role).
+     * Decides the current step of a workflow request through POST approvals/{id}/action
+     * (available to all authorized staff, vice principals, delegates, and leadership roles).
+     * Falls back to legacy mobile/admin/approvals/{id}/action only on HTTP 404.
      */
     fun processApproval(id: String, action: String, notes: String? = null): Flow<NetworkResult<String>> = flow {
         emit(NetworkResult.Loading)
         try {
-            val response = apiClient.adminApi.processApproval(id, action, notes?.takeIf { it.isNotBlank() })
-            if (response.isSuccessful) {
-                val message = response.body()?.get("message") as? String
-                emit(NetworkResult.Success(message ?: if (action == "approve") "Pengajuan disetujui." else "Pengajuan ditolak."))
+            val cleanNotes = notes?.takeIf { it.isNotBlank() }
+            val unifiedResponse = apiClient.adminApi.processUnifiedApproval(
+                id,
+                ApprovalDecisionRequest(action = action, notes = cleanNotes),
+            )
+            if (unifiedResponse.isSuccessful) {
+                val serverMsg = unifiedResponse.body()?.message?.takeIf { it.isNotBlank() }
+                emit(NetworkResult.Success(serverMsg ?: defaultApprovalDoneMessage(action)))
+                return@flow
+            }
+            if (unifiedResponse.code() != 404) {
+                emit(NetworkResult.Error(
+                    failMessage(unifiedResponse, R.string.approval_decision_failed, "Gagal memproses persetujuan (Kode: ${unifiedResponse.code()})."),
+                    unifiedResponse.code(),
+                ))
+                return@flow
+            }
+
+            val legacyResponse = apiClient.adminApi.processApproval(id, action, cleanNotes)
+            if (legacyResponse.isSuccessful) {
+                val serverMsg = (legacyResponse.body()?.get("message") as? String)?.takeIf { it.isNotBlank() }
+                emit(NetworkResult.Success(serverMsg ?: defaultApprovalDoneMessage(action)))
             } else {
                 emit(NetworkResult.Error(
-                    serverMessageOf(response.errorBody()?.string()) ?: "Gagal memproses persetujuan (Kode: ${response.code()}).",
-                    response.code(),
+                    failMessage(legacyResponse, R.string.approval_decision_failed, "Gagal memproses persetujuan (Kode: ${legacyResponse.code()})."),
+                    legacyResponse.code(),
                 ))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(connMessage(e)))
         }
     }.flowOn(Dispatchers.IO)
+
+    private fun defaultApprovalDoneMessage(action: String): String = when (action.lowercase()) {
+        "approve" -> messages?.get(R.string.approval_approved_done) ?: "Pengajuan disetujui."
+        "revise" -> messages?.get(R.string.approval_revised_done) ?: "Pengajuan dikembalikan untuk direvisi."
+        else -> messages?.get(R.string.approval_rejected_done) ?: "Pengajuan ditolak."
+    }
 
     // "Tombol Siaran Darurat"
     fun broadcastEmergency(title: String, message: String, location: String?): Flow<NetworkResult<EmergencyBroadcastData>> = flow {
@@ -1015,10 +1069,10 @@ class AdminRepository(private val apiClient: ApiClient) {
             if (response.isSuccessful && data != null) {
                 emit(NetworkResult.Success(data))
             } else {
-                emit(NetworkResult.Error(response.body()?.message ?: "Gagal mengirim siaran darurat.", response.code()))
+                emit(NetworkResult.Error(failMessage(response, R.string.emergency_broadcast_failed, "Gagal mengirim siaran darurat."), response.code()))
             }
         } catch (e: Exception) {
-            emit(NetworkResult.Error(e.localizedMessage ?: "Koneksi terputus."))
+            emit(NetworkResult.Error(connMessage(e)))
         }
     }.flowOn(Dispatchers.IO)
 }

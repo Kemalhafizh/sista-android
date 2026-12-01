@@ -63,10 +63,16 @@ interface AdminApiService {
         @Query("module") module: String? = null
     ): Response<com.sultanagung1.sista.core.network.ApiEnvelope<UnifiedApprovalInboxData>>
 
+    @POST("approvals/{id}/action")
+    suspend fun processUnifiedApproval(
+        @Path("id") id: String,
+        @Body request: ApprovalDecisionRequest
+    ): Response<com.sultanagung1.sista.core.network.ApiEnvelope<Map<String, Any>>>
+
     @POST("mobile/admin/approvals/{id}/action")
     suspend fun processApproval(
         @Path("id") id: String,
-        @Query("action") action: String, // approve / reject
+        @Query("action") action: String, // approve / reject / revise
         @Query("notes") notes: String? = null
     ): Response<Map<String, Any>>
 

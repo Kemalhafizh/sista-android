@@ -1,4 +1,4 @@
-﻿package com.sultanagung1.sista.data.local
+package com.sultanagung1.sista.data.local
 
 import android.content.ContentValues
 import android.content.Context
@@ -354,6 +354,22 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         } catch (_: Exception) {
             null
         }
+    }
+
+    fun saveLastSyncTimestampMs(timestampMs: Long) {
+        saveCache("sync_last_timestamp_ms", timestampMs, "sync_meta")
+    }
+
+    fun getLastSyncTimestampMs(): Long? {
+        return getCache("sync_last_timestamp_ms", Long::class.javaObjectType)
+    }
+
+    fun saveLastEventId(eventId: String) {
+        saveCache("sync_last_event_id", eventId, "sync_meta")
+    }
+
+    fun getLastEventId(): String? {
+        return getCache("sync_last_event_id", String::class.java)
     }
 
     // Tombstone Handling (Ghost Data Purge)

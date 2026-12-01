@@ -1,8 +1,9 @@
-﻿package com.sultanagung1.sista.core.sync
+package com.sultanagung1.sista.core.sync
 
 import android.content.Context
 import android.util.Log
 import com.sultanagung1.sista.core.network.ApiClient
+import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.data.local.SulaoneLocalStore
 import com.sultanagung1.sista.data.model.CatchUpEventItem
 import com.sultanagung1.sista.data.model.TombstoneItem
@@ -12,6 +13,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -21,14 +23,16 @@ import java.util.Locale
  * Hardened Sync Engine.
  *
  * Coordinates offline action replay (FIFO with Idempotency), delta updates,
- * tombstone purge (anti-ghost data), and WebSocket catch-up upon app resume.
+ * tombstone purge (anti-ghost data), persistent sync cursors, and WebSocket
+ * catch-up upon app resume.
  */
 class SyncManager(
     private val context: Context,
     private val apiClient: ApiClient,
     private val localStore: SulaoneLocalStore,
     private val actionQueue: OfflineActionQueue,
-    private val connectivityObserver: NetworkConnectivityObserver
+    private val connectivityObserver: NetworkConnectivityObserver,
+    private val sessionManager: SessionManager? = null
 ) {
 
     private val TAG = "SyncManager"
@@ -46,10 +50,11 @@ class SyncManager(
     private val _pendingActionsCount = MutableStateFlow(localStore.getPendingActionsCount())
     val pendingActionsCount: StateFlow<Int> = _pendingActionsCount.asStateFlow()
 
-    var lastSyncTimestampMs: Long = System.currentTimeMillis() - (86400 * 1000L) // Default 24h ago
+    var lastSyncTimestampMs: Long = localStore.getLastSyncTimestampMs()
+        ?: (System.currentTimeMillis() - (86400 * 1000L)) // Default 24h ago
         private set
 
-    var lastEventId: String = "0"
+    var lastEventId: String = localStore.getLastEventId()?.takeIf { it.isNotBlank() } ?: "0"
         private set
 
     init {
@@ -82,9 +87,15 @@ class SyncManager(
         }
     }
 
+    private suspend fun shouldFetchStudentAcademicData(): Boolean {
+        val manager = sessionManager ?: return true
+        val role = runCatching { manager.userRoleFlow.first() }.getOrNull()?.trim()?.lowercase().orEmpty()
+        return role == "student" || role == "siswa"
+    }
+
     /**
      * Executes full sync: processes pending FIFO offline queue, pulls delta changes,
-     * purges tombstones, and refreshes academic data.
+     * purges tombstones, and refreshes academic data for the active role.
      */
     fun performFullSync() {
         if (_isSyncing.value) return
@@ -104,22 +115,25 @@ class SyncManager(
                             processTombstones(deltaBody.tombstones)
                             if (deltaBody.syncTimestamp > 0) {
                                 lastSyncTimestampMs = deltaBody.syncTimestamp
+                                localStore.saveLastSyncTimestampMs(lastSyncTimestampMs)
                             }
                         }
                     } catch (e: Exception) {
                         Log.w(TAG, "Delta sync request bypassed: ${e.message}")
                     }
 
-                    // 3. Fetch fresh academic & schedule data
-                    val scheduleResp = apiClient.studentApi.getSchedule()
-                    if (scheduleResp.isSuccessful && scheduleResp.body() != null) {
-                        localStore.saveSchedule(scheduleResp.body()!!.data ?: emptyList())
-                    }
+                    // 3. Fetch student schedule & grades only for student sessions (avoids 403 storms for staff/parents)
+                    if (shouldFetchStudentAcademicData()) {
+                        val scheduleResp = apiClient.studentApi.getSchedule()
+                        if (scheduleResp.isSuccessful && scheduleResp.body() != null) {
+                            localStore.saveSchedule(scheduleResp.body()!!.data ?: emptyList())
+                        }
 
-                    val gradesResp = apiClient.studentApi.getGrades()
-                    val gradesData = gradesResp.body()?.data
-                    if (gradesResp.isSuccessful && gradesData != null) {
-                        localStore.saveGrades(gradesData)
+                        val gradesResp = apiClient.studentApi.getGrades()
+                        val gradesData = gradesResp.body()?.data
+                        if (gradesResp.isSuccessful && gradesData != null) {
+                            localStore.saveGrades(gradesData)
+                        }
                     }
 
                     val annResp = apiClient.notificationApi.getAnnouncements()
@@ -142,7 +156,7 @@ class SyncManager(
     /**
      * WebSocket Catch-Up Request.
      * Invoked when the application resumes from background or recovers connection.
-     * Fetches missed stream events since [lastEventId].
+     * Fetches missed stream events since [lastEventId] and persists the new cursor.
      */
     suspend fun performCatchUpSync(overrideEventId: String? = null): List<CatchUpEventItem> {
         val targetEventId = overrideEventId ?: lastEventId
@@ -154,6 +168,7 @@ class SyncManager(
             if (response.isSuccessful && body != null) {
                 if (!body.lastEventId.isNullOrBlank()) {
                     lastEventId = body.lastEventId
+                    localStore.saveLastEventId(lastEventId)
                 }
                 Log.d(TAG, "Catch-Up successful. Retrieved ${body.events.size} missed events. New event ID: $lastEventId")
                 body.events
