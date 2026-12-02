@@ -24,6 +24,8 @@ import com.sultanagung1.sista.ui.elearning.ElearningClassDetailScreen
 import com.sultanagung1.sista.ui.elearning.ElearningClassListScreen
 import com.sultanagung1.sista.ui.elearning.ElearningViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
+import com.sultanagung1.sista.ui.sarpras.AssetDamageReportScreen
+import com.sultanagung1.sista.ui.sarpras.AssetDamageReportViewModel
 
 /**
  * Sub-Navigation Graph untuk Modul Akademik, LMS, Kalender & Analitik.
@@ -70,7 +72,40 @@ fun NavGraphBuilder.academicNavGraph(
             onNavigateToPdfViewer = { filePath, title ->
                 val resolvedUrl = com.sultanagung1.sista.core.util.Constants.resolveStorageUrl(filePath)
                 navController.navigate(Screen.PdfViewer.createRoute(resolvedUrl, title, 0L))
+            },
+            onNavigateToP5Report = {
+                navController.navigate(Screen.P5Report.createRoute())
             }
+        )
+    }
+
+    guardedComposable(
+        route = Screen.P5Report.route,
+        arguments = listOf(navArgument("studentUuid") {
+            type = NavType.StringType
+            nullable = true
+            defaultValue = null
+        })
+    ) {
+        val viewModel: P5ReportViewModel = hiltViewModel()
+        P5ReportScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(
+        route = Screen.AssetDamageReport.route,
+        arguments = listOf(navArgument("assetUuid") {
+            type = NavType.StringType
+            nullable = true
+            defaultValue = null
+        })
+    ) {
+        val viewModel: AssetDamageReportViewModel = hiltViewModel()
+        AssetDamageReportScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
         )
     }
 

@@ -8,6 +8,8 @@ import com.sultanagung1.sista.ui.navigation.guardedComposable
 import androidx.navigation.navArgument
 import com.sultanagung1.sista.ui.admin.AdminDashboardScreen
 import com.sultanagung1.sista.ui.admin.AdminViewModel
+import com.sultanagung1.sista.ui.admin.ApprovalInboxScreen
+import com.sultanagung1.sista.ui.admin.ApprovalInboxViewModel
 import com.sultanagung1.sista.ui.admin.sessions.AdminAttendanceOverrideScreen
 import com.sultanagung1.sista.ui.admin.sessions.AdminAttendanceOverrideViewModel
 import com.sultanagung1.sista.ui.admin.sessions.AdminSessionManagementScreen
@@ -28,6 +30,14 @@ fun NavGraphBuilder.adminNavGraph(
         AdminDashboardScreen(
             viewModel = viewModel,
             onNavigateRoute = { route -> navController.navigate(route) }
+        )
+    }
+
+    guardedComposable(Screen.ApprovalInbox.route) {
+        val viewModel: ApprovalInboxViewModel = hiltViewModel()
+        ApprovalInboxScreen(
+            viewModel = viewModel,
+            onNavigateBack = if (navController.previousBackStackEntry != null) { { navController.popBackStack() } } else null
         )
     }
 

@@ -125,4 +125,6 @@
     <string name="plr_status_rejected">Rejected</string>
     <string name="plr_status_cancelled">Cancelled</string>
     <string name="plr_status_revoked">Revoked</string>
+
+    <string name="shortcut_p5_report">P5 Project Report</string>
 </resources>

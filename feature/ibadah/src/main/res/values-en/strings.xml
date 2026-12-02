@@ -24,4 +24,16 @@
     <string name="mutabaah_sedekah">Charity (Sedekah)</string>
     <string name="mutabaah_dzikir_pagi">Morning Dhikr</string>
     <string name="mutabaah_dzikir_sore">Evening Dhikr</string>
+
+    <string name="mutabaah_record_today_btn">Log Today\'s Worship</string>
+    <string name="mutabaah_saved_banner">Daily Mutaba\'ah log saved.</string>
+    <string name="mutabaah_sheet_title">Daily Mutaba\'ah Entry</string>
+    <string name="mutabaah_prayer_none">None</string>
+    <string name="mutabaah_prayer_munfarid">Solo</string>
+    <string name="mutabaah_prayer_jamaah">Congregation</string>
+    <string name="mutabaah_sunnah_done">Completed</string>
+    <string name="mutabaah_tadarus_label">Qur\'an Recitation (pages)</string>
+    <string name="mutabaah_daily_note_label">Daily reflection note (optional)</string>
+    <string name="mutabaah_save_btn">Save Mutaba\'ah</string>
+    <string name="mutabaah_cancel_btn">Cancel</string>
 </resources>

@@ -44,4 +44,22 @@
     <string name="ao_corrected">تم تصحيح حضور %1$s إلى %2$s.</string>
     <string name="admin_approval_urgent">أولوية عالية</string>
     <string name="admin_approval_web_only">راجع تفاصيل المستند الكاملة عبر بوابة الويب Sulaone.</string>
+
+    <string name="inbox_title">صندوق طلبات الاعتماد</string>
+    <string name="inbox_subtitle">الطلبات التي تنتظر قرارك في المرحلة الحالية</string>
+    <string name="inbox_empty_title">لا توجد طلبات معلقة</string>
+    <string name="inbox_empty_body">تمت معالجة جميع الطلبات المسندة إلى دورك الوظيفي.</string>
+    <string name="inbox_error_title">تعذّر تحميل صندوق الاعتماد</string>
+    <string name="inbox_step_badge">الخطوة %1$d من %2$d</string>
+    <string name="inbox_overdue_badge">متجاوز للمهلة</string>
+    <string name="inbox_approve_btn">اعتماد</string>
+    <string name="inbox_revise_btn">طلب تعديل</string>
+    <string name="inbox_reject_btn">رفض</string>
+    <string name="inbox_dialog_approve_title">هل تريد اعتماد الطلب؟</string>
+    <string name="inbox_dialog_revise_title">إعادة الطلب للتعديل؟</string>
+    <string name="inbox_dialog_reject_title">هل تريد رفض الطلب؟</string>
+    <string name="inbox_notes_optional_label">ملاحظات القرار (اختياري)</string>
+    <string name="inbox_notes_required_label">ملاحظات التعديل أو الرفض (مطلوب)</string>
+    <string name="inbox_cancel_btn">إلغاء</string>
+    <string name="inbox_confirm_btn">إرسال القرار</string>
 </resources>
