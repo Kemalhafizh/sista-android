@@ -84,14 +84,15 @@ class CounselingViewModel @Inject constructor(
         if (hasLiveDraft) return
         viewModelScope.launch {
             cachedUserId = sessionManager.userIdFlow.first()
-            val stored = formDraftStore.getDraft(FORM_ID) ?: return@launch
+            val stored = formDraftStore.getDraft(FORM_ID, cachedUserId) ?: return@launch
             _uiState.update { it.copy(restorableDraftAvailable = true) }
         }
     }
 
     fun restorePersistedDraft() {
         viewModelScope.launch {
-            val stored = formDraftStore.getDraft(FORM_ID) ?: run {
+            val uid = cachedUserId ?: sessionManager.userIdFlow.first().also { cachedUserId = it }
+            val stored = formDraftStore.getDraft(FORM_ID, uid) ?: run {
                 _uiState.update { it.copy(restorableDraftAvailable = false) }
                 return@launch
             }
@@ -112,7 +113,7 @@ class CounselingViewModel @Inject constructor(
     }
 
     fun discardPersistedDraft() {
-        formDraftStore.clearDraft(FORM_ID)
+        formDraftStore.clearDraft(FORM_ID, cachedUserId)
         _uiState.update { it.copy(restorableDraftAvailable = false) }
     }
 

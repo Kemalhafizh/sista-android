@@ -103,9 +103,10 @@ private fun KaTeXWebView(
         <html>
         <head>
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-            <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-            <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://katex.sista.local; style-src 'unsafe-inline' https://katex.sista.local; font-src https://katex.sista.local data:; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none';">
+            <link rel="stylesheet" href="https://katex.sista.local/katex.min.css">
+            <script defer src="https://katex.sista.local/katex.min.js"></script>
+            <script defer src="https://katex.sista.local/contrib/auto-render.min.js"></script>
             <style>
                 * {
                     margin: 0;
@@ -147,7 +148,7 @@ private fun KaTeXWebView(
                     }
                     var rawText = decodeBase64("$base64Latex");
                     var container = document.getElementById('content');
-                    container.innerText = rawText;
+                    container.textContent = rawText;
 
                     if (window.renderMathInElement) {
                         renderMathInElement(container, {
@@ -157,7 +158,9 @@ private fun KaTeXWebView(
                                 {left: '\\(', right: '\\)', display: false},
                                 {left: '\\[', right: '\\]', display: true}
                             ],
-                            throwOnError: false
+                            throwOnError: false,
+                            trust: false,
+                            strict: "ignore"
                         });
                     }
 
@@ -184,12 +187,13 @@ private fun KaTeXWebView(
                 isVerticalScrollBarEnabled = false
                 isHorizontalScrollBarEnabled = false
                 settings.javaScriptEnabled = true
-                settings.domStorageEnabled = true
+                settings.domStorageEnabled = false
                 settings.loadWithOverviewMode = true
                 settings.useWideViewPort = false
                 settings.allowFileAccess = false
                 settings.allowContentAccess = false
-                
+                settings.blockNetworkLoads = false
+
                 addJavascriptInterface(object {
                     @JavascriptInterface
                     fun onHeightChanged(heightPx: Int) {
@@ -200,6 +204,48 @@ private fun KaTeXWebView(
                 }, "AndroidInterface")
 
                 webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(
+                        view: WebView?,
+                        request: android.webkit.WebResourceRequest?
+                    ): Boolean = true
+
+                    override fun shouldInterceptRequest(
+                        view: WebView?,
+                        request: android.webkit.WebResourceRequest?
+                    ): android.webkit.WebResourceResponse? {
+                        val url = request?.url ?: return blockedWebResponse()
+                        if (!url.scheme.equals("https", ignoreCase = true) ||
+                            !url.host.equals("katex.sista.local", ignoreCase = true)
+                        ) {
+                            return blockedWebResponse()
+                        }
+                        val relPath = url.encodedPath?.trimStart('/').orEmpty()
+                        if (relPath.isEmpty() || relPath.contains("..")) {
+                            return blockedWebResponse()
+                        }
+                        val mimeType = when {
+                            relPath.endsWith(".css", ignoreCase = true) -> "text/css"
+                            relPath.endsWith(".js", ignoreCase = true) -> "application/javascript"
+                            relPath.endsWith(".woff2", ignoreCase = true) -> "font/woff2"
+                            relPath.endsWith(".woff", ignoreCase = true) -> "font/woff"
+                            relPath.endsWith(".ttf", ignoreCase = true) -> "font/ttf"
+                            else -> return blockedWebResponse()
+                        }
+                        return try {
+                            val stream = ctx.assets.open("katex/$relPath")
+                            android.webkit.WebResourceResponse(
+                                mimeType,
+                                "UTF-8",
+                                200,
+                                "OK",
+                                mapOf("Access-Control-Allow-Origin" to "https://katex.sista.local"),
+                                stream
+                            )
+                        } catch (_: Exception) {
+                            blockedWebResponse()
+                        }
+                    }
+
                     override fun onPageFinished(view: WebView?, url: String?) {
                         super.onPageFinished(view, url)
                         view?.evaluateJavascript(
@@ -214,11 +260,11 @@ private fun KaTeXWebView(
                         }
                     }
                 }
-                loadDataWithBaseURL("https://cdn.jsdelivr.net", htmlData, "text/html", "UTF-8", null)
+                loadDataWithBaseURL("https://katex.sista.local/", htmlData, "text/html", "UTF-8", null)
             }
         },
         update = { webView ->
-            webView.loadDataWithBaseURL("https://cdn.jsdelivr.net", htmlData, "text/html", "UTF-8", null)
+            webView.loadDataWithBaseURL("https://katex.sista.local/", htmlData, "text/html", "UTF-8", null)
         },
         modifier = modifier
             .fillMaxWidth()
@@ -226,3 +272,13 @@ private fun KaTeXWebView(
             .height(webViewHeight.dp)
     )
 }
+
+private fun blockedWebResponse(): android.webkit.WebResourceResponse =
+    android.webkit.WebResourceResponse(
+        "text/plain",
+        "UTF-8",
+        403,
+        "Forbidden",
+        emptyMap(),
+        java.io.ByteArrayInputStream(ByteArray(0))
+    )

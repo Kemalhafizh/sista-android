@@ -57,7 +57,7 @@ class SulaoneFirebaseMessagingService : FirebaseMessagingService() {
             // The backend sends class-session pushes on "channel_class_session".
             ?: NotificationChannelType.ATTENDANCE.takeIf { channel == "channel_class_session" || message.data["type"]?.startsWith("class_session_") == true }
             ?: NotificationChannelType.GENERAL
-        val deepLinkRoute = message.data["deep_link_route"]
+        val deepLinkRoute = com.sultanagung1.sista.core.deeplink.DeepLinkRouter.sanitizeInternalRoute(message.data["deep_link_route"])
             ?: com.sultanagung1.sista.core.deeplink.DeepLinkRouter.classSessionPushRoute(message.data["type"], message.data["session_id"])
 
         channelManager.createNotificationChannels()

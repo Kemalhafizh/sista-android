@@ -16,6 +16,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 class SpmbRepository(private val apiService: SpmbMobileApiService) {
 
+    private val issuedUploadTokens = java.util.concurrent.ConcurrentHashMap<String, String>()
+
     fun getWaves(): Flow<NetworkResult<List<SpmbWaveItem>>> = flow {
         emit(NetworkResult.Loading)
         try {
@@ -34,8 +36,12 @@ class SpmbRepository(private val apiService: SpmbMobileApiService) {
         emit(NetworkResult.Loading)
         try {
             val response = apiService.register(request)
-            if (response.isSuccessful && response.body()?.data != null) {
-                emit(NetworkResult.Success(response.body()!!.data!!))
+            val status = response.body()?.data
+            if (response.isSuccessful && status != null) {
+                if (!status.uploadToken.isNullOrBlank()) {
+                    issuedUploadTokens[status.registrationNumber] = status.uploadToken!!
+                }
+                emit(NetworkResult.Success(status))
             } else {
                 emit(NetworkResult.Error(response.message().ifBlank { "Gagal mengirimkan formulir SPMB" }))
             }
@@ -61,7 +67,8 @@ class SpmbRepository(private val apiService: SpmbMobileApiService) {
     fun uploadDocument(
         registrationNo: String,
         documentType: String,
-        attachment: SpmbDocumentAttachment
+        attachment: SpmbDocumentAttachment,
+        uploadToken: String? = null,
     ): Flow<NetworkResult<Boolean>> = flow {
         emit(NetworkResult.Loading)
         try {
@@ -70,10 +77,12 @@ class SpmbRepository(private val apiService: SpmbMobileApiService) {
                 attachment.fileName,
                 attachment.bytes.toRequestBody(attachment.mimeType.toMediaTypeOrNull())
             )
+            val resolvedToken = uploadToken?.takeIf { it.isNotBlank() } ?: issuedUploadTokens[registrationNo]
             val response = apiService.uploadDocument(
                 registrationNo,
                 documentType.toRequestBody("text/plain".toMediaTypeOrNull()),
-                filePart
+                filePart,
+                resolvedToken,
             )
             if (response.isSuccessful) {
                 emit(NetworkResult.Success(true))

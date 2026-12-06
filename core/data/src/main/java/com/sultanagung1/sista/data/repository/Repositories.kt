@@ -93,6 +93,8 @@ class AuthRepository(
     private val widgetSnapshots: WidgetSnapshotStore? = null,
     private val localeSync: LocaleSync? = null,
     private val messages: FallbackMessages,
+    private val localStore: com.sultanagung1.sista.data.local.SulaoneLocalStore? = null,
+    private val onClearExternalStores: (() -> Unit)? = null,
 ) {
     fun getLocalUser(): Flow<UserProfile?> {
         return userDao?.getLoggedInUser()?.map { it?.toUserProfile() } ?: flow { emit(null) }
@@ -107,17 +109,20 @@ class AuthRepository(
                 val token = loginResponse.data?.token ?: ""
                 val user = loginResponse.data?.user
                 if (token.isNotEmpty() && user != null) {
+                    val uidStr = user.id?.toString()
+                    localStore?.bindActiveUser(uidStr)
                     sessionManager.saveAuthSession(
                         token = token,
                         role = user.role,
                         name = user.name,
                         email = user.email,
                         identifier = user.nisn ?: user.nip ?: user.email,
-                        userId = user.id?.toString(),
+                        userId = uidStr,
                         classroom = user.classroom
                     )
                     sessionManager.setMustChangePassword(user.mustChangePassword)
                     // Simpan data profil ke Database Room (SQLite)
+                    userDao?.deleteAllUsers()
                     userDao?.insertUser(UserEntity.fromUserProfile(user))
                     // Home-screen widgets start empty for the new session.
                     widgetSnapshots?.startNewSession()
@@ -159,16 +164,20 @@ class AuthRepository(
             val body = response.body()
             if (response.isSuccessful && body != null && body.success && body.token.isNotBlank()) {
                 body.user?.let { user ->
+                    val resolvedUid = user.id?.toString() ?: userId
+                    localStore?.bindActiveUser(resolvedUid)
                     sessionManager.saveAuthSession(
                         token = body.token,
                         role = user.role,
                         name = user.name,
                         email = user.email,
                         identifier = user.nisn ?: user.nip ?: user.email,
-                        userId = user.id?.toString() ?: userId,
+                        userId = resolvedUid,
                         classroom = user.classroom
                     )
                     sessionManager.setMustChangePassword(user.mustChangePassword)
+                    userDao?.deleteAllUsers()
+                    userDao?.insertUser(UserEntity.fromUserProfile(user))
                 }
                 widgetSnapshots?.startNewSession()
                 emit(NetworkResult.Success(body))
@@ -201,7 +210,13 @@ class AuthRepository(
             apiClient.authApi.logout()
         } catch (_: Exception) {}
         sessionManager.clearSession()
+        localStore?.clearAllUserData()
         userDao?.deleteAllUsers()
+        withContext(Dispatchers.IO) {
+            try {
+                onClearExternalStores?.invoke()
+            } catch (_: Exception) {}
+        }
         widgetSnapshots?.clear()
     }
 }

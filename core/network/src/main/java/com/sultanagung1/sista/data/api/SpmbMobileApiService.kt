@@ -34,6 +34,7 @@ interface SpmbMobileApiService {
     suspend fun uploadDocument(
         @Path("registrationNo") registrationNo: String,
         @Part("document_type") documentType: RequestBody,
-        @Part file: MultipartBody.Part
+        @Part file: MultipartBody.Part,
+        @retrofit2.http.Header("X-SPMB-Upload-Token") uploadToken: String? = null,
     ): Response<Map<String, Any>>
 }

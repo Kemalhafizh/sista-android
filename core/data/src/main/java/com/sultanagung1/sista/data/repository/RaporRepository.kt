@@ -83,7 +83,21 @@ class RaporRepository(
     fun downloadOfficialPdf(signedUrl: String): Flow<NetworkResult<DownloadedDocument>> = flow {
         emit(NetworkResult.Loading)
         try {
-            val response = apiService.downloadSignedPdf(signedUrl.trim())
+            val cleanUrl = signedUrl.trim()
+            val parsedUri = runCatching { java.net.URI(cleanUrl) }.getOrNull()
+            val scheme = parsedUri?.scheme?.lowercase()
+            val host = parsedUri?.host?.lowercase().orEmpty()
+            val isLoopback = host == "10.0.2.2" || host == "127.0.0.1" || host == "localhost"
+            val allowedUrl = host.isNotBlank() && (
+                scheme == "https" ||
+                    (scheme == "http" && isLoopback && com.sultanagung1.sista.core.network.BuildConfig.DEBUG)
+                )
+            if (!allowedUrl) {
+                emit(NetworkResult.Error("Tautan unduhan rapor tidak aman atau tidak valid."))
+                return@flow
+            }
+
+            val response = apiService.downloadSignedPdf(cleanUrl)
             val body = response.body()
             if (response.isSuccessful && body != null) {
                 val bytes = body.use { it.bytes() }

@@ -103,11 +103,19 @@ class ChatViewModel @Inject constructor(
             }
             conv?.let { resolved ->
                 _uiState.update { it.copy(activeConversation = resolved, isRecipientTyping = false) }
-                // real-time - subscribe to this child's private chat
-                // channel so a reply from the teacher shows up without waiting
-                // on a REST poll.
+                val myId = sessionManager.userIdFlow.first()?.toLongOrNull()
+                val peerId = resolved.recipientId.toLongOrNull()
+                if (myId != null) {
+                    webSocketManager?.subscribeToChannel("private-user.$myId")
+                }
                 if (resolved.studentId.isNotBlank()) {
-                    webSocketManager?.subscribeToChannel("private-chat.${resolved.studentId}")
+                    if (myId != null && peerId != null) {
+                        val low = minOf(myId, peerId)
+                        val high = maxOf(myId, peerId)
+                        webSocketManager?.subscribeToChannel("private-chat.${resolved.studentId}.pair.$low.$high")
+                    } else {
+                        webSocketManager?.subscribeToChannel("private-chat.${resolved.studentId}")
+                    }
                 }
             }
             loadMessages(conversationId)

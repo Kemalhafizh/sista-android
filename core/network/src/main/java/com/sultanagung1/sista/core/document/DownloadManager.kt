@@ -54,12 +54,32 @@ class DownloadManager(private val context: Context) {
     }
 
     fun startDownload(title: String, fileType: String, sizeBytes: Long, url: String) {
-        val safeFileName = title.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "dokumen_hanyakra.pdf" }
-        val request = SystemDownloadManager.Request(android.net.Uri.parse(url))
+        val parsedUri = runCatching { android.net.Uri.parse(url.trim()) }.getOrNull()
+        val scheme = parsedUri?.scheme?.lowercase()
+        val host = parsedUri?.host?.lowercase().orEmpty()
+        val isDebugLoopback = com.sultanagung1.sista.core.network.BuildConfig.DEBUG &&
+            scheme == "http" &&
+            (host == "10.0.2.2" || host == "127.0.0.1" || host == "localhost")
+
+        if (parsedUri == null || host.isBlank() || (scheme != "https" && !isDebugLoopback)) {
+            val blockedTask = DownloadTaskItem(
+                id = "blocked_${System.currentTimeMillis()}",
+                title = title,
+                fileType = fileType,
+                sizeBytes = sizeBytes,
+                isFailed = true,
+                downloadedAt = "Unduhan ditolak: wajib menggunakan koneksi terenkripsi HTTPS."
+            )
+            _downloads.value = listOf(blockedTask) + _downloads.value
+            return
+        }
+
+        val safeFileName = title.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('_').ifBlank { "dokumen_hanyakra.pdf" }
+        val request = SystemDownloadManager.Request(parsedUri)
             .setTitle(title)
             .setDescription("Hanyakra — SMA Islam Sultan Agung 1 Semarang")
             .setNotificationVisibility(SystemDownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, safeFileName)
+            .setDestinationInExternalFilesDir(context, android.os.Environment.DIRECTORY_DOWNLOADS, safeFileName)
             .setAllowedOverMetered(true)
             .setAllowedOverRoaming(true)
 

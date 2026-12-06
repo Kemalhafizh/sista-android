@@ -170,7 +170,7 @@ class JournalMobileViewModel @Inject constructor(
     private fun checkForRestorableDraft(scheduleId: String) {
         viewModelScope.launch {
             cachedUserId = sessionManager.userIdFlow.first()
-            formDraftStore.getDraft(formIdFor(scheduleId)) ?: return@launch
+            formDraftStore.getDraft(formIdFor(scheduleId), cachedUserId) ?: return@launch
             if (_uiState.value.draftScheduleId == scheduleId) {
                 _uiState.update { it.copy(restorableDraftAvailable = true) }
             }
@@ -181,7 +181,8 @@ class JournalMobileViewModel @Inject constructor(
         val scheduleId = _uiState.value.draftScheduleId
         if (scheduleId.isBlank()) return
         viewModelScope.launch {
-            val stored = formDraftStore.getDraft(formIdFor(scheduleId)) ?: run {
+            val uid = cachedUserId ?: sessionManager.userIdFlow.first().also { cachedUserId = it }
+            val stored = formDraftStore.getDraft(formIdFor(scheduleId), uid) ?: run {
                 _uiState.update { it.copy(restorableDraftAvailable = false) }
                 return@launch
             }

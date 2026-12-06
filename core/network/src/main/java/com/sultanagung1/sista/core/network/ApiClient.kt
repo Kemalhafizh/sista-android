@@ -16,9 +16,16 @@ class ApiClient(private val context: Context) {
     private val sessionManager = SessionManager(context)
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.HEADERS
+        level = if (BuildConfig.DEBUG) {
+            HttpLoggingInterceptor.Level.HEADERS
+        } else {
+            HttpLoggingInterceptor.Level.NONE
+        }
         redactHeader("Authorization")
         redactHeader("Cookie")
+        redactHeader("Set-Cookie")
+        redactHeader("X-XSRF-TOKEN")
+        redactHeader("X-SPMB-Upload-Token")
     }
 
     private val okHttpClient = OkHttpClient.Builder()

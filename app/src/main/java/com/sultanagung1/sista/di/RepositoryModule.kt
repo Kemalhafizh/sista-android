@@ -22,10 +22,21 @@ object RepositoryModule {
     fun provideAuthRepository(
         apiClient: ApiClient,
         sessionManager: SessionManager,
+        localStore: SulaoneLocalStore,
+        database: SistaDatabase,
         widgetSnapshots: WidgetSnapshotStore,
         localeSync: LocaleSync,
         messages: FallbackMessages
-    ): AuthRepository = AuthRepository(apiClient, sessionManager, widgetSnapshots = widgetSnapshots, localeSync = localeSync, messages = messages)
+    ): AuthRepository = AuthRepository(
+        apiClient = apiClient,
+        sessionManager = sessionManager,
+        userDao = database.userDao(),
+        widgetSnapshots = widgetSnapshots,
+        localeSync = localeSync,
+        messages = messages,
+        localStore = localStore,
+        onClearExternalStores = { database.clearAllTables() },
+    )
 
     @Provides
     @Singleton

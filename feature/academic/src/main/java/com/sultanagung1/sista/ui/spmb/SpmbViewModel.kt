@@ -161,7 +161,7 @@ class SpmbViewModel @Inject constructor(
                         // that a real registration_number exists to attach
                         // them to - a failure here doesn't undo the
                         // registration, it's surfaced separately below.
-                        uploadPickedDocuments(regNumber)
+                        uploadPickedDocuments(regNumber, result.data.uploadToken)
                         trackRegistration(regNumber)
                         onSuccess(regNumber)
                     }
@@ -174,10 +174,10 @@ class SpmbViewModel @Inject constructor(
         }
     }
 
-    private fun uploadPickedDocuments(registrationNo: String) {
+    private fun uploadPickedDocuments(registrationNo: String, uploadToken: String? = null) {
         pickedDocuments.forEach { (docType, attachment) ->
             viewModelScope.launch {
-                spmbRepository.uploadDocument(registrationNo, docType, attachment).collect { result ->
+                spmbRepository.uploadDocument(registrationNo, docType, attachment, uploadToken).collect { result ->
                     if (result is NetworkResult.Error) {
                         _uiState.update {
                             it.copy(errorMessage = "Sebagian dokumen gagal diunggah: ${result.message}. Anda dapat mengunggah ulang nanti.")

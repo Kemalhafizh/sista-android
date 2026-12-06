@@ -20,7 +20,8 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
 
     companion object {
         private const val DATABASE_NAME = "sulaone_offline_store.db"
-        private const val DATABASE_VERSION = 2
+        private const val DATABASE_VERSION = 3
+        private const val META_ACTIVE_OWNER_USER_ID = "__active_owner_user_id__"
 
         private const val TABLE_CACHE = "cached_records"
         private const val COL_CACHE_KEY = "cache_key"
@@ -86,10 +87,11 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         db.execSQL(
             """
             CREATE TABLE $TABLE_DRAFTS (
-                $COL_DRAFT_FORM_ID TEXT PRIMARY KEY,
-                $COL_DRAFT_USER_ID TEXT,
+                $COL_DRAFT_FORM_ID TEXT NOT NULL,
+                $COL_DRAFT_USER_ID TEXT NOT NULL DEFAULT '',
                 $COL_DRAFT_PAYLOAD TEXT NOT NULL,
-                $COL_DRAFT_UPDATED INTEGER NOT NULL
+                $COL_DRAFT_UPDATED INTEGER NOT NULL,
+                PRIMARY KEY ($COL_DRAFT_FORM_ID, $COL_DRAFT_USER_ID)
             )
             """.trimIndent()
         )
@@ -248,7 +250,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
         } catch (_: Exception) {}
     }
 
-    // Local Form Draft Persistence 
+    // Local Form Draft Persistence (User-Isolated - POF-09)
 
     @Synchronized
     fun saveDraft(formId: String, userId: String?, payloadJson: String) {
@@ -256,7 +258,7 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
             val db = writableDatabase
             val values = ContentValues().apply {
                 put(COL_DRAFT_FORM_ID, formId)
-                put(COL_DRAFT_USER_ID, userId)
+                put(COL_DRAFT_USER_ID, userId?.trim().orEmpty())
                 put(COL_DRAFT_PAYLOAD, payloadJson)
                 put(COL_DRAFT_UPDATED, System.currentTimeMillis())
             }
@@ -265,14 +267,15 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
     }
 
     @Synchronized
-    fun getDraft(formId: String): FormDraftRow? {
+    fun getDraft(formId: String, userId: String? = null): FormDraftRow? {
         return try {
             val db = readableDatabase
+            val normalizedUser = userId?.trim().orEmpty()
             val cursor = db.query(
                 TABLE_DRAFTS,
                 arrayOf(COL_DRAFT_PAYLOAD, COL_DRAFT_UPDATED),
-                "$COL_DRAFT_FORM_ID = ?",
-                arrayOf(formId),
+                "$COL_DRAFT_FORM_ID = ? AND $COL_DRAFT_USER_ID = ?",
+                arrayOf(formId, normalizedUser),
                 null, null, null
             )
             var result: FormDraftRow? = null
@@ -291,11 +294,48 @@ class SulaoneLocalStore(context: Context) : SQLiteOpenHelper(
     }
 
     @Synchronized
-    fun deleteDraft(formId: String) {
+    fun deleteDraft(formId: String, userId: String? = null) {
         try {
             val db = writableDatabase
-            db.delete(TABLE_DRAFTS, "$COL_DRAFT_FORM_ID = ?", arrayOf(formId))
+            if (userId != null) {
+                db.delete(
+                    TABLE_DRAFTS,
+                    "$COL_DRAFT_FORM_ID = ? AND $COL_DRAFT_USER_ID = ?",
+                    arrayOf(formId, userId.trim())
+                )
+            } else {
+                db.delete(TABLE_DRAFTS, "$COL_DRAFT_FORM_ID = ?", arrayOf(formId))
+            }
         } catch (_: Exception) {}
+    }
+
+    /**
+     * Wipes all offline caches, pending mutation queues, and local form drafts.
+     * Must be invoked on logout and whenever a different user signs in on a shared device.
+     */
+    @Synchronized
+    fun clearAllUserData() {
+        try {
+            val db = writableDatabase
+            db.delete(TABLE_CACHE, null, null)
+            db.delete(TABLE_QUEUE, null, null)
+            db.delete(TABLE_DRAFTS, null, null)
+        } catch (_: Exception) {}
+    }
+
+    /**
+     * Binds the offline store to [userId]. If a different user previously owned cached data
+     * on this device without completing a clean logout, all prior caches/queues/drafts are wiped.
+     */
+    @Synchronized
+    fun bindActiveUser(userId: String?) {
+        val normalizedNew = userId?.trim().orEmpty()
+        if (normalizedNew.isEmpty()) return
+        val previousOwner = getCache(META_ACTIVE_OWNER_USER_ID, String::class.java)?.trim().orEmpty()
+        if (previousOwner.isNotEmpty() && previousOwner != normalizedNew) {
+            clearAllUserData()
+        }
+        saveCache(META_ACTIVE_OWNER_USER_ID, normalizedNew, "sync_meta")
     }
 
     // Typed Helpers for Modules

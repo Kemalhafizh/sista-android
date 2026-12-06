@@ -30,24 +30,34 @@ class FormDraftStore @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val pendingSaves = mutableMapOf<String, Job>()
 
-    /** Schedules [payloadJson] to be written for [formId] after 500ms of inactivity, cancelling any prior pending write for the same form. */
+    /** Schedules [payloadJson] to be written for [formId] after 500ms of inactivity, cancelling any prior pending write for the same form & user. */
     fun autoSave(formId: String, userId: String?, payloadJson: String) {
-        pendingSaves[formId]?.cancel()
-        pendingSaves[formId] = scope.launch {
+        val key = "${userId?.trim().orEmpty()}::$formId"
+        pendingSaves[key]?.cancel()
+        pendingSaves[key] = scope.launch {
             delay(500)
             localStore.saveDraft(formId, userId, payloadJson)
         }
     }
 
-    /** Reads the persisted draft for [formId], if any. Suspends onto IO. */
-    suspend fun getDraft(formId: String): FormDraftRow? = withContext(Dispatchers.IO) {
-        localStore.getDraft(formId)
+    /** Reads the persisted draft for [formId] belonging to [userId], if any. Suspends onto IO. */
+    suspend fun getDraft(formId: String, userId: String? = null): FormDraftRow? = withContext(Dispatchers.IO) {
+        localStore.getDraft(formId, userId)
     }
 
     /** Cancels any pending debounced write and permanently deletes the draft - call after a successful submit or an explicit "Buang" (discard). */
-    fun clearDraft(formId: String) {
-        pendingSaves[formId]?.cancel()
-        pendingSaves.remove(formId)
-        scope.launch { localStore.deleteDraft(formId) }
+    fun clearDraft(formId: String, userId: String? = null) {
+        if (userId != null) {
+            val key = "${userId.trim()}::$formId"
+            pendingSaves[key]?.cancel()
+            pendingSaves.remove(key)
+        } else {
+            val matching = pendingSaves.keys.filter { it.endsWith("::$formId") }
+            matching.forEach { k ->
+                pendingSaves[k]?.cancel()
+                pendingSaves.remove(k)
+            }
+        }
+        scope.launch { localStore.deleteDraft(formId, userId) }
     }
 }

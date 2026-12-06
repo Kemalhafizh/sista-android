@@ -27,9 +27,16 @@ object NetworkModule {
     @Singleton
     fun provideLoggingInterceptor(): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.HEADERS
+            level = if (com.sultanagung1.sista.BuildConfig.DEBUG) {
+                HttpLoggingInterceptor.Level.HEADERS
+            } else {
+                HttpLoggingInterceptor.Level.NONE
+            }
             redactHeader("Authorization")
             redactHeader("Cookie")
+            redactHeader("Set-Cookie")
+            redactHeader("X-XSRF-TOKEN")
+            redactHeader("X-SPMB-Upload-Token")
         }
     }
 
