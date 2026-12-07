@@ -14,3 +14,16 @@ internal fun serverMessageOf(errorBody: String?): String? = errorBody
     ?.takeIf { it.isJsonPrimitive }
     ?.asString
     ?.takeIf { it.isNotBlank() }
+
+/**
+ * Extracts the machine-readable `code` from a Laravel JSON error body
+ * (e.g. TWO_FACTOR_REQUIRED, INVALID_TWO_FACTOR_CODE, PASSWORD_CHANGE_REQUIRED,
+ * SYSTEM_LOCKDOWN, IP_BLOCKED) so callers can branch without matching localized strings.
+ */
+fun serverErrorCodeOf(errorBody: String?): String? = errorBody
+    ?.takeIf { it.isNotBlank() }
+    ?.let { runCatching { JsonParser.parseString(it).asJsonObject }.getOrNull() }
+    ?.get("code")
+    ?.takeIf { it.isJsonPrimitive }
+    ?.asString
+    ?.takeIf { it.isNotBlank() }

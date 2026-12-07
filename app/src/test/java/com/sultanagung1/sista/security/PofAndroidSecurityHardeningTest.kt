@@ -3,15 +3,24 @@ package com.sultanagung1.sista.security
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import coil.ImageLoaderFactory
+import com.google.gson.Gson
+import com.sultanagung1.sista.SulaoneApplication
 import com.sultanagung1.sista.core.deeplink.DeepLinkRouter
 import com.sultanagung1.sista.core.network.AuthInterceptor
+import com.sultanagung1.sista.core.security.CbtPayloadVerifier
+import com.sultanagung1.sista.core.security.SecurityBlockState
 import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.core.storage.TokenCipher
+import com.sultanagung1.sista.data.api.AuthApiService
 import com.sultanagung1.sista.data.api.ERaporApiService
 import com.sultanagung1.sista.data.api.SpmbMobileApiService
+import com.sultanagung1.sista.data.model.CbtEncryptedPayloadResponse
+import com.sultanagung1.sista.data.model.LoginRequest
 import com.sultanagung1.sista.data.model.SpmbDocumentAttachment
 import com.sultanagung1.sista.data.model.SpmbRegisterRequest
 import com.sultanagung1.sista.data.repository.SpmbRepository
+import com.sultanagung1.sista.data.repository.serverErrorCodeOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -30,6 +39,7 @@ import org.junit.Test
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.io.File
+import java.util.Base64
 
 /**
  * Comprehensive security regression test suite covering Android PoF remediation items:
@@ -285,5 +295,192 @@ class PofAndroidSecurityHardeningTest {
             "Bundled offline KaTeX JS must exist in assets",
             File(repoRoot, "core/designsystem/src/main/assets/katex/katex.min.js").takeIf { it.isFile }
         )
+    }
+
+    @Test
+    fun `POF-04 login contract serializes device_id and totp_code and extracts TWO_FACTOR_REQUIRED code`() = runBlocking {
+        val server = MockWebServer()
+        server.start()
+        try {
+            val authApi = Retrofit.Builder()
+                .baseUrl(server.url("/api/v1/"))
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+                .create(AuthApiService::class.java)
+
+            // 1. Challenge 403 TWO_FACTOR_REQUIRED
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(403)
+                    .setBody(
+                        """
+                        {
+                          "success": false,
+                          "code": "TWO_FACTOR_REQUIRED",
+                          "two_factor_required": true,
+                          "message": "Masukkan kode TOTP 2FA."
+                        }
+                        """.trimIndent()
+                    )
+            )
+            val challengeRes = authApi.login(
+                LoginRequest(
+                    email = "admin@sultanagung1.sch.id",
+                    password = "StrongPass2026!",
+                    deviceId = "dev-uuid-123"
+                )
+            )
+            val firstReqBody = server.takeRequest().body.readUtf8()
+            assertTrue(firstReqBody.contains("\"device_id\":\"dev-uuid-123\""))
+            assertEquals(403, challengeRes.code())
+            assertEquals("TWO_FACTOR_REQUIRED", serverErrorCodeOf(challengeRes.errorBody()?.string()))
+
+            // 2. Retry with totp_code returns numeric user.id alongside uuid
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .setBody(
+                        """
+                        {
+                          "success": true,
+                          "message": "Login berhasil",
+                          "data": {
+                            "token": "pat-123",
+                            "user": {
+                              "id": 77,
+                              "uuid": "user-uuid-77",
+                              "name": "Admin Utama",
+                              "email": "admin@sultanagung1.sch.id",
+                              "role": "admin",
+                              "must_change_password": false
+                            }
+                          }
+                        }
+                        """.trimIndent()
+                    )
+            )
+            val okRes = authApi.login(
+                LoginRequest(
+                    email = "admin@sultanagung1.sch.id",
+                    password = "StrongPass2026!",
+                    deviceId = "dev-uuid-123",
+                    totpCode = "654321"
+                )
+            )
+            val secondReqBody = server.takeRequest().body.readUtf8()
+            assertTrue(secondReqBody.contains("\"totp_code\":\"654321\""))
+            assertTrue(okRes.isSuccessful)
+            assertEquals(77L, okRes.body()?.data?.user?.id)
+            assertEquals("user-uuid-77", okRes.body()?.data?.user?.uuid)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun `POF-04 AuthInterceptor handles PASSWORD_CHANGE_REQUIRED and SYSTEM_LOCKDOWN cleanly`() = runBlocking {
+        val server = MockWebServer()
+        server.start()
+        SecurityBlockState.clear()
+        try {
+            val sessionManager = SessionManager(MemoryPrefsDataStore(), testCipher)
+            sessionManager.saveAuthSession(
+                token = "active-token-999",
+                role = "student",
+                name = "Siswa Uji",
+                email = "siswa@sista.sch.id",
+                identifier = "00112233",
+                userId = "42"
+            )
+            sessionManager.setMustChangePassword(false)
+
+            val observed = mutableListOf<String>()
+            val interceptor = AuthInterceptor(
+                sessionManager = sessionManager,
+                trustedBaseUrlProvider = { server.url("/api/v1/").toString() },
+                allowDebugCleartext = true,
+                onSecurityEvent = { code, _ -> observed.add(code) }
+            )
+            val client = OkHttpClient.Builder().addInterceptor(interceptor).build()
+
+            // 1. 403 PASSWORD_CHANGE_REQUIRED forces mustChangePasswordFlow=true while keeping session alive for PUT /me/password
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(403)
+                    .setBody("""{"success":false,"code":"PASSWORD_CHANGE_REQUIRED","must_change_password":true,"message":"Ubah kata sandi sementara."}""")
+            )
+            client.newCall(Request.Builder().url(server.url("/api/v1/announcements")).build()).execute().close()
+            assertTrue(sessionManager.mustChangePasswordFlow.first())
+            assertEquals("active-token-999", sessionManager.getAuthToken())
+            assertTrue(observed.contains("PASSWORD_CHANGE_REQUIRED"))
+
+            // 2. 503 SYSTEM_LOCKDOWN populates SecurityBlockState
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(503)
+                    .setBody("""{"success":false,"code":"SYSTEM_LOCKDOWN","message":"Lockdown darurat aktif."}""")
+            )
+            client.newCall(Request.Builder().url(server.url("/api/v1/announcements")).build()).execute().close()
+            assertEquals("SYSTEM_LOCKDOWN", SecurityBlockState.activeBlock.value?.code)
+            assertEquals("Lockdown darurat aktif.", SecurityBlockState.activeBlock.value?.message)
+
+            // 3. Subsequent 200 OK clears SecurityBlockState
+            server.enqueue(MockResponse().setResponseCode(200).setBody("""{"success":true}"""))
+            client.newCall(Request.Builder().url(server.url("/api/v1/me")).build()).execute().close()
+            assertNull(SecurityBlockState.activeBlock.value)
+        } finally {
+            SecurityBlockState.clear()
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun `POF-07 CbtPayloadVerifier validates Encrypt-then-MAC HMAC-SHA256 and CbtEncryptedPayloadResponse parses hmac`() {
+        val key = ByteArray(32) { (it + 1).toByte() }
+        val iv = ByteArray(16) { (it + 10).toByte() }
+        val cipherBytes = "encrypted-cbt-question-block".toByteArray(Charsets.UTF_8)
+
+        val encoder = Base64.getEncoder()
+        val keyB64 = encoder.encodeToString(key)
+        val ivB64 = encoder.encodeToString(iv)
+        val cipherB64 = encoder.encodeToString(cipherBytes)
+        val validHmacB64 = encoder.encodeToString(CbtPayloadVerifier.computeHmacBytes(iv, cipherBytes, key))
+
+        assertTrue(CbtPayloadVerifier.verifyHmacBase64(ivB64, cipherB64, keyB64, validHmacB64))
+
+        // Tampered ciphertext must fail constant-time MAC verification
+        val tamperedCipherB64 = encoder.encodeToString("tampered-cbt-question-block".toByteArray(Charsets.UTF_8))
+        assertFalse(CbtPayloadVerifier.verifyHmacBase64(ivB64, tamperedCipherB64, keyB64, validHmacB64))
+
+        // Wrong student key must fail MAC verification
+        val wrongKeyB64 = encoder.encodeToString(ByteArray(32) { (it + 99).toByte() })
+        assertFalse(CbtPayloadVerifier.verifyHmacBase64(ivB64, cipherB64, wrongKeyB64, validHmacB64))
+
+        // Missing or blank hmac must fail closed
+        assertFalse(CbtPayloadVerifier.verifyHmacBase64(ivB64, cipherB64, keyB64, null))
+        assertFalse(CbtPayloadVerifier.verifyHmacBase64(ivB64, cipherB64, keyB64, ""))
+
+        val parsed = Gson().fromJson(
+            """{"exam_id":55,"encrypted_data":"$cipherB64","iv":"$ivB64","hmac":"$validHmacB64","format":"aes-256-cbc","fetched_at":"2026-12-07T08:00:00+07:00"}""",
+            CbtEncryptedPayloadResponse::class.java
+        )
+        assertEquals(validHmacB64, parsed.hmac)
+    }
+
+    @Test
+    fun `POF-04 and POF-07 SulaoneApplication configures authenticated Coil ImageLoaderFactory and unified deviceId`() {
+        assertTrue(
+            "SulaoneApplication must implement Coil ImageLoaderFactory so private authenticated images load via origin-pinned OkHttpClient",
+            ImageLoaderFactory::class.java.isAssignableFrom(SulaoneApplication::class.java)
+        )
+
+        val repoRoot = resolveRepoRoot()
+        val appSrc = File(repoRoot, "app/src/main/java/com/sultanagung1/sista/SulaoneApplication.kt").readText()
+        val fcmSrc = File(repoRoot, "app/src/main/java/com/sultanagung1/sista/SulaoneFirebaseMessagingService.kt").readText()
+
+        assertTrue(appSrc.contains("sessionManager.getOrCreateDeviceId()"))
+        assertFalse("SulaoneApplication must not diverge from SessionManager deviceId via ANDROID_ID", appSrc.contains("ANDROID_ID"))
+        assertTrue(fcmSrc.contains("sessionManager.getOrCreateDeviceId()"))
+        assertFalse("SulaoneFirebaseMessagingService must not diverge from SessionManager deviceId via ANDROID_ID", fcmSrc.contains("ANDROID_ID"))
     }
 }
