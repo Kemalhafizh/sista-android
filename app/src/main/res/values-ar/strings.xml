@@ -170,4 +170,13 @@
     <string name="widget_child_and">%1$s • %2$s</string>
     <string name="widget_lesson_status">%1$s: %2$s</string>
     <string name="widget_lesson_status_at">%1$s: %2$s (%3$s)</string>
+
+    <!-- حظر الأمان العام (Lockdown / IP Blocked) -->
+    <string name="security_lockdown_title">النظام في وضع الصيانة</string>
+    <string name="security_lockdown_body">خدمات المدرسة مقيدة مؤقتاً من قِبل مسؤول النظام. يرجى المحاولة مرة أخرى بعد قليل.</string>
+    <string name="security_ip_blocked_title">تم تقييد الوصول عبر الشبكة</string>
+    <string name="security_ip_blocked_body">عنوان شبكة جهازك محظور حالياً بموجب سياسة أمان المدرسة. تواصل مع إدارة تقنية المعلومات إذا كنت تستخدم شبكة معتمدة.</string>
+    <string name="security_block_generic_title">تم تقييد الوصول مؤقتاً</string>
+    <string name="security_block_generic_body">تعذّر إتمام الطلب بسبب قيود أمان الخادم. يرجى المحاولة لاحقاً.</string>
+    <string name="security_block_dismiss">إغلاق</string>
 </resources>

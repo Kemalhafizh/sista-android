@@ -170,4 +170,13 @@
     <string name="widget_child_and">%1$s • %2$s</string>
     <string name="widget_lesson_status">%1$s: %2$s</string>
     <string name="widget_lesson_status_at">%1$s: %2$s (%3$s)</string>
+
+    <!-- Global Security Block (Lockdown / IP Blocked) -->
+    <string name="security_lockdown_title">System Under Maintenance</string>
+    <string name="security_lockdown_body">School services are temporarily restricted by the system administrator. Please try again shortly.</string>
+    <string name="security_ip_blocked_title">Network Access Restricted</string>
+    <string name="security_ip_blocked_body">Your device\'s network address is currently blocked by school security policy. Contact IT administration if you are on an authorized network.</string>
+    <string name="security_block_generic_title">Access Temporarily Restricted</string>
+    <string name="security_block_generic_body">Your request could not be completed due to server security restrictions. Please try again later.</string>
+    <string name="security_block_dismiss">Dismiss</string>
 </resources>

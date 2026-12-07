@@ -172,4 +172,13 @@
     <string name="widget_child_and">%1$s • %2$s</string>
     <string name="widget_lesson_status">%1$s: %2$s</string>
     <string name="widget_lesson_status_at">%1$s: %2$s (%3$s)</string>
+
+    <!-- Blokir Keamanan Global (Lockdown / IP Blocked) -->
+    <string name="security_lockdown_title">Sistem Sedang Mode Pemeliharaan</string>
+    <string name="security_lockdown_body">Layanan sekolah sedang dibatasi sementara oleh administrator sistem. Silakan coba beberapa saat lagi.</string>
+    <string name="security_ip_blocked_title">Akses Jaringan Dibatasi</string>
+    <string name="security_ip_blocked_body">Alamat jaringan perangkat Anda sedang diblokir oleh kebijakan keamanan sekolah. Hubungi administrator IT bila Anda berada di jaringan resmi.</string>
+    <string name="security_block_generic_title">Akses Sementara Dibatasi</string>
+    <string name="security_block_generic_body">Permintaan tidak dapat diproses karena pembatasan keamanan server. Silakan coba lagi nanti.</string>
+    <string name="security_block_dismiss">Tutup</string>
 </resources>

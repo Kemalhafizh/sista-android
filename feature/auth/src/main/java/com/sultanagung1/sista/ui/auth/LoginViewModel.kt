@@ -25,7 +25,8 @@ data class LoginUiState(
     val userProfile: UserProfile? = null,
     val isBiometricEnabled: Boolean = false,
     val rememberedIdentifier: String? = null,
-    val rememberedUserId: String? = null
+    val rememberedUserId: String? = null,
+    val requiresTwoFactor: Boolean = false,
 )
 
 @HiltViewModel
@@ -58,14 +59,19 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    fun login(identifier: String, pass: String) {
+    fun login(identifier: String, pass: String, totpCode: String? = null) {
         if (identifier.isBlank() || pass.isBlank()) {
             _uiState.value = _uiState.value.copy(errorMessage = UiText.Res(R.string.login_error_missing_fields))
             return
         }
+        val cleanTotp = totpCode?.trim()?.takeIf { it.isNotEmpty() }
+        if (_uiState.value.requiresTwoFactor && cleanTotp == null) {
+            _uiState.value = _uiState.value.copy(errorMessage = UiText.Res(R.string.login_error_missing_totp))
+            return
+        }
 
         viewModelScope.launch {
-            authRepository.login(identifier, pass).collect { result ->
+            authRepository.login(identifier, pass, cleanTotp).collect { result ->
                 when (result) {
                     is NetworkResult.Loading -> {
                         _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
@@ -74,18 +80,50 @@ class LoginViewModel @Inject constructor(
                         _uiState.value = _uiState.value.copy(
                             isLoading = false,
                             isSuccess = true,
+                            requiresTwoFactor = false,
+                            errorMessage = null,
                             userProfile = result.data.data?.user
                         )
                     }
                     is NetworkResult.Error -> {
-                        _uiState.value = _uiState.value.copy(
-                            isLoading = false,
-                            errorMessage = UiText.Raw(result.message)
-                        )
+                        when (result.errorCode) {
+                            ERROR_TWO_FACTOR_REQUIRED -> {
+                                _uiState.value = _uiState.value.copy(
+                                    isLoading = false,
+                                    requiresTwoFactor = true,
+                                    errorMessage = null,
+                                )
+                            }
+                            ERROR_INVALID_TWO_FACTOR_CODE -> {
+                                _uiState.value = _uiState.value.copy(
+                                    isLoading = false,
+                                    requiresTwoFactor = true,
+                                    errorMessage = UiText.Raw(result.message),
+                                )
+                            }
+                            else -> {
+                                _uiState.value = _uiState.value.copy(
+                                    isLoading = false,
+                                    errorMessage = UiText.Raw(result.message),
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+
+    fun cancelTwoFactor() {
+        _uiState.value = _uiState.value.copy(
+            requiresTwoFactor = false,
+            errorMessage = null,
+        )
+    }
+
+    companion object {
+        const val ERROR_TWO_FACTOR_REQUIRED = "TWO_FACTOR_REQUIRED"
+        const val ERROR_INVALID_TWO_FACTOR_CODE = "INVALID_TWO_FACTOR_CODE"
     }
 
     /**

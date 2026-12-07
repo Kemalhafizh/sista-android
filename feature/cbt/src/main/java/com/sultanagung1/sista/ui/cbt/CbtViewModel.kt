@@ -248,6 +248,7 @@ class CbtViewModel @Inject constructor(
 
     /**
      * Pre-fetch encrypted exam payload into local CbtEncryptedVault before exam start.
+     * Requires HMAC-SHA256 from server so decryption enforces Encrypt-then-MAC.
      */
     fun preFetchExamPayload(examId: Long, vault: CbtEncryptedVault) {
         viewModelScope.launch {
@@ -256,9 +257,13 @@ class CbtViewModel @Inject constructor(
                     val map = result.data
                     val encData = map["encrypted_data"] as? String
                     val iv = map["iv"] as? String
-                    if (!encData.isNullOrBlank() && !iv.isNullOrBlank()) {
-                        vault.saveEncryptedPayload(examId, encData, iv)
-                        _uiState.value = _uiState.value.copy(isPreFetched = true)
+                    val hmac = map["hmac"] as? String
+                    if (!encData.isNullOrBlank() && !iv.isNullOrBlank() && !hmac.isNullOrBlank()) {
+                        val saved = vault.saveEncryptedPayload(examId, encData, iv, hmac)
+                        _uiState.value = _uiState.value.copy(isPreFetched = saved)
+                    } else {
+                        vault.clearVault(examId)
+                        _uiState.value = _uiState.value.copy(isPreFetched = false)
                     }
                 }
             }
