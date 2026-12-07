@@ -1,5 +1,7 @@
 package com.sultanagung1.sista.core.network
 
+import com.google.gson.JsonParser
+import com.sultanagung1.sista.core.security.SecurityBlockState
 import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.core.util.Constants
 import kotlinx.coroutines.flow.firstOrNull
@@ -13,6 +15,7 @@ class AuthInterceptor(
     private val sessionManager: SessionManager,
     private val trustedBaseUrlProvider: () -> String = { Constants.BASE_URL },
     private val allowDebugCleartext: Boolean = BuildConfig.DEBUG,
+    private val onSecurityEvent: ((code: String, message: String?) -> Unit)? = null,
 ) : Interceptor {
 
     private fun isDebugLocalHost(host: String): Boolean {
@@ -52,6 +55,14 @@ class AuthInterceptor(
         return exactDebugMatch || debugLoopbackMatch
     }
 
+    private fun extractJsonField(rawBody: String, field: String): String? {
+        if (rawBody.isBlank()) return null
+        return runCatching {
+            val obj = JsonParser.parseString(rawBody).asJsonObject
+            obj.get(field)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
+        }.getOrNull()
+    }
+
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
         val originalUrl = originalRequest.url.toString()
@@ -84,11 +95,37 @@ class AuthInterceptor(
         }
 
         val response = chain.proceed(requestBuilder.build())
-        if (trustedOrigin && response.code == 403 && !normalizedUrl.encodedPath.endsWith("/login")) {
-            val preview = runCatching { response.peekBody(4096).string() }.getOrNull().orEmpty()
-            if (preview.contains("\"ACCOUNT_INACTIVE\"")) {
-                runBlocking {
-                    sessionManager.clearSession()
+        if (trustedOrigin) {
+            if (response.isSuccessful) {
+                SecurityBlockState.clear()
+            } else if (response.code == 403 && !normalizedUrl.encodedPath.endsWith("/login")) {
+                val preview = runCatching { response.peekBody(4096).string() }.getOrNull().orEmpty()
+                val errorCode = extractJsonField(preview, "code")
+                val serverMessage = extractJsonField(preview, "message")
+                when {
+                    errorCode == "ACCOUNT_INACTIVE" || preview.contains("\"ACCOUNT_INACTIVE\"") -> {
+                        runBlocking {
+                            sessionManager.clearSession()
+                        }
+                    }
+                    errorCode == "PASSWORD_CHANGE_REQUIRED" || preview.contains("\"PASSWORD_CHANGE_REQUIRED\"") -> {
+                        runBlocking {
+                            sessionManager.setMustChangePassword(true)
+                        }
+                        onSecurityEvent?.invoke("PASSWORD_CHANGE_REQUIRED", serverMessage)
+                    }
+                    errorCode == "IP_BLOCKED" || preview.contains("\"IP_BLOCKED\"") -> {
+                        SecurityBlockState.report("IP_BLOCKED", serverMessage)
+                        onSecurityEvent?.invoke("IP_BLOCKED", serverMessage)
+                    }
+                }
+            } else if (response.code == 503) {
+                val preview = runCatching { response.peekBody(4096).string() }.getOrNull().orEmpty()
+                val errorCode = extractJsonField(preview, "code")
+                if (errorCode == "SYSTEM_LOCKDOWN" || preview.contains("\"SYSTEM_LOCKDOWN\"")) {
+                    val serverMessage = extractJsonField(preview, "message")
+                    SecurityBlockState.report("SYSTEM_LOCKDOWN", serverMessage)
+                    onSecurityEvent?.invoke("SYSTEM_LOCKDOWN", serverMessage)
                 }
             }
         }

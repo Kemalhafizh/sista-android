@@ -1,10 +1,10 @@
 package com.sultanagung1.sista
 
-import android.provider.Settings
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.sultanagung1.sista.core.network.NetworkResult
 import com.sultanagung1.sista.core.notification.NotificationChannelManager
+import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.data.model.NotificationChannelType
 import com.sultanagung1.sista.data.repository.NotificationRepository
 import dagger.hilt.android.AndroidEntryPoint
@@ -26,6 +26,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class SulaoneFirebaseMessagingService : FirebaseMessagingService() {
 
+    @Inject lateinit var sessionManager: SessionManager
     @Inject lateinit var notificationRepository: NotificationRepository
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -33,7 +34,7 @@ class SulaoneFirebaseMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         scope.launch {
-            val deviceId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown-device"
+            val deviceId = sessionManager.getOrCreateDeviceId()
             notificationRepository.registerDeviceToken(deviceId, token).collect { result ->
                 when (result) {
                     is NetworkResult.Error -> android.util.Log.w(

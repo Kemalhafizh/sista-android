@@ -5,11 +5,15 @@ import com.google.gson.annotations.SerializedName
 data class LoginRequest(
     @SerializedName("email") val email: String, // Accepts NISN / NIP / Email
     @SerializedName("password") val password: String,
-    @SerializedName("device_name") val deviceName: String = "Android Device"
+    @SerializedName("device_name") val deviceName: String = "Android Device",
+    @SerializedName("device_id") val deviceId: String? = null,
+    @SerializedName("totp_code") val totpCode: String? = null,
 )
 
 data class LoginResponse(
     @SerializedName("success") val success: Boolean = true,
+    @SerializedName("code") val code: String? = null,
+    @SerializedName("two_factor_required") val twoFactorRequired: Boolean = false,
     @SerializedName("message") val message: String? = null,
     @SerializedName("data") val data: LoginData? = null
 )

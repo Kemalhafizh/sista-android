@@ -151,6 +151,7 @@ data class CbtEncryptedPayloadResponse(
     @SerializedName("exam_id") val examId: Long,
     @SerializedName("encrypted_data") val encryptedData: String,
     @SerializedName("iv") val iv: String,
+    @SerializedName("hmac") val hmac: String? = null,
     @SerializedName("format") val format: String,
     @SerializedName("fetched_at") val fetchedAt: String
 )

@@ -100,16 +100,29 @@ class AuthRepository(
         return userDao?.getLoggedInUser()?.map { it?.toUserProfile() } ?: flow { emit(null) }
     }
 
-    fun login(identifier: String, pass: String): Flow<NetworkResult<LoginResponse>> = flow {
+    fun login(
+        identifier: String,
+        pass: String,
+        totpCode: String? = null,
+    ): Flow<NetworkResult<LoginResponse>> = flow {
         emit(NetworkResult.Loading)
         try {
-            val response = apiClient.authApi.login(LoginRequest(email = identifier, password = pass))
+            val deviceId = runCatching { sessionManager.getOrCreateDeviceId() }.getOrNull()
+            val cleanTotp = totpCode?.trim()?.takeIf { it.isNotEmpty() }
+            val response = apiClient.authApi.login(
+                LoginRequest(
+                    email = identifier,
+                    password = pass,
+                    deviceId = deviceId,
+                    totpCode = cleanTotp,
+                )
+            )
             if (response.isSuccessful && response.body() != null) {
                 val loginResponse = response.body()!!
                 val token = loginResponse.data?.token ?: ""
                 val user = loginResponse.data?.user
                 if (token.isNotEmpty() && user != null) {
-                    val uidStr = user.id?.toString()
+                    val uidStr = user.id?.toString() ?: user.uuid?.takeIf { it.isNotBlank() }
                     localStore?.bindActiveUser(uidStr)
                     sessionManager.saveAuthSession(
                         token = token,
@@ -135,8 +148,11 @@ class AuthRepository(
                     emit(NetworkResult.Error(loginResponse.message ?: messages.get(R.string.login_incomplete_response)))
                 }
             } else {
-                // The server answers in the app's language (Accept-Language).
-                emit(NetworkResult.Error(messages.failure(response, R.string.login_failed), response.code()))
+                // Read error body once so both localized message and machine error code are preserved.
+                val rawError = response.errorBody()?.string()
+                val errorMessage = serverMessageOf(rawError) ?: messages.get(R.string.login_failed, response.code())
+                val errorCode = serverErrorCodeOf(rawError)
+                emit(NetworkResult.Error(errorMessage, response.code(), errorCode))
             }
         } catch (e: Exception) {
             emit(NetworkResult.Error(messages.connection(e)))
@@ -164,7 +180,7 @@ class AuthRepository(
             val body = response.body()
             if (response.isSuccessful && body != null && body.success && body.token.isNotBlank()) {
                 body.user?.let { user ->
-                    val resolvedUid = user.id?.toString() ?: userId
+                    val resolvedUid = user.id?.toString() ?: user.uuid?.takeIf { it.isNotBlank() } ?: userId
                     localStore?.bindActiveUser(resolvedUid)
                     sessionManager.saveAuthSession(
                         token = body.token,
@@ -182,7 +198,12 @@ class AuthRepository(
                 widgetSnapshots?.startNewSession()
                 emit(NetworkResult.Success(body))
             } else {
-                emit(NetworkResult.Error(body?.message ?: messages.failure(response, R.string.biometric_verify_failed), response.code()))
+                val rawError = response.errorBody()?.string()
+                val errorMessage = body?.message
+                    ?: serverMessageOf(rawError)
+                    ?: messages.get(R.string.biometric_verify_failed, response.code())
+                val errorCode = body?.code ?: serverErrorCodeOf(rawError)
+                emit(NetworkResult.Error(errorMessage, response.code(), errorCode))
             }
         } catch (e: Exception) {
             emit(NetworkResult.Error(messages.connection(e)))
