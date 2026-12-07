@@ -17,3 +17,11 @@ local.properties
 
 build/
 .idea/
+
+# Security: Firebase & Release Signing Secrets (NEVER commit real credentials)
+google-services.json
+**/google-services.json
+*.jks
+*.keystore
+.env
+.env.*

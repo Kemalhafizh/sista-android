@@ -36,6 +36,12 @@ class AndroidKeyStoreTokenCipher : TokenCipher {
         private const val GCM_TAG_LENGTH = 128
     }
 
+    private val isHostJvmTestRuntime: Boolean by lazy {
+        val vmName = System.getProperty("java.vm.name").orEmpty()
+        val vendor = System.getProperty("java.specification.vendor").orEmpty()
+        !vmName.contains("Dalvik", ignoreCase = true) && !vendor.contains("Android", ignoreCase = true)
+    }
+
     private val jvmFallbackKey: SecretKey by lazy {
         KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
     }
@@ -62,8 +68,8 @@ class AndroidKeyStoreTokenCipher : TokenCipher {
                 keyGenerator.init(spec)
                 keyGenerator.generateKey()
             }
-        } catch (_: Exception) {
-            jvmFallbackKey
+        } catch (e: Exception) {
+            if (isHostJvmTestRuntime) jvmFallbackKey else throw e
         }
     }
 
@@ -443,6 +449,7 @@ class SessionManager(
 
     suspend fun clearSession() {
         dataStore.edit { preferences ->
+            val keepBiometricQuickLogin = preferences[KEY_BIOMETRIC_ENABLED] == true
             preferences.remove(KEY_CAPABILITIES)
             preferences.remove(KEY_MUST_CHANGE_PASSWORD)
             preferences.remove(KEY_AUTH_TOKEN)
@@ -452,6 +459,12 @@ class SessionManager(
             preferences.remove(KEY_USER_NAME)
             preferences.remove(KEY_USER_EMAIL)
             preferences.remove(KEY_USER_IDENTIFIER)
+            preferences.remove(KEY_USER_CLASSROOM)
+            preferences.remove(KEY_FAVORITE_MODULE_IDS)
+            if (!keepBiometricQuickLogin) {
+                preferences.remove(KEY_REMEMBERED_IDENTIFIER)
+                preferences.remove(KEY_REMEMBERED_USER_ID)
+            }
             preferences[KEY_IS_LOGGED_IN] = false
         }
     }

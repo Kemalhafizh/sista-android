@@ -44,11 +44,12 @@ data class SpmbRegistrationStatus(
     @SerializedName("registration_number") val registrationNumber: String,
     @SerializedName("full_name") val fullName: String,
     val track: String,
-    @SerializedName("verification_status") val verificationStatus: String, // menunggu, terverifikasi, ditolak
+    @SerializedName("verification_status") val verificationStatus: String = "menunggu", // menunggu, terverifikasi, ditolak
     @SerializedName("cbt_test_date") val cbtTestDate: String? = null,
     @SerializedName("interview_date") val interviewDate: String? = null,
     @SerializedName("final_status") val finalStatus: String? = null, // diterima, cadangan, tidak_lulus
-    val notes: String? = null
+    val notes: String? = null,
+    @SerializedName("upload_token") val uploadToken: String? = null,
 )
 
 // Rekam Medis UKS

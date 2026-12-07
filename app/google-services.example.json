@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "100961092811",
-    "project_id": "device-streaming-31ed4203",
-    "storage_bucket": "device-streaming-31ed4203.firebasestorage.app"
+    "project_number": "000000000000",
+    "project_id": "sista-production-placeholder",
+    "storage_bucket": "sista-production-placeholder.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:100961092811:android:df02284a53fea80e78474e",
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
         "android_client_info": {
           "package_name": "com.sultanagung1.sista"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBzFc7_PmoNmn4i_-mkYjYpl7NCLRGO_Lw"
+          "current_key": "REPLACE_WITH_RESTRICTED_ANDROID_API_KEY"
         }
       ],
       "services": {

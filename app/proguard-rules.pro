@@ -64,3 +64,9 @@
 -keep class com.sultanagung1.sista.core.websocket.** { *; }
 -keep class com.sultanagung1.sista.ui.counseling.CounselingDraftPayload { *; }
 -keep class com.sultanagung1.sista.ui.teacher.JournalDraftPayload { *; }
+
+# 9. Keep WebView @JavascriptInterface callbacks (CbtLatexMathView height sync)
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+

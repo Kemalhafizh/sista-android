@@ -4,8 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt.android)
-    alias(libs.plugins.google.services)
-    alias(libs.plugins.firebase.crashlytics)
     id 'kotlin-kapt'
 }
 
@@ -42,7 +40,7 @@ android {
             def releaseStoreFile = System.getenv("RELEASE_STORE_FILE")
             signingConfig (releaseStoreFile != null && !releaseStoreFile.isEmpty() && file(releaseStoreFile).exists()
                 ? signingConfigs.release
-                : signingConfigs.debug)
+                : null)
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -173,3 +171,12 @@ dependencies {
     debugImplementation libs.androidx.compose.ui.test.manifest
     debugImplementation libs.androidx.compose.ui.tooling
 }
+
+// Apply Firebase Google Services & Crashlytics plugins only when a real
+// local/CI-injected app/google-services.json exists (kept out of git to
+// prevent public Google API key exposure).
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+    apply plugin: "com.google.firebase.crashlytics"
+}
+
