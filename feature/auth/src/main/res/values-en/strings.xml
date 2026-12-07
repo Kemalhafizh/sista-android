@@ -19,6 +19,12 @@
     <string name="login_error_missing_fields">Please enter your account identifier and password.</string>
     <string name="login_error_no_device_session">This device\'s session isn\'t available.</string>
     <string name="login_error_biometric_first">Sign in with your password at least once before using fingerprint sign-in.</string>
+    <string name="login_two_factor_title">Two-Factor Verification (2FA)</string>
+    <string name="login_two_factor_intro">This account is protected by 2FA. Enter the 6-digit code from your authenticator app or a recovery code.</string>
+    <string name="login_two_factor_code_label">TOTP or recovery code</string>
+    <string name="login_two_factor_submit">Verify &amp; Sign In</string>
+    <string name="login_two_factor_cancel">Back &amp; switch account</string>
+    <string name="login_error_missing_totp">Please enter your 2FA or recovery code first.</string>
 
     <!-- Reset kata sandi via WhatsApp OTP -->
     <string name="forgot_pw_title">WhatsApp Password Reset</string>

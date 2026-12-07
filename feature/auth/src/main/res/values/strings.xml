@@ -19,6 +19,12 @@
     <string name="login_error_missing_fields">Mohon masukkan identitas akun dan kata sandi.</string>
     <string name="login_error_no_device_session">Sesi perangkat tidak tersedia.</string>
     <string name="login_error_biometric_first">Silakan masuk dengan kata sandi minimal sekali sebelum menggunakan login biometrik.</string>
+    <string name="login_two_factor_title">Verifikasi Dua Faktor (2FA)</string>
+    <string name="login_two_factor_intro">Akun ini dilindungi 2FA. Masukkan kode 6 digit dari aplikasi autentikator atau kode pemulihan Anda.</string>
+    <string name="login_two_factor_code_label">Kode TOTP atau kode pemulihan</string>
+    <string name="login_two_factor_submit">Verifikasi &amp; Masuk</string>
+    <string name="login_two_factor_cancel">Kembali &amp; ganti akun</string>
+    <string name="login_error_missing_totp">Mohon masukkan kode 2FA atau kode pemulihan terlebih dahulu.</string>
 
     <!-- Reset kata sandi via WhatsApp OTP -->
     <string name="forgot_pw_title">Reset Kata Sandi WhatsApp</string>

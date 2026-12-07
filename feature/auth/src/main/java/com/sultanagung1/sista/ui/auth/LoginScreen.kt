@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -85,10 +86,17 @@ fun LoginScreen(
 
     var identifier by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
+    var totpCode by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(uiState.rememberedIdentifier) {
         val remembered = uiState.rememberedIdentifier
         if (!remembered.isNullOrBlank() && identifier.isBlank()) identifier = remembered
+    }
+
+    LaunchedEffect(uiState.requiresTwoFactor) {
+        if (!uiState.requiresTwoFactor) {
+            totpCode = ""
+        }
     }
 
     LaunchedEffect(uiState.isSuccess) {
@@ -101,7 +109,11 @@ fun LoginScreen(
     val submit = {
         focusManager.clearFocus()
         haptics.tapHeavy()
-        viewModel.login(identifier.trim(), password)
+        viewModel.login(
+            identifier = identifier.trim(),
+            pass = password,
+            totpCode = if (uiState.requiresTwoFactor) totpCode.trim() else null,
+        )
     }
 
     // Offered only once this device has a key registered for a remembered
@@ -109,7 +121,7 @@ fun LoginScreen(
     // Keystore signing key, never a stored password.
     val activity = context as? FragmentActivity
     val onBiometric: (() -> Unit)? =
-        if (activity != null && uiState.isBiometricEnabled && !uiState.rememberedUserId.isNullOrBlank()) {
+        if (activity != null && uiState.isBiometricEnabled && !uiState.rememberedUserId.isNullOrBlank() && !uiState.requiresTwoFactor) {
             {
                 focusManager.clearFocus()
                 BiometricVault.authenticate(
@@ -139,6 +151,13 @@ fun LoginScreen(
         onSubmit = submit,
         onBiometric = onBiometric,
         onForgotPassword = onForgotPassword,
+        requiresTwoFactor = uiState.requiresTwoFactor,
+        totpCode = totpCode,
+        onTotpCodeChange = { totpCode = it },
+        onCancelTwoFactor = {
+            totpCode = ""
+            viewModel.cancelTwoFactor()
+        },
     )
 }
 
@@ -156,6 +175,10 @@ fun LoginContent(
     onBiometric: (() -> Unit)?,
     modifier: Modifier = Modifier,
     onForgotPassword: () -> Unit = {},
+    requiresTwoFactor: Boolean = false,
+    totpCode: String = "",
+    onTotpCodeChange: (String) -> Unit = {},
+    onCancelTwoFactor: () -> Unit = {},
 ) {
     ShellTheme {
         Surface(modifier = modifier.fillMaxSize(), color = SistaTheme.colors.background) {
@@ -197,13 +220,23 @@ fun LoginContent(
                         Spacer(Modifier.height(Spacing.lg))
                     }
 
+                    if (requiresTwoFactor) {
+                        InlineBanner(
+                            message = stringResource(R.string.login_two_factor_intro),
+                            tone = StatusTone.Info,
+                            title = stringResource(R.string.login_two_factor_title),
+                            modifier = Modifier.testTag("login_two_factor_banner"),
+                        )
+                        Spacer(Modifier.height(Spacing.lg))
+                    }
+
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
                         SistaTextField(
                             value = identifier,
                             onValueChange = onIdentifierChange,
                             label = stringResource(R.string.login_identifier_label),
                             leadingIcon = Icons.Outlined.Person,
-                            enabled = !loading,
+                            enabled = !loading && !requiresTwoFactor,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                             modifier = Modifier.testTag("login_identifier_input"),
                         )
@@ -213,25 +246,59 @@ fun LoginContent(
                             label = stringResource(R.string.login_password_label),
                             leadingIcon = Icons.Outlined.Lock,
                             isPassword = true,
-                            enabled = !loading,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                            enabled = !loading && !requiresTwoFactor,
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Password,
+                                imeAction = if (requiresTwoFactor) ImeAction.Next else ImeAction.Done,
+                            ),
                             keyboardActions = KeyboardActions(onDone = { onSubmit() }),
                             modifier = Modifier.testTag("login_password_input"),
                         )
+                        if (requiresTwoFactor) {
+                            SistaTextField(
+                                value = totpCode,
+                                onValueChange = onTotpCodeChange,
+                                label = stringResource(R.string.login_two_factor_code_label),
+                                leadingIcon = Icons.Outlined.VerifiedUser,
+                                enabled = !loading,
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Text,
+                                    imeAction = ImeAction.Done,
+                                ),
+                                keyboardActions = KeyboardActions(onDone = { onSubmit() }),
+                                modifier = Modifier.testTag("login_totp_input"),
+                            )
+                        }
                     }
                     Spacer(Modifier.height(Spacing.xl))
 
                     SistaButton(
-                        text = stringResource(R.string.login_submit),
+                        text = stringResource(
+                            if (requiresTwoFactor) R.string.login_two_factor_submit else R.string.login_submit
+                        ),
                         onClick = onSubmit,
                         size = ButtonSize.Large,
                         fullWidth = true,
                         loading = loading,
-                        enabled = identifier.isNotBlank() && password.isNotEmpty(),
+                        enabled = if (requiresTwoFactor) {
+                            totpCode.isNotBlank()
+                        } else {
+                            identifier.isNotBlank() && password.isNotEmpty()
+                        },
                         modifier = Modifier.testTag("login_submit_button"),
                     )
 
-                    if (onBiometric != null) {
+                    if (requiresTwoFactor) {
+                        Spacer(Modifier.height(Spacing.sm))
+                        SistaButton(
+                            text = stringResource(R.string.login_two_factor_cancel),
+                            onClick = onCancelTwoFactor,
+                            variant = ButtonVariant.Text,
+                            fullWidth = true,
+                            enabled = !loading,
+                            modifier = Modifier.testTag("login_two_factor_cancel_button"),
+                        )
+                    } else if (onBiometric != null) {
                         OrDivider()
                         SistaButton(
                             text = stringResource(R.string.login_with_fingerprint),
@@ -245,15 +312,17 @@ fun LoginContent(
                         )
                     }
 
-                    Spacer(Modifier.height(Spacing.xl))
-                    SistaButton(
-                        text = stringResource(R.string.login_forgot_password),
-                        onClick = onForgotPassword,
-                        variant = ButtonVariant.Text,
-                        fullWidth = true,
-                        enabled = !loading,
-                        modifier = Modifier.testTag("login_forgot_password_button"),
-                    )
+                    if (!requiresTwoFactor) {
+                        Spacer(Modifier.height(Spacing.xl))
+                        SistaButton(
+                            text = stringResource(R.string.login_forgot_password),
+                            onClick = onForgotPassword,
+                            variant = ButtonVariant.Text,
+                            fullWidth = true,
+                            enabled = !loading,
+                            modifier = Modifier.testTag("login_forgot_password_button"),
+                        )
+                    }
                 }
             }
         }

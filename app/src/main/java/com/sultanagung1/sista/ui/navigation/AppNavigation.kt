@@ -160,6 +160,20 @@ fun AppNavigation(
         )
     }
 
+    val activeSecurityBlock by com.sultanagung1.sista.core.security.SecurityBlockState.activeBlock.collectAsState()
+    activeSecurityBlock?.let { notice ->
+        SecurityBlockDialog(
+            notice = notice,
+            onRetry = {
+                com.sultanagung1.sista.core.security.SecurityBlockState.clear()
+                capabilitiesViewModel.refresh()
+            },
+            onDismiss = {
+                com.sultanagung1.sista.core.security.SecurityBlockState.clear()
+            },
+        )
+    }
+
     // Real-Time & Offline Sync Services
     val effectiveApiClient = remember(apiClient, context) { apiClient ?: ApiClient(context) }
     val localStore = remember { SulaoneLocalStore.getInstance(context) }
