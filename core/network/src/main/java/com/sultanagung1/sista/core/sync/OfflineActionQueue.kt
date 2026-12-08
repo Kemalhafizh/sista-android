@@ -115,23 +115,27 @@ class OfflineActionQueue(
                         }
                     }
 
-                    if (isSuccess) {
-                        localStore.removeAction(action.id)
-                        successCount++
-                        Log.d(TAG, "Replayed action ${action.id} (${action.actionType}) successfully.")
-                    } else if (statusCode in 400..499) {
-                        // Permanent client/validation rejection: discard to unblock queue
-                        Log.w(TAG, "Action ${action.id} permanently rejected by server with HTTP $statusCode. Discarding.")
-                        localStore.removeAction(action.id)
-                    } else {
-                        // Server error (5xx): Increment retry and BREAK sequential lock
-                        Log.e(TAG, "Server error HTTP $statusCode processing action ${action.id}. Halting queue processing (Sequential Lock).")
-                        localStore.incrementRetry(action.id)
-                        if (action.retryCount >= 5) {
+                    when (OfflineActionReplayPolicy.evaluate(isSuccess, statusCode, action.retryCount)) {
+                        OfflineReplayOutcome.SUCCEEDED_REMOVE -> {
                             localStore.removeAction(action.id)
-                            Log.w(TAG, "Action ${action.id} exceeded max retry threshold (5). Dropping.")
+                            successCount++
+                            Log.d(TAG, "Replayed action ${action.id} (${action.actionType}) successfully.")
                         }
-                        break
+                        OfflineReplayOutcome.PERMANENT_CLIENT_ERROR_REMOVE -> {
+                            // Permanent client/validation rejection: discard to unblock queue
+                            Log.w(TAG, "Action ${action.id} permanently rejected by server with HTTP $statusCode. Discarding.")
+                            localStore.removeAction(action.id)
+                        }
+                        OfflineReplayOutcome.RETRY_AND_HALT -> {
+                            Log.w(TAG, "Recoverable HTTP $statusCode processing action ${action.id}. Halting queue processing (Sequential Lock).")
+                            localStore.incrementRetry(action.id)
+                            break
+                        }
+                        OfflineReplayOutcome.MAX_RETRIES_DROP_AND_HALT -> {
+                            Log.w(TAG, "Action ${action.id} exceeded max retry threshold on HTTP $statusCode. Dropping.")
+                            localStore.removeAction(action.id)
+                            break
+                        }
                     }
                 } catch (e: Exception) {
                     // Network disconnect / socket timeout: Sequential lock halts queue
