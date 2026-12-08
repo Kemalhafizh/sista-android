@@ -2,6 +2,7 @@ package com.sultanagung1.sista.ui.document
 
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
+import android.os.Environment
 import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -18,9 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.*
+import com.sultanagung1.sista.core.network.BuildConfig as NetworkBuildConfig
+import com.sultanagung1.sista.feature.academic.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -28,8 +31,9 @@ import java.io.File
 /**
  * Renders a real PDF (downloaded to app cache, paged via Android's built-in
  * PdfRenderer - no external library needed) instead of a static mockup of one
- * specific student's report card. [fileUrl] must be a real, reachable URL
- * (see Constants.resolveStorageUrl for backend relative-path resolution).
+ * specific student's report card. Remote [fileUrl] values are restricted by
+ * [PdfDocumentUrlPolicy] to HTTPS (or debug loopback), and local file:// URIs
+ * are restricted strictly to app-owned download/cache PDFs.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,47 +49,70 @@ fun PdfViewerScreen(
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isDownloaded by remember { mutableStateOf(false) }
+    val isLocalFile = remember(fileUrl) { fileUrl.trim().startsWith("file://", ignoreCase = true) }
 
     LaunchedEffect(fileUrl) {
         isLoading = true
         errorMessage = null
         if (fileUrl.isBlank()) {
             isLoading = false
-            errorMessage = "Tautan dokumen tidak tersedia."
+            errorMessage = context.getString(R.string.pdf_viewer_missing_url)
             return@LaunchedEffect
         }
         try {
             val bitmaps = withContext(Dispatchers.IO) {
-                val cacheFile = File(context.cacheDir, "preview_${fileUrl.hashCode()}.pdf")
-                if (!cacheFile.exists()) {
-                    java.net.URL(fileUrl).openStream().use { input ->
-                        cacheFile.outputStream().use { output -> input.copyTo(output) }
+                val allowedLocalDirs = listOfNotNull(
+                    context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
+                    context.cacheDir,
+                )
+                val targetFile: File = if (isLocalFile) {
+                    PdfDocumentUrlPolicy.validateLocalDownloadFile(fileUrl, allowedLocalDirs)
+                        ?: throw SecurityException("Blocked disallowed local PDF path")
+                } else {
+                    val allowDebugLoopback = NetworkBuildConfig.DEBUG
+                    PdfDocumentUrlPolicy.validateRemoteUrl(fileUrl, allowDebugLoopback)
+                        ?: throw SecurityException("Blocked disallowed PDF URL scheme")
+                    val cacheFile = File(context.cacheDir, "preview_${fileUrl.hashCode()}.pdf")
+                    if (!cacheFile.exists() || cacheFile.length() == 0L) {
+                        PdfDocumentUrlPolicy.downloadValidatedPdf(
+                            rawUrl = fileUrl,
+                            destinationFile = cacheFile,
+                            allowDebugLoopback = allowDebugLoopback,
+                        )
                     }
+                    cacheFile
                 }
-                val pfd = ParcelFileDescriptor.open(cacheFile, ParcelFileDescriptor.MODE_READ_ONLY)
-                PdfRenderer(pfd).use { renderer ->
-                    (0 until renderer.pageCount).map { index ->
-                        renderer.openPage(index).use { page ->
-                            val bitmap = Bitmap.createBitmap(page.width * 2, page.height * 2, Bitmap.Config.ARGB_8888)
-                            bitmap.eraseColor(android.graphics.Color.WHITE)
-                            page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                            bitmap
+
+                ParcelFileDescriptor.open(targetFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { renderer ->
+                        (0 until renderer.pageCount).map { index ->
+                            renderer.openPage(index).use { page ->
+                                val bitmap = Bitmap.createBitmap(page.width * 2, page.height * 2, Bitmap.Config.ARGB_8888)
+                                bitmap.eraseColor(android.graphics.Color.WHITE)
+                                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                                bitmap
+                            }
                         }
                     }
                 }
             }
             pageBitmaps = bitmaps
             isLoading = false
+        } catch (_: SecurityException) {
+            isLoading = false
+            errorMessage = context.getString(R.string.pdf_viewer_blocked_url)
         } catch (e: Exception) {
             isLoading = false
-            errorMessage = "Gagal memuat dokumen PDF: ${e.localizedMessage ?: "berkas tidak dapat dibuka"}"
+            val reason = e.localizedMessage?.takeIf { it.isNotBlank() }
+                ?: context.getString(R.string.pdf_viewer_unreadable)
+            errorMessage = context.getString(R.string.pdf_viewer_load_failed, reason)
         }
     }
 
     Scaffold(
         topBar = {
             SulaoneTopBar(
-                title = "Penampil Dokumen PDF",
+                title = stringResource(R.string.pdf_viewer_title),
                 subtitle = documentTitle,
                 onNavigateBack = onNavigateBack
             )
@@ -102,22 +129,29 @@ fun PdfViewerScreen(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Button(
-                        onClick = {
-                            isDownloaded = true
-                            onDownloadPdf()
-                        },
-                        enabled = errorMessage == null && !isLoading,
-                        colors = ButtonDefaults.buttonColors(containerColor = if (isDownloaded) Emerald700 else Gold600),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (isDownloaded) Icons.Default.CheckCircle else Icons.Default.Download,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(if (isDownloaded) "Diunduh ke Folder Unduhan" else "Unduh PDF")
+                    if (!isLocalFile) {
+                        Button(
+                            onClick = {
+                                isDownloaded = true
+                                onDownloadPdf()
+                            },
+                            enabled = errorMessage == null && !isLoading,
+                            colors = ButtonDefaults.buttonColors(containerColor = if (isDownloaded) Emerald700 else Gold600),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isDownloaded) Icons.Default.CheckCircle else Icons.Default.Download,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(
+                                    if (isDownloaded) R.string.pdf_viewer_downloaded_btn
+                                    else R.string.pdf_viewer_download_btn
+                                )
+                            )
+                        }
                     }
                 }
             }
@@ -131,7 +165,10 @@ fun PdfViewerScreen(
                 isLoading -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     CircularProgressIndicator(color = Gold400)
                     Spacer(modifier = Modifier.height(12.dp))
-                    Text("Memuat dokumen...", color = androidx.compose.ui.graphics.Color.White)
+                    Text(
+                        text = stringResource(R.string.pdf_viewer_loading),
+                        color = androidx.compose.ui.graphics.Color.White,
+                    )
                 }
 
                 errorMessage != null -> SulaoneErrorBanner(

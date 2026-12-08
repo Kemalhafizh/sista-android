@@ -248,4 +248,14 @@
     <string name="sarpras_status_repairing">Sedang Diperbaiki</string>
     <string name="sarpras_status_resolved">Selesai Diperbaiki</string>
     <string name="sarpras_status_scrapped">Dihapusbukukan</string>
+
+    <!-- Penampil Dokumen PDF -->
+    <string name="pdf_viewer_title">Penampil Dokumen PDF</string>
+    <string name="pdf_viewer_loading">Memuat dokumen…</string>
+    <string name="pdf_viewer_download_btn">Unduh PDF</string>
+    <string name="pdf_viewer_downloaded_btn">Diunduh ke Folder Unduhan</string>
+    <string name="pdf_viewer_missing_url">Tautan dokumen tidak tersedia.</string>
+    <string name="pdf_viewer_blocked_url">Tautan dokumen ditolak karena tidak menggunakan HTTPS yang sah.</string>
+    <string name="pdf_viewer_load_failed">Gagal memuat dokumen PDF: %1$s</string>
+    <string name="pdf_viewer_unreadable">berkas tidak dapat dibuka</string>
 </resources>

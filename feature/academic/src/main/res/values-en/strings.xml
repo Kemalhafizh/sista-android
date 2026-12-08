@@ -248,4 +248,14 @@
     <string name="sarpras_status_repairing">Repairing</string>
     <string name="sarpras_status_resolved">Resolved</string>
     <string name="sarpras_status_scrapped">Scrapped</string>
+
+    <!-- PDF Document Viewer -->
+    <string name="pdf_viewer_title">PDF Document Viewer</string>
+    <string name="pdf_viewer_loading">Loading document…</string>
+    <string name="pdf_viewer_download_btn">Download PDF</string>
+    <string name="pdf_viewer_downloaded_btn">Saved to Downloads</string>
+    <string name="pdf_viewer_missing_url">Document link is not available.</string>
+    <string name="pdf_viewer_blocked_url">Document link was rejected because it does not use a valid HTTPS connection.</string>
+    <string name="pdf_viewer_load_failed">Failed to load PDF document: %1$s</string>
+    <string name="pdf_viewer_unreadable">file could not be opened</string>
 </resources>

@@ -51,7 +51,6 @@ class HardcodedUiTextTest {
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/counseling/CounselingSessionFormScreen.kt" to 7,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/counseling/StudentCounselingScreen.kt" to 12,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/document/DownloadHistoryScreen.kt" to 5,
-        "feature/academic/src/main/java/com/sultanagung1/sista/ui/document/PdfViewerScreen.kt" to 2,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/AdaptiveElearningScaffold.kt" to 2,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/AssignmentSubmitScreen.kt" to 5,
         "feature/academic/src/main/java/com/sultanagung1/sista/ui/elearning/ElearningClassDetailScreen.kt" to 4,

@@ -248,4 +248,14 @@
     <string name="sarpras_status_repairing">قيد الإصلاح</string>
     <string name="sarpras_status_resolved">تم الإصلاح</string>
     <string name="sarpras_status_scrapped">مُستبعد</string>
+
+    <!-- عارض مستندات PDF -->
+    <string name="pdf_viewer_title">عارض مستندات PDF</string>
+    <string name="pdf_viewer_loading">جارٍ تحميل المستند…</string>
+    <string name="pdf_viewer_download_btn">تنزيل PDF</string>
+    <string name="pdf_viewer_downloaded_btn">تم الحفظ في التنزيلات</string>
+    <string name="pdf_viewer_missing_url">رابط المستند غير متوفر.</string>
+    <string name="pdf_viewer_blocked_url">تم رفض رابط المستند لأنه لا يستخدم اتصال HTTPS صالحاً.</string>
+    <string name="pdf_viewer_load_failed">تعذّر تحميل مستند PDF: %1$s</string>
+    <string name="pdf_viewer_unreadable">تعذّر فتح الملف</string>
 </resources>
