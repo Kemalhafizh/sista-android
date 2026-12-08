@@ -35,6 +35,12 @@ import java.io.File
  * [PdfDocumentUrlPolicy] to HTTPS (or debug loopback), and local file:// URIs
  * are restricted strictly to app-owned download/cache PDFs.
  */
+private sealed interface PdfViewerError {
+    data object MissingUrl : PdfViewerError
+    data object BlockedUrl : PdfViewerError
+    data class LoadFailed(val detail: String?) : PdfViewerError
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PdfViewerScreen(
@@ -47,16 +53,16 @@ fun PdfViewerScreen(
     val context = LocalContext.current
     var pageBitmaps by remember { mutableStateOf<List<Bitmap>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var errorState by remember { mutableStateOf<PdfViewerError?>(null) }
     var isDownloaded by remember { mutableStateOf(false) }
     val isLocalFile = remember(fileUrl) { fileUrl.trim().startsWith("file://", ignoreCase = true) }
 
     LaunchedEffect(fileUrl) {
         isLoading = true
-        errorMessage = null
+        errorState = null
         if (fileUrl.isBlank()) {
             isLoading = false
-            errorMessage = context.getString(R.string.pdf_viewer_missing_url)
+            errorState = PdfViewerError.MissingUrl
             return@LaunchedEffect
         }
         try {
@@ -100,12 +106,10 @@ fun PdfViewerScreen(
             isLoading = false
         } catch (_: SecurityException) {
             isLoading = false
-            errorMessage = context.getString(R.string.pdf_viewer_blocked_url)
+            errorState = PdfViewerError.BlockedUrl
         } catch (e: Exception) {
             isLoading = false
-            val reason = e.localizedMessage?.takeIf { it.isNotBlank() }
-                ?: context.getString(R.string.pdf_viewer_unreadable)
-            errorMessage = context.getString(R.string.pdf_viewer_load_failed, reason)
+            errorState = PdfViewerError.LoadFailed(e.localizedMessage)
         }
     }
 
@@ -135,7 +139,7 @@ fun PdfViewerScreen(
                                 isDownloaded = true
                                 onDownloadPdf()
                             },
-                            enabled = errorMessage == null && !isLoading,
+                            enabled = errorState == null && !isLoading,
                             colors = ButtonDefaults.buttonColors(containerColor = if (isDownloaded) Emerald700 else Gold600),
                             shape = RoundedCornerShape(12.dp)
                         ) {
@@ -161,6 +165,7 @@ fun PdfViewerScreen(
             modifier = Modifier.fillMaxSize().padding(paddingValues).background(Slate950),
             contentAlignment = Alignment.Center
         ) {
+            val currentError = errorState
             when {
                 isLoading -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     CircularProgressIndicator(color = Gold400)
@@ -171,10 +176,21 @@ fun PdfViewerScreen(
                     )
                 }
 
-                errorMessage != null -> SulaoneErrorBanner(
-                    message = errorMessage ?: "",
-                    modifier = Modifier.padding(24.dp)
-                )
+                currentError != null -> {
+                    val errorMessage = when (currentError) {
+                        PdfViewerError.MissingUrl -> stringResource(R.string.pdf_viewer_missing_url)
+                        PdfViewerError.BlockedUrl -> stringResource(R.string.pdf_viewer_blocked_url)
+                        is PdfViewerError.LoadFailed -> {
+                            val reason = currentError.detail?.takeIf { it.isNotBlank() }
+                                ?: stringResource(R.string.pdf_viewer_unreadable)
+                            stringResource(R.string.pdf_viewer_load_failed, reason)
+                        }
+                    }
+                    SulaoneErrorBanner(
+                        message = errorMessage,
+                        modifier = Modifier.padding(24.dp)
+                    )
+                }
 
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
