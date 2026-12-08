@@ -179,7 +179,9 @@ fun AppNavigation(
     val localStore = remember { SulaoneLocalStore.getInstance(context) }
     val actionQueue = remember { OfflineActionQueue(localStore, effectiveApiClient) }
     val connectivityObserver = remember { NetworkConnectivityObserver(context) }
-    val syncManager = remember { SyncManager(context, effectiveApiClient, localStore, actionQueue, connectivityObserver) }
+    val syncManager = remember(sessionManager) {
+        SyncManager(context, effectiveApiClient, localStore, actionQueue, connectivityObserver, sessionManager)
+    }
     // Anti-tamper clock: synced on app start and every resume-from-background
     // (onCatchUp hook below), so schedule "sedang berlangsung" status, countdowns, and
     // attendance windows never trust a device clock the user could have changed.

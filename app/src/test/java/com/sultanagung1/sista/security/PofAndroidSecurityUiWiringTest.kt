@@ -144,4 +144,108 @@ class PofAndroidSecurityUiWiringTest {
         assertTrue(dialogSource.contains("SYSTEM_LOCKDOWN"))
         assertTrue(dialogSource.contains("IP_BLOCKED"))
     }
+
+    @Test
+    fun `AppNavigation passes sessionManager to SyncManager in parity with StorageModule`() {
+        val root = resolveRepoRoot()
+        val navSource = File(root, "app/src/main/java/com/sultanagung1/sista/ui/navigation/AppNavigation.kt").readText()
+        assertTrue(
+            "AppNavigation must pass sessionManager to SyncManager so student-only delta endpoints stay role-gated",
+            navSource.contains("SyncManager(context, effectiveApiClient, localStore, actionQueue, connectivityObserver, sessionManager)"),
+        )
+    }
+
+    @Test
+    fun `PdfDocumentUrlPolicy restricts remote schemes, blocks untrusted redirects, and scopes local files to app directories`() {
+        val policy = com.sultanagung1.sista.ui.document.PdfDocumentUrlPolicy
+
+        // 1. Remote URL scheme & host checks
+        assertNotNull(policy.validateRemoteUrl("https://sista.sultanagung1.sch.id/storage/rapor.pdf", allowDebugLoopback = false))
+        assertNull(policy.validateRemoteUrl("http://sista.sultanagung1.sch.id/storage/rapor.pdf", allowDebugLoopback = false))
+        assertNull(policy.validateRemoteUrl("http://sista.sultanagung1.sch.id/storage/rapor.pdf", allowDebugLoopback = true))
+        assertNull(policy.validateRemoteUrl("http://10.0.2.2:8000/storage/rapor.pdf", allowDebugLoopback = false))
+        assertNotNull(policy.validateRemoteUrl("http://10.0.2.2:8000/storage/rapor.pdf", allowDebugLoopback = true))
+        assertNotNull(policy.validateRemoteUrl("http://127.0.0.1:8000/storage/rapor.pdf", allowDebugLoopback = true))
+        assertNull(policy.validateRemoteUrl("file:///etc/passwd", allowDebugLoopback = true))
+        assertNull(policy.validateRemoteUrl("content://com.sultanagung1.sista/secret", allowDebugLoopback = true))
+        assertNull(policy.validateRemoteUrl("jar:https://example.com/a.jar!/b.pdf", allowDebugLoopback = true))
+        assertNull(policy.validateRemoteUrl("https://169.254.169.254/latest/meta-data", allowDebugLoopback = true))
+        assertNull(policy.validateRemoteUrl("https://user:pass@sista.sultanagung1.sch.id/a.pdf", allowDebugLoopback = true))
+
+        // 2. Local app-owned download allowlist & path traversal rejection
+        val tempRoot = Files.createTempDirectory("pdf_policy_test").toFile()
+        try {
+            val downloadsDir = File(tempRoot, "downloads").apply { mkdirs() }
+            val secretDir = File(tempRoot, "shared_prefs").apply { mkdirs() }
+            val validPdf = File(downloadsDir, "rapor_2026.pdf").apply { writeText("%PDF-1.4") }
+            val nonPdf = File(downloadsDir, "notes.txt").apply { writeText("secret") }
+            val secretPdf = File(secretDir, "leak.pdf").apply { writeText("%PDF-1.4") }
+
+            assertEquals(
+                validPdf.canonicalFile,
+                policy.validateLocalDownloadFile(validPdf.toURI().toString(), listOf(downloadsDir)),
+            )
+            assertNull(
+                "Non-PDF file inside downloads dir must be rejected",
+                policy.validateLocalDownloadFile(nonPdf.toURI().toString(), listOf(downloadsDir)),
+            )
+            assertNull(
+                "File outside allowed app directories must be rejected",
+                policy.validateLocalDownloadFile(secretPdf.toURI().toString(), listOf(downloadsDir)),
+            )
+            val traversalUri = "file://${downloadsDir.absolutePath}/../shared_prefs/leak.pdf"
+            assertNull(
+                "Path traversal escaping allowed directory must be rejected",
+                policy.validateLocalDownloadFile(traversalUri, listOf(downloadsDir)),
+            )
+
+            // 3. Live MockWebServer check: allows debug loopback download, blocks redirect downgrade
+            val server = okhttp3.mockwebserver.MockWebServer()
+            server.start()
+            try {
+                val dest = File(tempRoot, "downloaded.pdf")
+                val pdfBytes = "%PDF-1.4\n%%EOF".toByteArray(StandardCharsets.UTF_8)
+                server.enqueue(okhttp3.mockwebserver.MockResponse().setResponseCode(200).setBody(String(pdfBytes)))
+                val loopbackUrl = server.url("/rapor.pdf").toString().replace("localhost", "127.0.0.1")
+
+                // Rejected when allowDebugLoopback = false (release)
+                var blockedRelease = false
+                try {
+                    policy.downloadValidatedPdf(loopbackUrl, dest, allowDebugLoopback = false)
+                } catch (_: SecurityException) {
+                    blockedRelease = true
+                }
+                assertTrue("Cleartext loopback must fail closed on release builds", blockedRelease)
+
+                // Allowed when allowDebugLoopback = true (debug)
+                policy.downloadValidatedPdf(loopbackUrl, dest, allowDebugLoopback = true)
+                assertTrue(dest.exists())
+                assertEquals("%PDF-1.4\n%%EOF", dest.readText())
+
+                // Redirect to untrusted cleartext external host must be blocked
+                server.enqueue(
+                    okhttp3.mockwebserver.MockResponse()
+                        .setResponseCode(302)
+                        .addHeader("Location", "http://evil.example/steal.pdf")
+                )
+                var blockedRedirect = false
+                try {
+                    policy.downloadValidatedPdf(loopbackUrl, dest, allowDebugLoopback = true)
+                } catch (_: SecurityException) {
+                    blockedRedirect = true
+                }
+                assertTrue("Redirect to non-HTTPS external host must be blocked", blockedRedirect)
+            } finally {
+                server.shutdown()
+            }
+        } finally {
+            tempRoot.deleteRecursively()
+        }
+
+        // 4. Static guard: PdfViewerScreen must never call raw URL.openStream()
+        val root = resolveRepoRoot()
+        val viewerSource = File(root, "feature/academic/src/main/java/com/sultanagung1/sista/ui/document/PdfViewerScreen.kt").readText()
+        assertFalse("PdfViewerScreen must not call raw URL.openStream()", viewerSource.contains(".openStream("))
+        assertTrue("PdfViewerScreen must use PdfDocumentUrlPolicy", viewerSource.contains("PdfDocumentUrlPolicy"))
+    }
 }
