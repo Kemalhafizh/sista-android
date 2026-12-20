@@ -46,14 +46,14 @@ Repositori ini dibagi ke dalam modul aplikasi utama, modul inti (`:core:*`), mod
 
 ## Prasyarat Lingkungan Pengembangan
 
-- **JDK:** Java 17 (misalnya OpenJDK 17).
+- **JDK:** Java 21 LTS (misalnya OpenJDK 21 / Zulu 21; target bytecode APK tetap Java 17 demi kompatibilitas `minSdk 26`).
 - **Android SDK:** `compileSdk 37`, `targetSdk 35`, `minSdk 26`.
 - **Gradle:** menggunakan Gradle Wrapper (`./gradlew`) yang disertakan di repositori.
 
-Pastikan variabel lingkungan `JAVA_HOME` dan `ANDROID_HOME` (atau berkas `local.properties` di root proyek) menunjuk ke instalasi JDK 17 dan Android SDK yang valid:
+Pastikan variabel lingkungan `JAVA_HOME` dan `ANDROID_HOME` (atau berkas `local.properties` di root proyek) menunjuk ke instalasi JDK 21 LTS dan Android SDK yang valid:
 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 export ANDROID_HOME=/opt/android-sdk
 ```
 
