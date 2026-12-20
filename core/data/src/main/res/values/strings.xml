@@ -104,4 +104,23 @@
     <string name="approval_rejected_done">Pengajuan ditolak.</string>
     <string name="approval_revised_done">Pengajuan dikembalikan untuk direvisi.</string>
     <string name="emergency_broadcast_failed">Siaran darurat belum terkirim (kode %1$d).</string>
+
+    <!-- Piket harian, guru pengganti (inval), buku piket, dan gate pass gerbang -->
+    <string name="duty_board_load_failed">Papan operasional piket belum bisa dimuat (kode %1$d).</string>
+    <string name="duty_schedule_load_failed">Jadwal guru piket belum bisa dimuat (kode %1$d).</string>
+    <string name="duty_schedule_save_failed">Jadwal guru piket belum tersimpan (kode %1$d).</string>
+    <string name="duty_schedule_delete_failed">Jadwal guru piket belum bisa dihapus (kode %1$d).</string>
+    <string name="substitution_load_failed">Daftar guru pengganti belum bisa dimuat (kode %1$d).</string>
+    <string name="substitution_save_failed">Penugasan guru pengganti belum tersimpan (kode %1$d).</string>
+    <string name="substitution_cancel_failed">Penugasan guru pengganti belum bisa dibatalkan (kode %1$d).</string>
+    <string name="substitution_recap_load_failed">Rekap bulanan guru pengganti belum bisa dimuat (kode %1$d).</string>
+    <string name="duty_log_load_failed">Buku piket harian belum bisa dimuat (kode %1$d).</string>
+    <string name="duty_log_save_failed">Buku piket harian belum tersimpan (kode %1$d).</string>
+    <string name="duty_log_submit_failed">Buku piket harian belum bisa diajukan (kode %1$d).</string>
+    <string name="duty_log_review_failed">Tinjauan buku piket harian belum tersimpan (kode %1$d).</string>
+    <string name="gate_pass_load_failed">Daftar gate pass siswa belum bisa dimuat (kode %1$d).</string>
+    <string name="gate_pass_create_failed">Gate pass siswa belum bisa diterbitkan (kode %1$d).</string>
+    <string name="gate_pass_decision_failed">Keputusan gate pass belum tersimpan (kode %1$d).</string>
+    <string name="gate_pass_verify_failed">Verifikasi QR gate pass gagal (kode %1$d).</string>
+    <string name="gate_tardy_record_failed">Catatan keterlambatan gerbang belum tersimpan (kode %1$d).</string>
 </resources>

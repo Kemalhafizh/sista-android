@@ -104,4 +104,23 @@
     <string name="approval_rejected_done">تم رفض الطلب.</string>
     <string name="approval_revised_done">تمت إعادة الطلب للمراجعة.</string>
     <string name="emergency_broadcast_failed">لم يتم إرسال البث الطارئ (الرمز %1$d).</string>
+
+    <!-- Piket harian, guru pengganti, buku piket, dan gate pass -->
+    <string name="duty_board_load_failed">تعذّر تحميل لوحة المناوبة اليومية (الرمز %1$d).</string>
+    <string name="duty_schedule_load_failed">تعذّر تحميل جدول معلمي المناوبة (الرمز %1$d).</string>
+    <string name="duty_schedule_save_failed">لم يتم حفظ جدول معلم المناوبة (الرمز %1$d).</string>
+    <string name="duty_schedule_delete_failed">تعذّر حذف جدول معلم المناوبة (الرمز %1$d).</string>
+    <string name="substitution_load_failed">تعذّر تحميل قائمة المعلمين البدلاء (الرمز %1$d).</string>
+    <string name="substitution_save_failed">لم يتم حفظ تعيين المعلم البديل (الرمز %1$d).</string>
+    <string name="substitution_cancel_failed">تعذّر إلغاء تعيين المعلم البديل (الرمز %1$d).</string>
+    <string name="substitution_recap_load_failed">تعذّر تحميل الملخص الشهري للحصص البديلة (الرمز %1$d).</string>
+    <string name="duty_log_load_failed">تعذّر تحميل سجل المناوبة اليومي (الرمز %1$d).</string>
+    <string name="duty_log_save_failed">لم يتم حفظ سجل المناوبة اليومي (الرمز %1$d).</string>
+    <string name="duty_log_submit_failed">تعذّر إرسال سجل المناوبة اليومي (الرمز %1$d).</string>
+    <string name="duty_log_review_failed">لم يتم حفظ مراجعة سجل المناوبة (الرمز %1$d).</string>
+    <string name="gate_pass_load_failed">تعذّر تحميل تصاريح خروج الطلاب (الرمز %1$d).</string>
+    <string name="gate_pass_create_failed">تعذّر إصدار تصريح خروج الطالب (الرمز %1$d).</string>
+    <string name="gate_pass_decision_failed">لم يتم حفظ قرار تصريح الخروج (الرمز %1$d).</string>
+    <string name="gate_pass_verify_failed">فشل التحقق من رمز QR لتصريح الخروج (الرمز %1$d).</string>
+    <string name="gate_tardy_record_failed">لم يتم حفظ سجل التأخر الصباحي (الرمز %1$d).</string>
 </resources>
