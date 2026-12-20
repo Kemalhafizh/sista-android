@@ -1,9 +1,11 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
-    id 'kotlin-kapt'
+    alias(libs.plugins.ksp)
     alias(libs.plugins.roborazzi)
 }
 
@@ -31,13 +33,16 @@ android {
             includeAndroidResources = true
         }
     }
-    kotlinOptions {
-        jvmTarget = "17"
-        freeCompilerArgs += [
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
+        freeCompilerArgs.addAll(
             "-opt-in=androidx.compose.animation.ExperimentalSharedTransitionApi",
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
             "-opt-in=androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi"
-        ]
+        )
     }
 }
 
@@ -69,8 +74,7 @@ dependencies {
 
     implementation libs.hilt.android
     implementation libs.androidx.hilt.navigation.compose
-    kapt libs.hilt.compiler
-    kapt libs.kotlin.metadata.jvm
+    ksp libs.hilt.compiler
 
     testImplementation libs.junit
     testImplementation libs.robolectric

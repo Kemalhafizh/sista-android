@@ -1,10 +1,12 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt.android)
-    id 'kotlin-kapt'
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -52,23 +54,20 @@ android {
         compose true
         buildConfig true
     }
-    kotlinOptions {
-        jvmTarget = "17"
-        freeCompilerArgs += [
-            "-opt-in=androidx.compose.animation.ExperimentalSharedTransitionApi",
-            "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
-            "-opt-in=androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi"
-        ]
-    }
 
     testOptions {
         unitTests.returnDefaultValues = true
     }
 }
 
-configurations.all {
-    resolutionStrategy {
-        force "org.jetbrains.kotlin:kotlin-metadata-jvm:2.2.10"
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
+        freeCompilerArgs.addAll(
+            "-opt-in=androidx.compose.animation.ExperimentalSharedTransitionApi",
+            "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+            "-opt-in=androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi"
+        )
     }
 }
 
@@ -137,8 +136,7 @@ dependencies {
     // Dependency Injection (Hilt)
     implementation libs.hilt.android
     implementation libs.androidx.hilt.navigation.compose
-    kapt libs.hilt.compiler
-    kapt libs.kotlin.metadata.jvm
+    ksp libs.hilt.compiler
 
     // Firebase Crashlytics, Performance & Observability
     implementation platform(libs.firebase.bom)
@@ -166,7 +164,7 @@ dependencies {
     androidTestImplementation libs.androidx.espresso.core
     androidTestImplementation libs.androidx.junit
     androidTestImplementation libs.hilt.android.testing
-    kaptAndroidTest libs.hilt.compiler
+    kspAndroidTest libs.hilt.compiler
     debugImplementation libs.androidx.compose.ui.test.manifest
     debugImplementation libs.androidx.compose.ui.tooling
 }
