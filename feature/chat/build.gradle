@@ -33,7 +33,6 @@ android {
     kotlinOptions {
         jvmTarget = "17"
         freeCompilerArgs += [
-            "-Xcontext-receivers",
             "-opt-in=androidx.compose.animation.ExperimentalSharedTransitionApi",
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
             "-opt-in=androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi"

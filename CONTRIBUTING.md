@@ -56,7 +56,7 @@ Setiap perubahan kode harus disertai pengujian yang memadai sebelum diajukan seb
 Jalankan rangkaian verifikasi penuh sebelum mengirim perubahan:
 
 ```bash
-export ANDROID_HOME=/opt/android-sdk JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export ANDROID_HOME=/opt/android-sdk JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 ./gradlew assembleDebug testDebugUnitTest lintDebug
 ./gradlew :feature:<modul>:recordRoborazziDebug
 ```
