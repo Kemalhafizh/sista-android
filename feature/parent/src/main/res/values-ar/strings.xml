@@ -149,4 +149,24 @@
     <string name="pgp_time_out">الخروج: %1$s</string>
     <string name="pgp_time_return">العودة: %1$s</string>
     <string name="pgp_approved_by">معتمد من: %1$s</string>
+    <string name="pmentor_title">إرشاد وشهادة الابن</string>
+    <string name="pmentor_all_children">جميع الأبناء</string>
+    <string name="pmentor_syahadah_section">شهادة التخرج الإسلامية</string>
+    <string name="pmentor_syahadah_passed">مجتاز ومعتمد</string>
+    <string name="pmentor_syahadah_in_progress">قيد التقييم</string>
+    <string name="pmentor_syahadah_remedial">قيد التوجيه / استدراك</string>
+    <string name="pmentor_syahadah_pending_number">الشهادة قيد الإجراء</string>
+    <string name="pmentor_syahadah_metrics">التحفيظ %1$s جزء · القرآن: %2$s · العبادة: %3$s</string>
+    <string name="pmentor_syahadah_qr_cd">رمز التحقق المربع لشهادة الابن</string>
+    <string name="pmentor_mentor_label">المعلم المرشد النشط</string>
+    <string name="pmentor_logs_section">ملاحظات إرشاد المعلم المرشد</string>
+    <string name="pmentor_error_title">تعذر تحميل ملاحظات الإرشاد</string>
+    <string name="pmentor_empty_title">لا توجد ملاحظات إرشاد بعد</string>
+    <string name="pmentor_empty_body">ستظهر هنا ملاحظات الإرشاد غير السرية من المعلم المرشد.</string>
+    <string name="pmentor_domain_akademik">أكاديمي</string>
+    <string name="pmentor_domain_ibadah_busi">العبادة وبوسي</string>
+    <string name="pmentor_domain_karakter_7_kasiat">شخصية 7 كاسيات</string>
+    <string name="pmentor_domain_kesehatan_mental">الصحة النفسية</string>
+    <string name="pmentor_domain_karier_ptn">المسار المهني والجامعي</string>
+    <string name="pmentor_followup_line">المتابعة: %1$s</string>
 </resources>

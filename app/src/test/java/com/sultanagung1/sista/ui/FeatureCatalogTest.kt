@@ -241,4 +241,29 @@ class FeatureCatalogTest {
         assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.gate_passes"), Screen.ParentGatePasses.route))
         assertEquals(Screen.ParentGatePasses.createRoute(), FeatureCatalog.ENTRY["parent.gate_passes"])
     }
+
+    @Test
+    fun `busi, morning charity, syahadah, and guru wali screens respect staff, student, and parent capability gates`() {
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("busi.daily"), Screen.BusiDaily.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.islamic_certification"), Screen.BusiDaily.route))
+        assertEquals(Screen.BusiDaily.route, FeatureCatalog.ENTRY["busi.daily"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("busi.morning_charity"), Screen.MorningCharity.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.islamic_certification"), Screen.MorningCharity.route))
+        assertEquals(Screen.MorningCharity.route, FeatureCatalog.ENTRY["busi.morning_charity"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("student.islamic_certification"), Screen.StudentIslamicCertification.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("busi.daily"), Screen.StudentIslamicCertification.route))
+        assertEquals(Screen.StudentIslamicCertification.route, FeatureCatalog.ENTRY["student.islamic_certification"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("mentor.mentees"), Screen.MentorMentees.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("mentor.mentees"), Screen.MenteeSummary.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("parent.mentoring"), Screen.MentorMentees.route))
+        assertEquals(Screen.MentorMentees.route, FeatureCatalog.ENTRY["mentor.mentees"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.mentoring"), Screen.ParentMentoring.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.children"), Screen.ParentMentoring.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("mentor.mentees"), Screen.ParentMentoring.route))
+        assertEquals(Screen.ParentMentoring.createRoute(), FeatureCatalog.ENTRY["parent.mentoring"])
+    }
 }

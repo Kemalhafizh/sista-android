@@ -109,6 +109,11 @@ object FeatureIcons {
         "piket.gate_pass" to Icons.Outlined.QrCodeScanner,
         "student.gate_passes" to Icons.Outlined.Badge,
         "parent.gate_passes" to Icons.Outlined.Badge,
+        "busi.daily" to Icons.Outlined.SelfImprovement,
+        "busi.morning_charity" to Icons.Outlined.AccountBalanceWallet,
+        "student.islamic_certification" to Icons.Outlined.WorkspacePremium,
+        "mentor.mentees" to Icons.Outlined.Groups,
+        "parent.mentoring" to Icons.Outlined.FamilyRestroom,
         "announcements" to Icons.Outlined.Campaign,
         "notifications" to Icons.Outlined.Notifications,
     )
