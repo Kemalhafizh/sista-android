@@ -504,11 +504,13 @@ private fun BusiDailyRecordCard(record: BusiDailyRecordDto) {
                 StatusPill(text = activityTitle, tone = StatusTone.Brand)
             }
 
-            if (!record.surahName.isNullOrBlank()) {
-                val surahDetail = if (!record.ayahRange.isNullOrBlank()) {
-                    stringResource(R.string.busi_surah_ayah_value, record.surahName, record.ayahRange)
+            val surahName = record.surahName?.takeIf { it.isNotBlank() }
+            if (surahName != null) {
+                val ayahRange = record.ayahRange?.takeIf { it.isNotBlank() }
+                val surahDetail = if (ayahRange != null) {
+                    stringResource(R.string.busi_surah_ayah_value, surahName, ayahRange)
                 } else {
-                    record.surahName
+                    surahName
                 }
                 Text(
                     text = surahDetail,
