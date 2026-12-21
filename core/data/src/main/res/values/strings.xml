@@ -123,4 +123,21 @@
     <string name="gate_pass_decision_failed">Keputusan gate pass belum tersimpan (kode %1$d).</string>
     <string name="gate_pass_verify_failed">Verifikasi QR gate pass gagal (kode %1$d).</string>
     <string name="gate_tardy_record_failed">Catatan keterlambatan gerbang belum tersimpan (kode %1$d).</string>
+
+    <!-- BUSI/BudAI, Sedekah Pagi Kolektif, Syahadah Keislaman, dan Guru Wali / 7 KASIAT -->
+    <string name="busi_daily_load_failed">Catatan harian BUSI belum bisa dimuat (kode %1$d).</string>
+    <string name="busi_daily_save_failed">Catatan harian BUSI belum tersimpan (kode %1$d).</string>
+    <string name="morning_charity_load_failed">Daftar Sedekah Pagi kolektif belum bisa dimuat (kode %1$d).</string>
+    <string name="morning_charity_save_failed">Setoran Sedekah Pagi belum tersimpan (kode %1$d).</string>
+    <string name="morning_charity_recap_load_failed">Rekap Sedekah Pagi belum bisa dimuat (kode %1$d).</string>
+    <string name="morning_charity_verify_failed">Verifikasi Sedekah Pagi belum berhasil (kode %1$d).</string>
+    <string name="syahadah_load_failed">Data Syahadah Keislaman belum bisa dimuat (kode %1$d).</string>
+    <string name="syahadah_save_failed">Penilaian Syahadah Keislaman belum tersimpan (kode %1$d).</string>
+    <string name="syahadah_verify_failed">Verifikasi Syahadah Keislaman gagal (kode %1$d).</string>
+    <string name="mentor_mentees_load_failed">Daftar siswa bimbingan Guru Wali belum bisa dimuat (kode %1$d).</string>
+    <string name="mentor_summary_load_failed">Ringkasan siswa bimbingan belum bisa dimuat (kode %1$d).</string>
+    <string name="mentor_assignments_load_failed">Daftar penugasan Guru Wali belum bisa dimuat (kode %1$d).</string>
+    <string name="mentor_assignment_save_failed">Penugasan Guru Wali belum tersimpan (kode %1$d).</string>
+    <string name="mentor_logs_load_failed">Catatan bimbingan Guru Wali belum bisa dimuat (kode %1$d).</string>
+    <string name="mentor_log_save_failed">Catatan bimbingan Guru Wali belum tersimpan (kode %1$d).</string>
 </resources>
