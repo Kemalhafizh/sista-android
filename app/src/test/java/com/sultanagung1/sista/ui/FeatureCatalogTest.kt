@@ -221,4 +221,24 @@ class FeatureCatalogTest {
         assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.schedule"), Screen.ApprovalInbox.route))
         assertEquals(Screen.ApprovalInbox.route, FeatureCatalog.ENTRY["approvals.inbox"])
     }
+
+    @Test
+    fun `piket board and gate pass screens respect staff, student, and parent capability gates`() {
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("piket.board"), Screen.DutyBoard.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.gate_passes"), Screen.DutyBoard.route))
+        assertEquals(Screen.DutyBoard.route, FeatureCatalog.ENTRY["piket.board"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("piket.gate_pass"), Screen.StaffGatePass.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("parent.gate_passes"), Screen.StaffGatePass.route))
+        assertEquals(Screen.StaffGatePass.route, FeatureCatalog.ENTRY["piket.gate_pass"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("student.gate_passes"), Screen.StudentGatePasses.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("piket.gate_pass"), Screen.StudentGatePasses.route))
+        assertEquals(Screen.StudentGatePasses.route, FeatureCatalog.ENTRY["student.gate_passes"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.gate_passes"), Screen.ParentGatePasses.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.children"), Screen.ParentGatePasses.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.gate_passes"), Screen.ParentGatePasses.route))
+        assertEquals(Screen.ParentGatePasses.createRoute(), FeatureCatalog.ENTRY["parent.gate_passes"])
+    }
 }

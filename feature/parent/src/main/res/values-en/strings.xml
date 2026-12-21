@@ -127,4 +127,26 @@
     <string name="plr_status_revoked">Revoked</string>
 
     <string name="shortcut_p5_report">P5 Project Report</string>
+
+    <!-- Gate Pass & Gerbang Anak -->
+    <string name="pgp_title">Child Gate Passes</string>
+    <string name="pgp_all_children">All Children</string>
+    <string name="pgp_error_title">Failed to load gate pass history</string>
+    <string name="pgp_empty_title">No gate pass records yet</string>
+    <string name="pgp_empty_body">Your child\'s exit passes, medical leave, dispensations, and morning tardies will appear here.</string>
+    <string name="pgp_status_requested">Requested</string>
+    <string name="pgp_status_approved">Approved</string>
+    <string name="pgp_status_checked_out">Checked Out</string>
+    <string name="pgp_status_returned">Returned</string>
+    <string name="pgp_status_closed">Closed</string>
+    <string name="pgp_status_rejected">Rejected</string>
+    <string name="pgp_type_izin_keluar">Exit Pass</string>
+    <string name="pgp_type_dispensasi_lomba">Competition Pass</string>
+    <string name="pgp_type_pulang_sakit_uks">Medical Leave (UKS)</string>
+    <string name="pgp_type_tardy">Morning Tardy</string>
+    <string name="pgp_late_minutes">Late %1$d min</string>
+    <string name="pgp_bk_point_badge">BK Points Logged</string>
+    <string name="pgp_time_out">Out: %1$s</string>
+    <string name="pgp_time_return">Returned: %1$s</string>
+    <string name="pgp_approved_by">Approved by: %1$s</string>
 </resources>

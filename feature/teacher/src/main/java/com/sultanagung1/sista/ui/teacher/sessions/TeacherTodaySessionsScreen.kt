@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -43,6 +44,7 @@ import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaTextField
 import com.sultanagung1.sista.core.ui.component.SistaTopBar
 import com.sultanagung1.sista.core.ui.component.SkeletonList
+import com.sultanagung1.sista.core.ui.component.StatusPill
 import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
@@ -217,6 +219,13 @@ private fun SessionCard(
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SessionStatusPill(status)
+                if (session.substituteTeacherId != null) {
+                    Spacer(Modifier.width(Spacing.xs))
+                    StatusPill(
+                        text = stringResource(R.string.ts_inval_badge),
+                        tone = StatusTone.Warning,
+                    )
+                }
                 Spacer(Modifier.weight(1f))
                 session.jamKe?.let {
                     Text(stringResource(R.string.ts_period, it), style = SistaTheme.typography.labelMedium, color = SistaTheme.colors.onSurfaceVariant)

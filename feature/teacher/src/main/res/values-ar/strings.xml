@@ -443,4 +443,5 @@
     <string name="tlr_status_rejected">مرفوض</string>
     <string name="tlr_status_cancelled">ملغى</string>
     <string name="tlr_status_revoked">ملغى بعد الاعتماد</string>
+    <string name="ts_inval_badge">معلم بديل</string>
 </resources>

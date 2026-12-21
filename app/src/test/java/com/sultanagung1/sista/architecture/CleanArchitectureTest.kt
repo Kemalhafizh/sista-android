@@ -81,7 +81,11 @@ class CleanArchitectureTest {
         com.sultanagung1.sista.ui.profile.ProfileChangeRequestsViewModel::class.java,
         com.sultanagung1.sista.ui.academic.P5ReportViewModel::class.java,
         com.sultanagung1.sista.ui.sarpras.AssetDamageReportViewModel::class.java,
-        com.sultanagung1.sista.ui.admin.ApprovalInboxViewModel::class.java
+        com.sultanagung1.sista.ui.admin.ApprovalInboxViewModel::class.java,
+        com.sultanagung1.sista.ui.piket.DutyBoardViewModel::class.java,
+        com.sultanagung1.sista.ui.piket.StaffGatePassViewModel::class.java,
+        com.sultanagung1.sista.ui.piket.StudentGatePassViewModel::class.java,
+        com.sultanagung1.sista.ui.parent.ParentGatePassViewModel::class.java
     )
     /**
      * Every `@HiltViewModel class` in the main source sets of all modules. The

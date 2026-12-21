@@ -229,6 +229,15 @@ sealed class Screen(val route: String, val title: String = "") {
             if (!assetUuid.isNullOrBlank()) "asset_damage_report?assetUuid=$assetUuid" else "asset_damage_report"
     }
     object ApprovalInbox : Screen("approval_inbox", "Kotak Masuk Persetujuan")
+
+    // Operasional Piket Harian, Guru Inval & Gate Pass QR
+    object DutyBoard : Screen("piket_board", "Papan Piket & Inval")
+    object StaffGatePass : Screen("piket_gate_pass", "Gate Pass & Gerbang")
+    object StudentGatePasses : Screen("student_gate_passes", "Gate Pass Saya")
+    object ParentGatePasses : Screen("parent_gate_passes?studentUuid={studentUuid}", "Gate Pass Anak") {
+        fun createRoute(studentUuid: String? = null) =
+            if (!studentUuid.isNullOrBlank()) "parent_gate_passes?studentUuid=$studentUuid" else "parent_gate_passes"
+    }
 }
 
 

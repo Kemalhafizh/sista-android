@@ -128,6 +128,12 @@ object FeatureCatalog {
         put(Screen.ApprovalInbox, "approvals.inbox", "admin.dashboard")
         put(Screen.AdminSessionManagement, "admin.class_sessions")
         put(Screen.AdminAttendanceOverride, "admin.class_sessions")
+
+        // Operasional Piket & Gate Pass QR
+        put(Screen.DutyBoard, "piket.board")
+        put(Screen.StaffGatePass, "piket.gate_pass")
+        put(Screen.StudentGatePasses, "student.gate_passes")
+        put(Screen.ParentGatePasses, "parent.gate_passes", "parent.children")
     }
 
     /**
@@ -182,6 +188,10 @@ object FeatureCatalog {
         "approvals.inbox" to Screen.ApprovalInbox.route,
         "admin.dashboard" to Screen.AdminDashboard.route,
         "admin.class_sessions" to Screen.AdminSessionManagement.route,
+        "piket.board" to Screen.DutyBoard.route,
+        "piket.gate_pass" to Screen.StaffGatePass.route,
+        "student.gate_passes" to Screen.StudentGatePasses.route,
+        "parent.gate_passes" to Screen.ParentGatePasses.createRoute(),
         "announcements" to Screen.AnnouncementFeed.route,
         "notifications" to Screen.NotificationCenter.route,
     )

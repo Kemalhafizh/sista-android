@@ -443,4 +443,5 @@
     <string name="tlr_status_rejected">Rejected</string>
     <string name="tlr_status_cancelled">Cancelled</string>
     <string name="tlr_status_revoked">Revoked</string>
+    <string name="ts_inval_badge">Substitute / Inval</string>
 </resources>

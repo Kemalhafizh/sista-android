@@ -24,6 +24,12 @@ import com.sultanagung1.sista.ui.elearning.ElearningClassDetailScreen
 import com.sultanagung1.sista.ui.elearning.ElearningClassListScreen
 import com.sultanagung1.sista.ui.elearning.ElearningViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
+import com.sultanagung1.sista.ui.piket.DutyBoardScreen
+import com.sultanagung1.sista.ui.piket.DutyBoardViewModel
+import com.sultanagung1.sista.ui.piket.StaffGatePassScreen
+import com.sultanagung1.sista.ui.piket.StaffGatePassViewModel
+import com.sultanagung1.sista.ui.piket.StudentGatePassScreen
+import com.sultanagung1.sista.ui.piket.StudentGatePassViewModel
 import com.sultanagung1.sista.ui.sarpras.AssetDamageReportScreen
 import com.sultanagung1.sista.ui.sarpras.AssetDamageReportViewModel
 
@@ -187,6 +193,31 @@ fun NavGraphBuilder.academicNavGraph(
     guardedComposable(Screen.ClassAnalytics.route) {
         val viewModel: ClassAnalyticsViewModel = hiltViewModel()
         ClassAnalyticsScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.DutyBoard.route) {
+        val viewModel: DutyBoardViewModel = hiltViewModel()
+        DutyBoardScreen(
+            viewModel = viewModel,
+            onOpenGatePass = { navController.navigate(Screen.StaffGatePass.route) },
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.StaffGatePass.route) {
+        val viewModel: StaffGatePassViewModel = hiltViewModel()
+        StaffGatePassScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.StudentGatePasses.route) {
+        val viewModel: StudentGatePassViewModel = hiltViewModel()
+        StudentGatePassScreen(
             viewModel = viewModel,
             onNavigateBack = { navController.popBackStack() }
         )

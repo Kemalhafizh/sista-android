@@ -443,4 +443,5 @@
     <string name="tlr_status_rejected">Ditolak</string>
     <string name="tlr_status_cancelled">Dibatalkan</string>
     <string name="tlr_status_revoked">Dicabut</string>
+    <string name="ts_inval_badge">Inval / Pengganti</string>
 </resources>
