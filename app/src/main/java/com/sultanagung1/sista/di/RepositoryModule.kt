@@ -250,4 +250,11 @@ object RepositoryModule {
         assetDamageReportApi: AssetDamageReportApiService,
         messages: FallbackMessages
     ): AssetDamageReportRepository = AssetDamageReportRepository(assetDamageReportApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideDutyAndGatePassRepository(
+        dutyAndGatePassApi: DutyAndGatePassApiService,
+        messages: FallbackMessages
+    ): DutyAndGatePassRepository = DutyAndGatePassRepository(dutyAndGatePassApi, messages)
 }

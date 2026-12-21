@@ -267,4 +267,9 @@ object NetworkModule {
     @Singleton
     fun provideAssetDamageReportApiService(retrofit: Retrofit): AssetDamageReportApiService =
         retrofit.create(AssetDamageReportApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideDutyAndGatePassApiService(retrofit: Retrofit): DutyAndGatePassApiService =
+        retrofit.create(DutyAndGatePassApiService::class.java)
 }
