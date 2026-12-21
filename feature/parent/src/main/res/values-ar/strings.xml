@@ -127,4 +127,26 @@
     <string name="plr_status_revoked">ملغى بعد الاعتماد</string>
 
     <string name="shortcut_p5_report">تقرير مشاريع P5</string>
+
+    <!-- Gate Pass & Gerbang Anak -->
+    <string name="pgp_title">تصاريح خروج الأبناء</string>
+    <string name="pgp_all_children">جميع الأبناء</string>
+    <string name="pgp_error_title">تعذّر تحميل سجل تصاريح الخروج</string>
+    <string name="pgp_empty_title">لا توجد سجلات بوابة بعد</string>
+    <string name="pgp_empty_body">ستظهر هنا تصاريح خروج أبنائك والانصراف المرضي وسجلات التأخر الصباحي.</string>
+    <string name="pgp_status_requested">بانتظار الموافقة</string>
+    <string name="pgp_status_approved">معتمد</string>
+    <string name="pgp_status_checked_out">خارج المدرسة</string>
+    <string name="pgp_status_returned">عاد للمدرسة</string>
+    <string name="pgp_status_closed">مغلق</string>
+    <string name="pgp_status_rejected">مرفوض</string>
+    <string name="pgp_type_izin_keluar">إذن خروج</string>
+    <string name="pgp_type_dispensasi_lomba">إذن مسابقة</string>
+    <string name="pgp_type_pulang_sakit_uks">انصراف مرضي</string>
+    <string name="pgp_type_tardy">تأخر صباحي</string>
+    <string name="pgp_late_minutes">تأخر %1$d دقيقة</string>
+    <string name="pgp_bk_point_badge">تم تسجيل نقاط الانضباط</string>
+    <string name="pgp_time_out">الخروج: %1$s</string>
+    <string name="pgp_time_return">العودة: %1$s</string>
+    <string name="pgp_approved_by">معتمد من: %1$s</string>
 </resources>

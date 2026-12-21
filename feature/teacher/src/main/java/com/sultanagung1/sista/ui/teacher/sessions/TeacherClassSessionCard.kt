@@ -20,6 +20,7 @@ import com.sultanagung1.sista.core.ui.component.CardVariant
 import com.sultanagung1.sista.core.ui.component.IconBadge
 import com.sultanagung1.sista.core.ui.component.SistaButton
 import com.sultanagung1.sista.core.ui.component.SistaCard
+import com.sultanagung1.sista.core.ui.component.StatusPill
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
@@ -32,7 +33,7 @@ import androidx.compose.ui.res.stringResource
 import com.sultanagung1.sista.feature.teacher.R
 
 /**
- * the teacher home's class-session call to action —
+ * the teacher home's class-session call to action:
  * "Kembali ke kelas" while one is running, "Mulai kelas" when one can start,
  * otherwise when the next one opens. Hidden when there is nothing to do.
  */
@@ -58,6 +59,10 @@ fun TeacherClassSessionCard(
                     val s = action.session
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         SessionStatusPill(ClassSessionStatus.ACTIVE)
+                        if (s.substituteTeacherId != null) {
+                            Spacer(Modifier.width(Spacing.xs))
+                            StatusPill(stringResource(R.string.ts_inval_badge), StatusTone.Warning)
+                        }
                         Spacer(Modifier.width(Spacing.sm))
                         Text(title(s), style = SistaTheme.typography.titleMedium)
                     }
@@ -75,7 +80,15 @@ fun TeacherClassSessionCard(
                         IconBadge(Icons.Outlined.PlayArrow, tone = StatusTone.Brand)
                         Spacer(Modifier.width(Spacing.md))
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.tc_time_to_teach), style = SistaTheme.typography.labelMedium, color = SistaTheme.colors.onSurfaceVariant)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                            ) {
+                                Text(stringResource(R.string.tc_time_to_teach), style = SistaTheme.typography.labelMedium, color = SistaTheme.colors.onSurfaceVariant)
+                                if (s.substituteTeacherId != null) {
+                                    StatusPill(stringResource(R.string.ts_inval_badge), StatusTone.Warning)
+                                }
+                            }
                             Text(title(s), style = SistaTheme.typography.titleMedium)
                             Text(ClassSessionRules.timeRange(s.scheduledStart, s.scheduledEnd), style = SistaTheme.typography.bodySmall.tabular(), color = SistaTheme.colors.onSurfaceVariant)
                         }
@@ -86,6 +99,9 @@ fun TeacherClassSessionCard(
                     IconBadge(Icons.Outlined.Schedule, tone = StatusTone.Info)
                     Spacer(Modifier.width(Spacing.md))
                     Column(Modifier.weight(1f)) {
+                        if (action.session.substituteTeacherId != null) {
+                            StatusPill(stringResource(R.string.ts_inval_badge), StatusTone.Warning)
+                        }
                         Text(stringResource(R.string.tc_next, title(action.session)), style = SistaTheme.typography.titleSmall)
                         Text(stringResource(R.string.ts_opens_at, action.opensAt), style = SistaTheme.typography.bodySmall.tabular(), color = SistaTheme.colors.onSurfaceVariant)
                     }

@@ -105,6 +105,10 @@ object FeatureIcons {
         "admin.approvals" to Icons.Outlined.VerifiedUser,
         "admin.broadcast" to Icons.Outlined.Campaign,
         "admin.class_sessions" to Icons.Outlined.CoPresent,
+        "piket.board" to Icons.Outlined.Assignment,
+        "piket.gate_pass" to Icons.Outlined.QrCodeScanner,
+        "student.gate_passes" to Icons.Outlined.Badge,
+        "parent.gate_passes" to Icons.Outlined.Badge,
         "announcements" to Icons.Outlined.Campaign,
         "notifications" to Icons.Outlined.Notifications,
     )

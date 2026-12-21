@@ -127,4 +127,26 @@
     <string name="plr_status_revoked">Dicabut</string>
 
     <string name="shortcut_p5_report">Rapor Projek P5</string>
+
+    <!-- Gate Pass & Gerbang Anak -->
+    <string name="pgp_title">Gate Pass &amp; Gerbang Anak</string>
+    <string name="pgp_all_children">Semua Anak</string>
+    <string name="pgp_error_title">Gagal memuat riwayat gate pass</string>
+    <string name="pgp_empty_title">Belum ada riwayat gerbang</string>
+    <string name="pgp_empty_body">Izin keluar, pulang sakit UKS, dispensasi, dan keterlambatan pagi anak Anda akan tampil di sini.</string>
+    <string name="pgp_status_requested">Menunggu</string>
+    <string name="pgp_status_approved">Disetujui</string>
+    <string name="pgp_status_checked_out">Sedang Di Luar</string>
+    <string name="pgp_status_returned">Sudah Kembali</string>
+    <string name="pgp_status_closed">Selesai</string>
+    <string name="pgp_status_rejected">Ditolak</string>
+    <string name="pgp_type_izin_keluar">Izin Keluar</string>
+    <string name="pgp_type_dispensasi_lomba">Dispensasi Lomba</string>
+    <string name="pgp_type_pulang_sakit_uks">Pulang Sakit UKS</string>
+    <string name="pgp_type_tardy">Terlambat Pagi</string>
+    <string name="pgp_late_minutes">Terlambat %1$d menit</string>
+    <string name="pgp_bk_point_badge">Poin BK Tercatat</string>
+    <string name="pgp_time_out">Keluar: %1$s</string>
+    <string name="pgp_time_return">Kembali: %1$s</string>
+    <string name="pgp_approved_by">Disetujui oleh: %1$s</string>
 </resources>
