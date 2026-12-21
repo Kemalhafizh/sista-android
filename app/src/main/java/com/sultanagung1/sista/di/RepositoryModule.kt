@@ -257,4 +257,11 @@ object RepositoryModule {
         dutyAndGatePassApi: DutyAndGatePassApiService,
         messages: FallbackMessages
     ): DutyAndGatePassRepository = DutyAndGatePassRepository(dutyAndGatePassApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideBusiAndMentorRepository(
+        busiAndMentorApi: BusiAndMentorApiService,
+        messages: FallbackMessages
+    ): BusiAndMentorRepository = BusiAndMentorRepository(busiAndMentorApi, messages)
 }

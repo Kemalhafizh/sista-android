@@ -272,4 +272,9 @@ object NetworkModule {
     @Singleton
     fun provideDutyAndGatePassApiService(retrofit: Retrofit): DutyAndGatePassApiService =
         retrofit.create(DutyAndGatePassApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideBusiAndMentorApiService(retrofit: Retrofit): BusiAndMentorApiService =
+        retrofit.create(BusiAndMentorApiService::class.java)
 }

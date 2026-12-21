@@ -123,4 +123,21 @@
     <string name="gate_pass_decision_failed">لم يتم حفظ قرار تصريح الخروج (الرمز %1$d).</string>
     <string name="gate_pass_verify_failed">فشل التحقق من رمز QR لتصريح الخروج (الرمز %1$d).</string>
     <string name="gate_tardy_record_failed">لم يتم حفظ سجل التأخر الصباحي (الرمز %1$d).</string>
+
+    <!-- BUSI, Sedekah Pagi, Syahadah, dan Guru Wali -->
+    <string name="busi_daily_load_failed">تعذّر تحميل سجلات الثقافة الإسلامية اليومية (الرمز %1$d).</string>
+    <string name="busi_daily_save_failed">لم يتم حفظ سجل الثقافة الإسلامية اليومي (الرمز %1$d).</string>
+    <string name="morning_charity_load_failed">تعذّر تحميل سجلات صدقة الصباح الجماعية (الرمز %1$d).</string>
+    <string name="morning_charity_save_failed">لم يتم حفظ سجل صدقة الصباح (الرمز %1$d).</string>
+    <string name="morning_charity_recap_load_failed">تعذّر تحميل ملخص صدقة الصباح (الرمز %1$d).</string>
+    <string name="morning_charity_verify_failed">فشل التحقق من صدقة الصباح (الرمز %1$d).</string>
+    <string name="syahadah_load_failed">تعذّر تحميل بيانات شهادة التخرج الإسلامية (الرمز %1$d).</string>
+    <string name="syahadah_save_failed">لم يتم حفظ تقييم شهادة التخرج الإسلامية (الرمز %1$d).</string>
+    <string name="syahadah_verify_failed">فشل التحقق من شهادة التخرج الإسلامية (الرمز %1$d).</string>
+    <string name="mentor_mentees_load_failed">تعذّر تحميل قائمة الطلاب تحت الإشراف (الرمز %1$d).</string>
+    <string name="mentor_summary_load_failed">تعذّر تحميل ملخص الطالب (الرمز %1$d).</string>
+    <string name="mentor_assignments_load_failed">تعذّر تحميل تعيينات المعلم المرشد (الرمز %1$d).</string>
+    <string name="mentor_assignment_save_failed">لم يتم حفظ تعيين المعلم المرشد (الرمز %1$d).</string>
+    <string name="mentor_logs_load_failed">تعذّر تحميل سجلات الإرشاد والتوجيه (الرمز %1$d).</string>
+    <string name="mentor_log_save_failed">لم يتم حفظ سجل الإرشاد والتوجيه (الرمز %1$d).</string>
 </resources>

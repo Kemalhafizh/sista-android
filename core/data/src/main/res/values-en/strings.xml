@@ -123,4 +123,21 @@
     <string name="gate_pass_decision_failed">Couldn\'t save the gate pass decision (code %1$d).</string>
     <string name="gate_pass_verify_failed">Gate pass QR verification failed (code %1$d).</string>
     <string name="gate_tardy_record_failed">Couldn\'t record morning tardiness (code %1$d).</string>
+
+    <!-- BUSI daily culture, collective morning charity, Syahadah, and Mentor Teacher -->
+    <string name="busi_daily_load_failed">Couldn\'t load daily BUSI records (code %1$d).</string>
+    <string name="busi_daily_save_failed">Couldn\'t save the daily BUSI record (code %1$d).</string>
+    <string name="morning_charity_load_failed">Couldn\'t load collective morning charity collections (code %1$d).</string>
+    <string name="morning_charity_save_failed">Couldn\'t submit the morning charity collection (code %1$d).</string>
+    <string name="morning_charity_recap_load_failed">Couldn\'t load the morning charity recap (code %1$d).</string>
+    <string name="morning_charity_verify_failed">Morning charity verification failed (code %1$d).</string>
+    <string name="syahadah_load_failed">Couldn\'t load Islamic graduation certificates (code %1$d).</string>
+    <string name="syahadah_save_failed">Couldn\'t save the Islamic certification assessment (code %1$d).</string>
+    <string name="syahadah_verify_failed">Islamic certification verification failed (code %1$d).</string>
+    <string name="mentor_mentees_load_failed">Couldn\'t load assigned mentees (code %1$d).</string>
+    <string name="mentor_summary_load_failed">Couldn\'t load the mentee summary (code %1$d).</string>
+    <string name="mentor_assignments_load_failed">Couldn\'t load mentor teacher assignments (code %1$d).</string>
+    <string name="mentor_assignment_save_failed">Couldn\'t save the mentor teacher assignment (code %1$d).</string>
+    <string name="mentor_logs_load_failed">Couldn\'t load mentoring logs (code %1$d).</string>
+    <string name="mentor_log_save_failed">Couldn\'t save the mentoring log (code %1$d).</string>
 </resources>
