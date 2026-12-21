@@ -657,7 +657,7 @@ private fun DailyDutyLogSection(
                     color = SistaTheme.colors.onSurfaceVariant,
                 )
             }
-            log?.reviewerName?.let { reviewer ->
+            log?.reviewedByName?.let { reviewer ->
                 Text(
                     text = stringResource(R.string.piket_log_reviewer_meta, reviewer),
                     style = SistaTheme.typography.bodySmall,
