@@ -57,6 +57,7 @@ class RetrofitUrlNormalizationTest {
         AssetDamageReportApiService::class.java,
         DutyAndGatePassApiService::class.java,
         BusiAndMentorApiService::class.java,
+        SnbpAndUniversityPlanApiService::class.java,
     )
 
     /** Every `interface …ApiService` declared under data/api, from the source files. */

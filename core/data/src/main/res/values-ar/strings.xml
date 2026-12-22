@@ -140,4 +140,13 @@
     <string name="mentor_assignment_save_failed">لم يتم حفظ تعيين المعلم المرشد (الرمز %1$d).</string>
     <string name="mentor_logs_load_failed">تعذّر تحميل سجلات الإرشاد والتوجيه (الرمز %1$d).</string>
     <string name="mentor_log_save_failed">لم يتم حفظ سجل الإرشاد والتوجيه (الرمز %1$d).</string>
+
+    <!-- تصنيف SNBP وخطط القبول الجامعي -->
+    <string name="snbp_board_load_failed">تعذّر تحميل بيانات أهلية SNBP (الرمز %1$d).</string>
+    <string name="snbp_generate_failed">تعذّر احتساب تصنيف الطلاب المؤهلين لـ SNBP (الرمز %1$d).</string>
+    <string name="snbp_workflow_failed">فشل اعتماد أو نشر قائمة SNBP (الرمز %1$d).</string>
+    <string name="snbp_opt_out_failed">تعذّر تسجيل الانسحاب من مسار SNBP (الرمز %1$d).</string>
+    <string name="snbp_pdss_sync_failed">لم يتم حفظ حالة مزامنة PDSS (الرمز %1$d).</string>
+    <string name="university_plan_load_failed">تعذّر تحميل خطط الدراسة الجامعية (الرمز %1$d).</string>
+    <string name="university_plan_save_failed">لم يتم حفظ خطة الدراسة الجامعية (الرمز %1$d).</string>
 </resources>

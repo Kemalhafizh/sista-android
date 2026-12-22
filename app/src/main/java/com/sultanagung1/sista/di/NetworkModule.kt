@@ -277,4 +277,9 @@ object NetworkModule {
     @Singleton
     fun provideBusiAndMentorApiService(retrofit: Retrofit): BusiAndMentorApiService =
         retrofit.create(BusiAndMentorApiService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideSnbpAndUniversityPlanApiService(retrofit: Retrofit): SnbpAndUniversityPlanApiService =
+        retrofit.create(SnbpAndUniversityPlanApiService::class.java)
 }
