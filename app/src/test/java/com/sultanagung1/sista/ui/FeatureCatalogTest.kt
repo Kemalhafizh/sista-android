@@ -266,4 +266,25 @@ class FeatureCatalogTest {
         assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("mentor.mentees"), Screen.ParentMentoring.route))
         assertEquals(Screen.ParentMentoring.createRoute(), FeatureCatalog.ENTRY["parent.mentoring"])
     }
+
+    @Test
+    fun `snbp board, student snbp, university plan, and parent snbp screens respect capability gates`() {
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("snbp.board"), Screen.SnbpBoard.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.snbp"), Screen.SnbpBoard.route))
+        assertEquals(Screen.SnbpBoard.route, FeatureCatalog.ENTRY["snbp.board"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("student.snbp"), Screen.StudentSnbp.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("snbp.board"), Screen.StudentSnbp.route))
+        assertEquals(Screen.StudentSnbp.route, FeatureCatalog.ENTRY["student.snbp"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("student.university_plan"), Screen.StudentUniversityPlan.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("student.snbp"), Screen.StudentUniversityPlan.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("parent.snbp"), Screen.StudentUniversityPlan.route))
+        assertEquals(Screen.StudentUniversityPlan.route, FeatureCatalog.ENTRY["student.university_plan"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.snbp"), Screen.ParentSnbp.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.children"), Screen.ParentSnbp.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.snbp"), Screen.ParentSnbp.route))
+        assertEquals(Screen.ParentSnbp.createRoute(), FeatureCatalog.ENTRY["parent.snbp"])
+    }
 }

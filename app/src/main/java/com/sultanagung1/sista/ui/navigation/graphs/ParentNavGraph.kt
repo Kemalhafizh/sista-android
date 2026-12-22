@@ -100,4 +100,15 @@ fun NavGraphBuilder.parentNavGraph(
             onNavigateBack = { navController.popBackStack() }
         )
     }
+
+    guardedComposable(
+        route = Screen.ParentSnbp.route,
+        arguments = listOf(navArgument("studentUuid") { type = NavType.StringType; nullable = true; defaultValue = null })
+    ) {
+        val viewModel: ParentSnbpViewModel = hiltViewModel()
+        ParentSnbpScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
 }
