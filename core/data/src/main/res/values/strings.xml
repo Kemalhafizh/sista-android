@@ -140,4 +140,13 @@
     <string name="mentor_assignment_save_failed">Penugasan Guru Wali belum tersimpan (kode %1$d).</string>
     <string name="mentor_logs_load_failed">Catatan bimbingan Guru Wali belum bisa dimuat (kode %1$d).</string>
     <string name="mentor_log_save_failed">Catatan bimbingan Guru Wali belum tersimpan (kode %1$d).</string>
+
+    <!-- Pemeringkatan Eligible SNBP 40%, PDSS, dan Pemetaan PTN Kelas XII -->
+    <string name="snbp_board_load_failed">Data pemeringkatan SNBP belum bisa dimuat (kode %1$d).</string>
+    <string name="snbp_generate_failed">Pemeringkatan siswa eligible SNBP gagal dihitung (kode %1$d).</string>
+    <string name="snbp_workflow_failed">Proses pengesahan atau pengumuman SNBP gagal (kode %1$d).</string>
+    <string name="snbp_opt_out_failed">Pengunduran diri (opt-out) SNBP gagal dicatat (kode %1$d).</string>
+    <string name="snbp_pdss_sync_failed">Status sinkronisasi PDSS belum tersimpan (kode %1$d).</string>
+    <string name="university_plan_load_failed">Data pemetaan studi lanjut PTN belum bisa dimuat (kode %1$d).</string>
+    <string name="university_plan_save_failed">Rencana studi lanjut PTN belum tersimpan (kode %1$d).</string>
 </resources>

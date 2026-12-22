@@ -140,4 +140,13 @@
     <string name="mentor_assignment_save_failed">Couldn\'t save the mentor teacher assignment (code %1$d).</string>
     <string name="mentor_logs_load_failed">Couldn\'t load mentoring logs (code %1$d).</string>
     <string name="mentor_log_save_failed">Couldn\'t save the mentoring log (code %1$d).</string>
+
+    <!-- Grade XII SNBP eligibility ranking, PDSS, and university plans -->
+    <string name="snbp_board_load_failed">Couldn\'t load SNBP eligibility data (code %1$d).</string>
+    <string name="snbp_generate_failed">Couldn\'t calculate SNBP eligibility rankings (code %1$d).</string>
+    <string name="snbp_workflow_failed">Couldn\'t update SNBP approval or publication status (code %1$d).</string>
+    <string name="snbp_opt_out_failed">Couldn\'t record the SNBP opt-out (code %1$d).</string>
+    <string name="snbp_pdss_sync_failed">Couldn\'t record PDSS sync status (code %1$d).</string>
+    <string name="university_plan_load_failed">Couldn\'t load university pathway plans (code %1$d).</string>
+    <string name="university_plan_save_failed">Couldn\'t save the university pathway plan (code %1$d).</string>
 </resources>

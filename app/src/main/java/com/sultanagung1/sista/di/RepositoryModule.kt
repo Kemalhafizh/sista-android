@@ -264,4 +264,11 @@ object RepositoryModule {
         busiAndMentorApi: BusiAndMentorApiService,
         messages: FallbackMessages
     ): BusiAndMentorRepository = BusiAndMentorRepository(busiAndMentorApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideSnbpAndUniversityPlanRepository(
+        snbpApi: SnbpAndUniversityPlanApiService,
+        messages: FallbackMessages
+    ): SnbpAndUniversityPlanRepository = SnbpAndUniversityPlanRepository(snbpApi, messages)
 }
