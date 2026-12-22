@@ -238,6 +238,19 @@ sealed class Screen(val route: String, val title: String = "") {
         fun createRoute(studentUuid: String? = null) =
             if (!studentUuid.isNullOrBlank()) "parent_gate_passes?studentUuid=$studentUuid" else "parent_gate_passes"
     }
+
+    // Program Khas SULAONE (BUSI, Sedekah Pagi, Syahadah) & Guru Wali 7 KASIAT
+    object BusiDaily : Screen("busi_daily", "BUSI & Syahadah")
+    object MorningCharity : Screen("busi_morning_charity", "Sedekah Pagi Kolektif")
+    object StudentIslamicCertification : Screen("student_islamic_certification", "Syahadah & Guru Wali")
+    object MentorMentees : Screen("mentor_mentees", "Guru Wali & 7 KASIAT")
+    object MenteeSummary : Screen("mentor_mentee_summary/{studentKey}", "Ringkasan 360° Bimbingan") {
+        fun createRoute(studentKey: String) = "mentor_mentee_summary/$studentKey"
+    }
+    object ParentMentoring : Screen("parent_mentoring?studentUuid={studentUuid}", "Bimbingan & Syahadah Anak") {
+        fun createRoute(studentUuid: String? = null) =
+            if (!studentUuid.isNullOrBlank()) "parent_mentoring?studentUuid=$studentUuid" else "parent_mentoring"
+    }
 }
 
 

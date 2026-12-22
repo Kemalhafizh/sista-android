@@ -134,6 +134,14 @@ object FeatureCatalog {
         put(Screen.StaffGatePass, "piket.gate_pass")
         put(Screen.StudentGatePasses, "student.gate_passes")
         put(Screen.ParentGatePasses, "parent.gate_passes", "parent.children")
+
+        // Program Khas SULAONE & Guru Wali 7 KASIAT
+        put(Screen.BusiDaily, "busi.daily")
+        put(Screen.MorningCharity, "busi.morning_charity")
+        put(Screen.StudentIslamicCertification, "student.islamic_certification")
+        put(Screen.MentorMentees, "mentor.mentees")
+        put(Screen.MenteeSummary, "mentor.mentees")
+        put(Screen.ParentMentoring, "parent.mentoring", "parent.children")
     }
 
     /**
@@ -192,6 +200,11 @@ object FeatureCatalog {
         "piket.gate_pass" to Screen.StaffGatePass.route,
         "student.gate_passes" to Screen.StudentGatePasses.route,
         "parent.gate_passes" to Screen.ParentGatePasses.createRoute(),
+        "busi.daily" to Screen.BusiDaily.route,
+        "busi.morning_charity" to Screen.MorningCharity.route,
+        "student.islamic_certification" to Screen.StudentIslamicCertification.route,
+        "mentor.mentees" to Screen.MentorMentees.route,
+        "parent.mentoring" to Screen.ParentMentoring.createRoute(),
         "announcements" to Screen.AnnouncementFeed.route,
         "notifications" to Screen.NotificationCenter.route,
     )

@@ -149,4 +149,24 @@
     <string name="pgp_time_out">Out: %1$s</string>
     <string name="pgp_time_return">Returned: %1$s</string>
     <string name="pgp_approved_by">Approved by: %1$s</string>
+    <string name="pmentor_title">Child Mentoring &amp; Syahadah</string>
+    <string name="pmentor_all_children">All Children</string>
+    <string name="pmentor_syahadah_section">Islamic Graduation Syahadah</string>
+    <string name="pmentor_syahadah_passed">Passed &amp; Verified</string>
+    <string name="pmentor_syahadah_in_progress">In Progress</string>
+    <string name="pmentor_syahadah_remedial">Coaching / Remedial</string>
+    <string name="pmentor_syahadah_pending_number">Syahadah In Progress</string>
+    <string name="pmentor_syahadah_metrics">Tahfidz %1$s Juz · BTAQ: %2$s · Worship: %3$s</string>
+    <string name="pmentor_syahadah_qr_cd">Child Syahadah Verification QR Code</string>
+    <string name="pmentor_mentor_label">Active Mentor Teacher</string>
+    <string name="pmentor_logs_section">Mentor Teacher Guidance Notes</string>
+    <string name="pmentor_error_title">Failed to load mentoring notes</string>
+    <string name="pmentor_empty_title">No mentoring notes yet</string>
+    <string name="pmentor_empty_body">Non-confidential mentoring notes from the mentor teacher will appear here.</string>
+    <string name="pmentor_domain_akademik">Academic</string>
+    <string name="pmentor_domain_ibadah_busi">Worship &amp; BUSI</string>
+    <string name="pmentor_domain_karakter_7_kasiat">7 KASIAT Character</string>
+    <string name="pmentor_domain_kesehatan_mental">Mental Health</string>
+    <string name="pmentor_domain_karier_ptn">Career &amp; University</string>
+    <string name="pmentor_followup_line">Follow-Up: %1$s</string>
 </resources>

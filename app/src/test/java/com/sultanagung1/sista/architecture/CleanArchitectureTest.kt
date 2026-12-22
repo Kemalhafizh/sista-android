@@ -85,7 +85,13 @@ class CleanArchitectureTest {
         com.sultanagung1.sista.ui.piket.DutyBoardViewModel::class.java,
         com.sultanagung1.sista.ui.piket.StaffGatePassViewModel::class.java,
         com.sultanagung1.sista.ui.piket.StudentGatePassViewModel::class.java,
-        com.sultanagung1.sista.ui.parent.ParentGatePassViewModel::class.java
+        com.sultanagung1.sista.ui.parent.ParentGatePassViewModel::class.java,
+        com.sultanagung1.sista.ui.busi.BusiDailyViewModel::class.java,
+        com.sultanagung1.sista.ui.busi.MorningCharityViewModel::class.java,
+        com.sultanagung1.sista.ui.busi.StudentCertificationAndMentoringViewModel::class.java,
+        com.sultanagung1.sista.ui.mentor.MentorMenteesViewModel::class.java,
+        com.sultanagung1.sista.ui.mentor.MenteeSummaryViewModel::class.java,
+        com.sultanagung1.sista.ui.parent.ParentMentoringViewModel::class.java
     )
     /**
      * Every `@HiltViewModel class` in the main source sets of all modules. The

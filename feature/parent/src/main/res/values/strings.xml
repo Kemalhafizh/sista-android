@@ -149,4 +149,24 @@
     <string name="pgp_time_out">Keluar: %1$s</string>
     <string name="pgp_time_return">Kembali: %1$s</string>
     <string name="pgp_approved_by">Disetujui oleh: %1$s</string>
+    <string name="pmentor_title">Bimbingan &amp; Syahadah Anak</string>
+    <string name="pmentor_all_children">Semua Anak</string>
+    <string name="pmentor_syahadah_section">Syahadah Kelulusan Keislaman</string>
+    <string name="pmentor_syahadah_passed">Lulus &amp; Disahkan</string>
+    <string name="pmentor_syahadah_in_progress">Dalam Penilaian</string>
+    <string name="pmentor_syahadah_remedial">Pembinaan / Remedial</string>
+    <string name="pmentor_syahadah_pending_number">Syahadah Dalam Proses</string>
+    <string name="pmentor_syahadah_metrics">Tahfidz %1$s Juz · BTAQ: %2$s · Ibadah: %3$s</string>
+    <string name="pmentor_syahadah_qr_cd">Kode QR Verifikasi Syahadah Anak</string>
+    <string name="pmentor_mentor_label">Guru Wali Aktif</string>
+    <string name="pmentor_logs_section">Catatan Bimbingan Guru Wali</string>
+    <string name="pmentor_error_title">Gagal memuat catatan bimbingan</string>
+    <string name="pmentor_empty_title">Belum ada catatan bimbingan</string>
+    <string name="pmentor_empty_body">Catatan bimbingan non-konfidensial dari Guru Wali akan tampil di sini.</string>
+    <string name="pmentor_domain_akademik">Akademik</string>
+    <string name="pmentor_domain_ibadah_busi">Ibadah &amp; BUSI</string>
+    <string name="pmentor_domain_karakter_7_kasiat">Karakter 7 KASIAT</string>
+    <string name="pmentor_domain_kesehatan_mental">Kesehatan Mental</string>
+    <string name="pmentor_domain_karier_ptn">Karier &amp; PTN</string>
+    <string name="pmentor_followup_line">Tindak Lanjut: %1$s</string>
 </resources>

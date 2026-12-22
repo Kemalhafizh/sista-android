@@ -23,6 +23,16 @@ import com.sultanagung1.sista.ui.elearning.AssignmentSubmitScreen
 import com.sultanagung1.sista.ui.elearning.ElearningClassDetailScreen
 import com.sultanagung1.sista.ui.elearning.ElearningClassListScreen
 import com.sultanagung1.sista.ui.elearning.ElearningViewModel
+import com.sultanagung1.sista.ui.busi.BusiDailyScreen
+import com.sultanagung1.sista.ui.busi.BusiDailyViewModel
+import com.sultanagung1.sista.ui.busi.MorningCharityScreen
+import com.sultanagung1.sista.ui.busi.MorningCharityViewModel
+import com.sultanagung1.sista.ui.busi.StudentCertificationAndMentoringScreen
+import com.sultanagung1.sista.ui.busi.StudentCertificationAndMentoringViewModel
+import com.sultanagung1.sista.ui.mentor.MenteeSummaryScreen
+import com.sultanagung1.sista.ui.mentor.MenteeSummaryViewModel
+import com.sultanagung1.sista.ui.mentor.MentorMenteesScreen
+import com.sultanagung1.sista.ui.mentor.MentorMenteesViewModel
 import com.sultanagung1.sista.ui.navigation.Screen
 import com.sultanagung1.sista.ui.piket.DutyBoardScreen
 import com.sultanagung1.sista.ui.piket.DutyBoardViewModel
@@ -218,6 +228,52 @@ fun NavGraphBuilder.academicNavGraph(
     guardedComposable(Screen.StudentGatePasses.route) {
         val viewModel: StudentGatePassViewModel = hiltViewModel()
         StudentGatePassScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.BusiDaily.route) {
+        val viewModel: BusiDailyViewModel = hiltViewModel()
+        BusiDailyScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.MorningCharity.route) {
+        val viewModel: MorningCharityViewModel = hiltViewModel()
+        MorningCharityScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.StudentIslamicCertification.route) {
+        val viewModel: StudentCertificationAndMentoringViewModel = hiltViewModel()
+        StudentCertificationAndMentoringScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.MentorMentees.route) {
+        val viewModel: MentorMenteesViewModel = hiltViewModel()
+        MentorMenteesScreen(
+            viewModel = viewModel,
+            onOpenMenteeSummary = { studentKey ->
+                navController.navigate(Screen.MenteeSummary.createRoute(studentKey))
+            },
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(
+        route = Screen.MenteeSummary.route,
+        arguments = listOf(navArgument("studentKey") { type = NavType.StringType })
+    ) {
+        val viewModel: MenteeSummaryViewModel = hiltViewModel()
+        MenteeSummaryScreen(
             viewModel = viewModel,
             onNavigateBack = { navController.popBackStack() }
         )
