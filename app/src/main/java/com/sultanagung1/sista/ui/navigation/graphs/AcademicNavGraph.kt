@@ -42,6 +42,12 @@ import com.sultanagung1.sista.ui.piket.StudentGatePassScreen
 import com.sultanagung1.sista.ui.piket.StudentGatePassViewModel
 import com.sultanagung1.sista.ui.sarpras.AssetDamageReportScreen
 import com.sultanagung1.sista.ui.sarpras.AssetDamageReportViewModel
+import com.sultanagung1.sista.ui.snbp.SnbpBoardScreen
+import com.sultanagung1.sista.ui.snbp.SnbpBoardViewModel
+import com.sultanagung1.sista.ui.snbp.StudentSnbpScreen
+import com.sultanagung1.sista.ui.snbp.StudentSnbpViewModel
+import com.sultanagung1.sista.ui.snbp.StudentUniversityPlanScreen
+import com.sultanagung1.sista.ui.snbp.StudentUniversityPlanViewModel
 
 /**
  * Sub-Navigation Graph untuk Modul Akademik, LMS, Kalender & Analitik.
@@ -274,6 +280,31 @@ fun NavGraphBuilder.academicNavGraph(
     ) {
         val viewModel: MenteeSummaryViewModel = hiltViewModel()
         MenteeSummaryScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.SnbpBoard.route) {
+        val viewModel: SnbpBoardViewModel = hiltViewModel()
+        SnbpBoardScreen(
+            viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.StudentSnbp.route) {
+        val viewModel: StudentSnbpViewModel = hiltViewModel()
+        StudentSnbpScreen(
+            viewModel = viewModel,
+            onOpenUniversityPlan = { navController.navigate(Screen.StudentUniversityPlan.route) },
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.StudentUniversityPlan.route) {
+        val viewModel: StudentUniversityPlanViewModel = hiltViewModel()
+        StudentUniversityPlanScreen(
             viewModel = viewModel,
             onNavigateBack = { navController.popBackStack() }
         )

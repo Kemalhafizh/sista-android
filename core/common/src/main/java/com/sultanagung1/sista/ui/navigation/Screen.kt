@@ -251,6 +251,15 @@ sealed class Screen(val route: String, val title: String = "") {
         fun createRoute(studentUuid: String? = null) =
             if (!studentUuid.isNullOrBlank()) "parent_mentoring?studentUuid=$studentUuid" else "parent_mentoring"
     }
+
+    // Pemeringkatan Eligible SNBP 40% / PDSS & Pemetaan PTN Kelas XII
+    object SnbpBoard : Screen("snbp_board", "SNBP & Pemetaan PTN")
+    object StudentSnbp : Screen("student_snbp", "Status Eligibilitas SNBP")
+    object StudentUniversityPlan : Screen("student_university_plan", "Rencana Studi PTN")
+    object ParentSnbp : Screen("parent_snbp?studentUuid={studentUuid}", "Status SNBP & Rencana Studi Anak") {
+        fun createRoute(studentUuid: String? = null) =
+            if (!studentUuid.isNullOrBlank()) "parent_snbp?studentUuid=$studentUuid" else "parent_snbp"
+    }
 }
 
 

@@ -142,6 +142,12 @@ object FeatureCatalog {
         put(Screen.MentorMentees, "mentor.mentees")
         put(Screen.MenteeSummary, "mentor.mentees")
         put(Screen.ParentMentoring, "parent.mentoring", "parent.children")
+
+        // Pemeringkatan Eligible SNBP / PDSS & Pemetaan PTN Kelas XII
+        put(Screen.SnbpBoard, "snbp.board")
+        put(Screen.StudentSnbp, "student.snbp")
+        put(Screen.StudentUniversityPlan, "student.university_plan", "student.snbp")
+        put(Screen.ParentSnbp, "parent.snbp", "parent.children")
     }
 
     /**
@@ -205,6 +211,10 @@ object FeatureCatalog {
         "student.islamic_certification" to Screen.StudentIslamicCertification.route,
         "mentor.mentees" to Screen.MentorMentees.route,
         "parent.mentoring" to Screen.ParentMentoring.createRoute(),
+        "snbp.board" to Screen.SnbpBoard.route,
+        "student.snbp" to Screen.StudentSnbp.route,
+        "student.university_plan" to Screen.StudentUniversityPlan.route,
+        "parent.snbp" to Screen.ParentSnbp.createRoute(),
         "announcements" to Screen.AnnouncementFeed.route,
         "notifications" to Screen.NotificationCenter.route,
     )

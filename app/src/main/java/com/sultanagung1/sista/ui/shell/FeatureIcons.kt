@@ -114,6 +114,10 @@ object FeatureIcons {
         "student.islamic_certification" to Icons.Outlined.WorkspacePremium,
         "mentor.mentees" to Icons.Outlined.Groups,
         "parent.mentoring" to Icons.Outlined.FamilyRestroom,
+        "snbp.board" to Icons.Outlined.WorkspacePremium,
+        "student.snbp" to Icons.Outlined.VerifiedUser,
+        "student.university_plan" to Icons.Outlined.School,
+        "parent.snbp" to Icons.Outlined.School,
         "announcements" to Icons.Outlined.Campaign,
         "notifications" to Icons.Outlined.Notifications,
     )
