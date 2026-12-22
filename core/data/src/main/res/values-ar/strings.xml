@@ -149,4 +149,15 @@
     <string name="snbp_pdss_sync_failed">لم يتم حفظ حالة مزامنة PDSS (الرمز %1$d).</string>
     <string name="university_plan_load_failed">تعذّر تحميل خطط الدراسة الجامعية (الرمز %1$d).</string>
     <string name="university_plan_save_failed">لم يتم حفظ خطة الدراسة الجامعية (الرمز %1$d).</string>
+
+    <!-- ما بعد التخرج: شهادة التخرج، سجل وتسليم الدبلوم، براءة الذمة، وتصديق الخريجين -->
+    <string name="graduation_doc_board_load_failed">تعذّر تحميل وثائق التخرج وسجل الدبلوم (الرمز %1$d).</string>
+    <string name="graduation_doc_sync_failed">تعذّرت مزامنة وثائق التخرج من قرار التخرج المعتمد (الرمز %1$d).</string>
+    <string name="graduation_doc_skl_issue_failed">تعذّر إصدار شهادة التخرج المؤقتة (الرمز %1$d).</string>
+    <string name="graduation_doc_clearance_failed">تعذّر تحديث حالة براءة الذمة للمكتبة والمرافق (الرمز %1$d).</string>
+    <string name="graduation_doc_ijazah_save_failed">لم يتم حفظ الرقم التسلسلي للدبلوم أو حالة البصمة (الرمز %1$d).</string>
+    <string name="graduation_doc_handover_failed">تعذّر تسجيل محضر تسليم الدبلوم (الرمز %1$d).</string>
+    <string name="graduation_doc_legalization_load_failed">تعذّر تحميل طلبات تصديق الخريجين (الرمز %1$d).</string>
+    <string name="graduation_doc_legalization_save_failed">تعذّر إرسال أو تحديث طلب التصديق (الرمز %1$d).</string>
+    <string name="graduation_doc_verify_failed">فشل التحقق من رمز QR لشهادة التخرج (الرمز %1$d).</string>
 </resources>

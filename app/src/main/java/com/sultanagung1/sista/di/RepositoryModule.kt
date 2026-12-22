@@ -271,4 +271,11 @@ object RepositoryModule {
         snbpApi: SnbpAndUniversityPlanApiService,
         messages: FallbackMessages
     ): SnbpAndUniversityPlanRepository = SnbpAndUniversityPlanRepository(snbpApi, messages)
+
+    @Provides
+    @Singleton
+    fun provideGraduationDocumentRepository(
+        graduationDocumentApi: GraduationDocumentApiService,
+        messages: FallbackMessages
+    ): GraduationDocumentRepository = GraduationDocumentRepository(graduationDocumentApi, messages)
 }

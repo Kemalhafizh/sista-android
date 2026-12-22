@@ -58,6 +58,7 @@ class RetrofitUrlNormalizationTest {
         DutyAndGatePassApiService::class.java,
         BusiAndMentorApiService::class.java,
         SnbpAndUniversityPlanApiService::class.java,
+        GraduationDocumentApiService::class.java,
     )
 
     /** Every `interface …ApiService` declared under data/api, from the source files. */

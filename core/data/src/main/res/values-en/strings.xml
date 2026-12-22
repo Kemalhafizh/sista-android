@@ -149,4 +149,15 @@
     <string name="snbp_pdss_sync_failed">Couldn\'t record PDSS sync status (code %1$d).</string>
     <string name="university_plan_load_failed">Couldn\'t load university pathway plans (code %1$d).</string>
     <string name="university_plan_save_failed">Couldn\'t save the university pathway plan (code %1$d).</string>
+
+    <!-- Post-graduation office: SKL QR, diploma register & handover, clearance, and alumni legalization -->
+    <string name="graduation_doc_board_load_failed">Couldn\'t load graduation documents and diploma register (code %1$d).</string>
+    <string name="graduation_doc_sync_failed">Couldn\'t sync graduation documents from the approved decree (code %1$d).</string>
+    <string name="graduation_doc_skl_issue_failed">Couldn\'t issue the graduation letter (SKL) (code %1$d).</string>
+    <string name="graduation_doc_clearance_failed">Couldn\'t refresh library and facility clearance status (code %1$d).</string>
+    <string name="graduation_doc_ijazah_save_failed">Couldn\'t save diploma serial or thumbprint status (code %1$d).</string>
+    <string name="graduation_doc_handover_failed">Couldn\'t record the diploma handover receipt (code %1$d).</string>
+    <string name="graduation_doc_legalization_load_failed">Couldn\'t load alumni legalization requests (code %1$d).</string>
+    <string name="graduation_doc_legalization_save_failed">Couldn\'t submit or update the legalization request (code %1$d).</string>
+    <string name="graduation_doc_verify_failed">Couldn\'t verify the SKL QR code (code %1$d).</string>
 </resources>
