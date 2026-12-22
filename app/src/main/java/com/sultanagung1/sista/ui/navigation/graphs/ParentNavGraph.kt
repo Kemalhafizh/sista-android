@@ -111,4 +111,19 @@ fun NavGraphBuilder.parentNavGraph(
             onNavigateBack = { navController.popBackStack() }
         )
     }
+
+    guardedComposable(
+        route = Screen.ParentGraduationDocuments.route,
+        arguments = listOf(navArgument("studentUuid") { type = NavType.StringType; nullable = true; defaultValue = null })
+    ) {
+        val viewModel: ParentGraduationDocumentsViewModel = hiltViewModel()
+        ParentGraduationDocumentsScreen(
+            viewModel = viewModel,
+            onOpenPdf = { fileUrl, title ->
+                val resolvedUrl = com.sultanagung1.sista.core.util.Constants.resolveStorageUrl(fileUrl)
+                navController.navigate(Screen.PdfViewer.createRoute(resolvedUrl, title, 0L))
+            },
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
 }
