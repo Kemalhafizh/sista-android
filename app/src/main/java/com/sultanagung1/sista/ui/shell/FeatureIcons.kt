@@ -118,6 +118,9 @@ object FeatureIcons {
         "student.snbp" to Icons.Outlined.VerifiedUser,
         "student.university_plan" to Icons.Outlined.School,
         "parent.snbp" to Icons.Outlined.School,
+        "graduation_documents.board" to Icons.Outlined.WorkspacePremium,
+        "graduation_documents.my" to Icons.Outlined.School,
+        "parent.graduation_documents" to Icons.Outlined.WorkspacePremium,
         "announcements" to Icons.Outlined.Campaign,
         "notifications" to Icons.Outlined.Notifications,
     )

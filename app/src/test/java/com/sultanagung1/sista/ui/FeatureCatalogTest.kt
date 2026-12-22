@@ -287,4 +287,20 @@ class FeatureCatalogTest {
         assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("student.snbp"), Screen.ParentSnbp.route))
         assertEquals(Screen.ParentSnbp.createRoute(), FeatureCatalog.ENTRY["parent.snbp"])
     }
+
+    @Test
+    fun `graduation documents board, student or alumni portal, and parent portal respect capability gates`() {
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("graduation_documents.board"), Screen.GraduationDocumentsBoard.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("graduation_documents.my"), Screen.GraduationDocumentsBoard.route))
+        assertEquals(Screen.GraduationDocumentsBoard.route, FeatureCatalog.ENTRY["graduation_documents.board"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("graduation_documents.my"), Screen.MyGraduationDocuments.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("graduation_documents.board"), Screen.MyGraduationDocuments.route))
+        assertEquals(Screen.MyGraduationDocuments.route, FeatureCatalog.ENTRY["graduation_documents.my"])
+
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.graduation_documents"), Screen.ParentGraduationDocuments.route))
+        assertEquals(GateDecision.OPEN, FeatureCatalog.decide(ready("parent.children"), Screen.ParentGraduationDocuments.route))
+        assertEquals(GateDecision.LOCKED, FeatureCatalog.decide(ready("graduation_documents.my"), Screen.ParentGraduationDocuments.route))
+        assertEquals(Screen.ParentGraduationDocuments.createRoute(), FeatureCatalog.ENTRY["parent.graduation_documents"])
+    }
 }

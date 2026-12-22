@@ -95,7 +95,10 @@ class CleanArchitectureTest {
         com.sultanagung1.sista.ui.snbp.SnbpBoardViewModel::class.java,
         com.sultanagung1.sista.ui.snbp.StudentSnbpViewModel::class.java,
         com.sultanagung1.sista.ui.snbp.StudentUniversityPlanViewModel::class.java,
-        com.sultanagung1.sista.ui.parent.ParentSnbpViewModel::class.java
+        com.sultanagung1.sista.ui.parent.ParentSnbpViewModel::class.java,
+        com.sultanagung1.sista.ui.graduation.GraduationDocumentsBoardViewModel::class.java,
+        com.sultanagung1.sista.ui.graduation.MyGraduationDocumentsViewModel::class.java,
+        com.sultanagung1.sista.ui.parent.ParentGraduationDocumentsViewModel::class.java
     )
     /**
      * Every `@HiltViewModel class` in the main source sets of all modules. The

@@ -148,6 +148,11 @@ object FeatureCatalog {
         put(Screen.StudentSnbp, "student.snbp")
         put(Screen.StudentUniversityPlan, "student.university_plan", "student.snbp")
         put(Screen.ParentSnbp, "parent.snbp", "parent.children")
+
+        // Pasca-Kelulusan TU SMA (SKL ber-QR, Ijazah, Kliring & Legalisir Alumni)
+        put(Screen.GraduationDocumentsBoard, "graduation_documents.board")
+        put(Screen.MyGraduationDocuments, "graduation_documents.my")
+        put(Screen.ParentGraduationDocuments, "parent.graduation_documents", "parent.children")
     }
 
     /**
@@ -215,6 +220,9 @@ object FeatureCatalog {
         "student.snbp" to Screen.StudentSnbp.route,
         "student.university_plan" to Screen.StudentUniversityPlan.route,
         "parent.snbp" to Screen.ParentSnbp.createRoute(),
+        "graduation_documents.board" to Screen.GraduationDocumentsBoard.route,
+        "graduation_documents.my" to Screen.MyGraduationDocuments.route,
+        "parent.graduation_documents" to Screen.ParentGraduationDocuments.createRoute(),
         "announcements" to Screen.AnnouncementFeed.route,
         "notifications" to Screen.NotificationCenter.route,
     )

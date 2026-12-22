@@ -48,6 +48,10 @@ import com.sultanagung1.sista.ui.snbp.StudentSnbpScreen
 import com.sultanagung1.sista.ui.snbp.StudentSnbpViewModel
 import com.sultanagung1.sista.ui.snbp.StudentUniversityPlanScreen
 import com.sultanagung1.sista.ui.snbp.StudentUniversityPlanViewModel
+import com.sultanagung1.sista.ui.graduation.GraduationDocumentsBoardScreen
+import com.sultanagung1.sista.ui.graduation.GraduationDocumentsBoardViewModel
+import com.sultanagung1.sista.ui.graduation.MyGraduationDocumentsScreen
+import com.sultanagung1.sista.ui.graduation.MyGraduationDocumentsViewModel
 
 /**
  * Sub-Navigation Graph untuk Modul Akademik, LMS, Kalender & Analitik.
@@ -306,6 +310,30 @@ fun NavGraphBuilder.academicNavGraph(
         val viewModel: StudentUniversityPlanViewModel = hiltViewModel()
         StudentUniversityPlanScreen(
             viewModel = viewModel,
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.GraduationDocumentsBoard.route) {
+        val viewModel: GraduationDocumentsBoardViewModel = hiltViewModel()
+        GraduationDocumentsBoardScreen(
+            viewModel = viewModel,
+            onOpenPdf = { fileUrl, title ->
+                val resolvedUrl = com.sultanagung1.sista.core.util.Constants.resolveStorageUrl(fileUrl)
+                navController.navigate(Screen.PdfViewer.createRoute(resolvedUrl, title, 0L))
+            },
+            onNavigateBack = { navController.popBackStack() }
+        )
+    }
+
+    guardedComposable(Screen.MyGraduationDocuments.route) {
+        val viewModel: MyGraduationDocumentsViewModel = hiltViewModel()
+        MyGraduationDocumentsScreen(
+            viewModel = viewModel,
+            onOpenPdf = { fileUrl, title ->
+                val resolvedUrl = com.sultanagung1.sista.core.util.Constants.resolveStorageUrl(fileUrl)
+                navController.navigate(Screen.PdfViewer.createRoute(resolvedUrl, title, 0L))
+            },
             onNavigateBack = { navController.popBackStack() }
         )
     }

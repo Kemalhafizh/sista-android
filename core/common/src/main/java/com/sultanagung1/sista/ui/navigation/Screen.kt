@@ -260,6 +260,15 @@ sealed class Screen(val route: String, val title: String = "") {
         fun createRoute(studentUuid: String? = null) =
             if (!studentUuid.isNullOrBlank()) "parent_snbp?studentUuid=$studentUuid" else "parent_snbp"
     }
+
+    // Pasca-Kelulusan TU SMA (SKL ber-QR, Ijazah, Kliring & Legalisir Alumni)
+    object GraduationDocumentsBoard : Screen("graduation_documents_board", "SKL, Ijazah & Legalisir")
+    object MyGraduationDocuments : Screen("my_graduation_documents", "Dokumen Kelulusan Saya")
+    object ParentGraduationDocuments : Screen("parent_graduation_documents?studentUuid={studentUuid}", "Dokumen Kelulusan Anak") {
+        fun createRoute(studentUuid: String? = null) =
+            if (!studentUuid.isNullOrBlank()) "parent_graduation_documents?studentUuid=$studentUuid" else "parent_graduation_documents"
+    }
 }
+
 
 
