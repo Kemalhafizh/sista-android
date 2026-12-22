@@ -223,6 +223,7 @@ class HiltDependencyInjectionTest {
         assertTrue("NetworkModule harus menyediakan DutyAndGatePassApiService", returnTypes.contains("DutyAndGatePassApiService"))
         assertTrue("NetworkModule harus menyediakan BusiAndMentorApiService", returnTypes.contains("BusiAndMentorApiService"))
         assertTrue("NetworkModule harus menyediakan SnbpAndUniversityPlanApiService", returnTypes.contains("SnbpAndUniversityPlanApiService"))
+        assertTrue("NetworkModule harus menyediakan GraduationDocumentApiService", returnTypes.contains("GraduationDocumentApiService"))
     }
 
     @Test
@@ -258,5 +259,6 @@ class HiltDependencyInjectionTest {
         assertTrue("RepositoryModule harus menyediakan DutyAndGatePassRepository", returnTypes.contains("DutyAndGatePassRepository"))
         assertTrue("RepositoryModule harus menyediakan BusiAndMentorRepository", returnTypes.contains("BusiAndMentorRepository"))
         assertTrue("RepositoryModule harus menyediakan SnbpAndUniversityPlanRepository", returnTypes.contains("SnbpAndUniversityPlanRepository"))
+        assertTrue("RepositoryModule harus menyediakan GraduationDocumentRepository", returnTypes.contains("GraduationDocumentRepository"))
     }
 }

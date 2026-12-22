@@ -149,4 +149,15 @@
     <string name="snbp_pdss_sync_failed">Status sinkronisasi PDSS belum tersimpan (kode %1$d).</string>
     <string name="university_plan_load_failed">Data pemetaan studi lanjut PTN belum bisa dimuat (kode %1$d).</string>
     <string name="university_plan_save_failed">Rencana studi lanjut PTN belum tersimpan (kode %1$d).</string>
+
+    <!-- Pasca-kelulusan TU: SKL ber-QR, register & serah terima Ijazah, kliring, dan legalisir alumni -->
+    <string name="graduation_doc_board_load_failed">Data dokumen kelulusan dan Ijazah belum bisa dimuat (kode %1$d).</string>
+    <string name="graduation_doc_sync_failed">Sinkronisasi dokumen kelulusan dari SK kelulusan gagal (kode %1$d).</string>
+    <string name="graduation_doc_skl_issue_failed">Surat Keterangan Lulus (SKL) belum bisa diterbitkan (kode %1$d).</string>
+    <string name="graduation_doc_clearance_failed">Status kliring perpustakaan dan sarpras belum bisa diperbarui (kode %1$d).</string>
+    <string name="graduation_doc_ijazah_save_failed">Data seri blanko atau cap tiga jari Ijazah belum tersimpan (kode %1$d).</string>
+    <string name="graduation_doc_handover_failed">Berita acara serah terima Ijazah gagal dicatat (kode %1$d).</string>
+    <string name="graduation_doc_legalization_load_failed">Antrean legalisir alumni belum bisa dimuat (kode %1$d).</string>
+    <string name="graduation_doc_legalization_save_failed">Permohonan atau pembaruan legalisir gagal diproses (kode %1$d).</string>
+    <string name="graduation_doc_verify_failed">Verifikasi QR Surat Keterangan Lulus gagal (kode %1$d).</string>
 </resources>
