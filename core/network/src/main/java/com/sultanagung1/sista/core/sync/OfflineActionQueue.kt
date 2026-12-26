@@ -53,9 +53,6 @@ class OfflineActionQueue(
 
             for (action in pendingActions) {
                 try {
-                    // Inject stable action.id as Idempotency-Key across replays
-                    IdempotencyInterceptor.activeKey.set(action.id)
-
                     var isSuccess = false
                     var statusCode = 200
 
@@ -69,9 +66,12 @@ class OfflineActionQueue(
                                 var allOk = true
                                 var lastCode = 200
                                 val savedItems = mutableListOf<MutabaahLogItem>()
-                                for (item in activities) {
+                                for ((index, item) in activities.withIndex()) {
                                     val req = StoreMutabaahRequest.fromLogItem(item)
-                                    val response = apiClient.studentApi.submitMutabaah(req)
+                                    val response = apiClient.studentApi.submitMutabaah(
+                                        request = req,
+                                        idempotencyKey = "${action.id}:$index"
+                                    )
                                     lastCode = response.code()
                                     if (!response.isSuccessful) {
                                         allOk = false
@@ -88,7 +88,10 @@ class OfflineActionQueue(
                         }
                         "MUTABAAH_SUBMIT" -> {
                             val req = gson.fromJson(action.payloadJson, StoreMutabaahRequest::class.java)
-                            val response = apiClient.studentApi.submitMutabaah(req)
+                            val response = apiClient.studentApi.submitMutabaah(
+                                request = req,
+                                idempotencyKey = action.id
+                            )
                             statusCode = response.code()
                             isSuccess = response.isSuccessful
                             val saved = response.body()?.data
@@ -99,13 +102,20 @@ class OfflineActionQueue(
                         }
                         "TEACHING_JOURNAL" -> {
                             val req = gson.fromJson(action.payloadJson, StoreJournalRequest::class.java)
-                            val response = apiClient.teachingJournalApi.storeJournal(req)
+                            val response = apiClient.teachingJournalApi.storeJournal(
+                                request = req,
+                                idempotencyKey = action.id
+                            )
                             statusCode = response.code()
                             isSuccess = response.isSuccessful
                         }
                         "CBT_SUBMIT" -> {
                             val req = gson.fromJson(action.payloadJson, CbtSubmitRequest::class.java)
-                            val response = apiClient.cbtApi.submitExam(req.examId, req)
+                            val response = apiClient.cbtApi.submitExam(
+                                examId = req.examId,
+                                request = req,
+                                idempotencyKey = action.id
+                            )
                             statusCode = response.code()
                             isSuccess = response.isSuccessful
                         }
@@ -142,8 +152,6 @@ class OfflineActionQueue(
                     Log.e(TAG, "Network exception replaying action ${action.id}: ${e.message}. Halting queue processing.")
                     localStore.incrementRetry(action.id)
                     break
-                } finally {
-                    IdempotencyInterceptor.activeKey.remove()
                 }
             }
             successCount

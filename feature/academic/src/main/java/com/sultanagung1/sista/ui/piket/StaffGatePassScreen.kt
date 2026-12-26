@@ -827,9 +827,22 @@ private fun GatePassQrCameraPreview(
         )
     }
     var delivered by remember { mutableStateOf(false) }
+    var boundProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
+    var boundPreview by remember { mutableStateOf<Preview?>(null) }
+    var boundAnalysis by remember { mutableStateOf<ImageAnalysis?>(null) }
 
     DisposableEffect(Unit) {
         onDispose {
+            runCatching { boundAnalysis?.clearAnalyzer() }
+            runCatching {
+                val p = boundPreview
+                val a = boundAnalysis
+                if (p != null && a != null) {
+                    boundProvider?.unbind(p, a)
+                } else {
+                    boundProvider?.unbindAll()
+                }
+            }
             runCatching { scanner.close() }
             runCatching { executor.shutdown() }
         }
@@ -856,6 +869,9 @@ private fun GatePassQrCameraPreview(
                         val analysis = ImageAnalysis.Builder()
                             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                             .build()
+                        boundProvider = provider
+                        boundPreview = preview
+                        boundAnalysis = analysis
                         analysis.setAnalyzer(executor) { imageProxy ->
                             val mediaImage = imageProxy.image
                             if (mediaImage != null && !delivered) {

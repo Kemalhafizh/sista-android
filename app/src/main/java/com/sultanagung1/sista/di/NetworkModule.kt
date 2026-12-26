@@ -42,8 +42,28 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuthInterceptor(sessionManager: SessionManager): AuthInterceptor {
-        return AuthInterceptor(sessionManager)
+    fun provideAuthInterceptor(
+        @ApplicationContext context: Context,
+        sessionManager: SessionManager,
+        localStore: com.sultanagung1.sista.data.local.SulaoneLocalStore,
+        database: com.sultanagung1.sista.data.local.SistaDatabase,
+    ): AuthInterceptor {
+        return AuthInterceptor(
+            sessionManager = sessionManager,
+            onAccountDeactivated = {
+                runCatching { localStore.clearAllUserData() }
+                runCatching { database.clearAllTables() }
+                com.sultanagung1.sista.core.security.SessionArtifactCleaner.purgeLocalUserFileArtifacts(context)
+            },
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideLanguageInterceptor(@ApplicationContext context: Context): com.sultanagung1.sista.core.network.LanguageInterceptor {
+        return com.sultanagung1.sista.core.network.LanguageInterceptor {
+            com.sultanagung1.sista.core.accessibility.AppLocale.headerValue(context)
+        }
     }
 
     @Provides
@@ -56,6 +76,7 @@ object NetworkModule {
     @Singleton
     fun provideOkHttpClient(
         authInterceptor: AuthInterceptor,
+        languageInterceptor: com.sultanagung1.sista.core.network.LanguageInterceptor,
         loggingInterceptor: HttpLoggingInterceptor,
         networkPerformanceInterceptor: com.sultanagung1.sista.core.telemetry.NetworkPerformanceInterceptor
     ): OkHttpClient {
@@ -63,6 +84,7 @@ object NetworkModule {
             .addInterceptor(networkPerformanceInterceptor)
             .addInterceptor(IdempotencyInterceptor())
             .addInterceptor(authInterceptor)
+            .addInterceptor(languageInterceptor)
             .addInterceptor(loggingInterceptor)
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(45, TimeUnit.SECONDS)
@@ -82,8 +104,18 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideApiClient(@ApplicationContext context: Context): ApiClient {
-        return ApiClient(context)
+    fun provideApiClient(
+        @ApplicationContext context: Context,
+        sessionManager: SessionManager,
+        okHttpClient: OkHttpClient,
+        retrofit: Retrofit,
+    ): ApiClient {
+        return ApiClient(
+            context = context,
+            sessionManager = sessionManager,
+            okHttpClient = okHttpClient,
+            retrofit = retrofit,
+        )
     }
 
     // 33 Retrofit API Services

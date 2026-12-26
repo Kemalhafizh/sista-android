@@ -7,32 +7,52 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.database.Cursor
 import android.os.Build
+import android.os.Environment
 import androidx.core.content.ContextCompat
+import com.sultanagung1.sista.core.storage.SessionManager
+import com.sultanagung1.sista.core.util.Constants
 import com.sultanagung1.sista.data.model.DownloadTaskItem
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.io.File
+import java.io.IOException
+import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import android.app.DownloadManager as SystemDownloadManager
 
 /**
- * Wraps Android's own DownloadManager system service - the standard,
- * dependency-free way to download a file reliably in the background with
- * real progress and a persisted history, instead of faking a progress bar
- * over a local timer with no actual network transfer.
+ * Hardened Document Download Manager.
+ *
+ * - Authenticated SISTA API documents (such as Fase 6D SKL PDFs, E-Rapor, and Invoices)
+ *   are downloaded directly via the app's authenticated [OkHttpClient] into app-private
+ *   storage (`getExternalFilesDir(DIRECTORY_DOWNLOADS)`), so Sanctum Bearer tokens are
+ *    NEVER exposed to the OS `DownloadProvider` database and protected endpoints succeed 100%.
+ * - Enforces HTTPS + trusted school/API host allowlisting and `%PDF-` magic header validation.
+ * - Provides [clearLocalDownloads] so user-downloaded PII documents are purged upon logout.
  */
-class DownloadManager(private val context: Context) {
+class DownloadManager(
+    private val context: Context,
+    private val okHttpClient: OkHttpClient? = null,
+    @Suppress("unused") private val sessionManager: SessionManager? = null,
+) {
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val systemDownloadManager = context.getSystemService(Context.DOWNLOAD_SERVICE) as SystemDownloadManager
+    private val systemDownloadManager =
+        context.getSystemService(Context.DOWNLOAD_SERVICE) as? SystemDownloadManager
 
     private val _downloads = MutableStateFlow<List<DownloadTaskItem>>(emptyList())
     val downloads: StateFlow<List<DownloadTaskItem>> = _downloads.asStateFlow()
 
-    // system download id -> our task id, so the completion receiver can find the right row.
     private val activeSystemIds = mutableMapOf<Long, String>()
 
     private val completionReceiver = object : BroadcastReceiver() {
@@ -44,47 +64,100 @@ class DownloadManager(private val context: Context) {
 
     init {
         val filter = IntentFilter(ACTION_DOWNLOAD_COMPLETE)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.registerReceiver(context, completionReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-        } else {
-            @Suppress("UnspecifiedRegisterReceiverFlag")
-            context.registerReceiver(completionReceiver, filter)
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                ContextCompat.registerReceiver(context, completionReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+            } else {
+                @Suppress("UnspecifiedRegisterReceiverFlag")
+                context.registerReceiver(completionReceiver, filter)
+            }
         }
-        scope.launch { refreshAllFromSystem() }
+        scope.launch { refreshExistingAppDownloads() }
+    }
+
+    companion object {
+        private val PDF_MAGIC = byteArrayOf(0x25, 0x50, 0x44, 0x46, 0x2D) // "%PDF-"
+        private val DEBUG_LOOPBACK_HOSTS = setOf("10.0.2.2", "127.0.0.1", "localhost")
+        private val BLOCKED_METADATA_HOSTS = setOf("169.254.169.254", "metadata.google.internal", "metadata")
+        private val OFFICIAL_SCHOOL_DOMAINS = listOf(
+            "sultanagung1.sch.id",
+            "smaislamsultanagung1smg.sch.id",
+        )
+
+        fun isAllowedDownloadUrl(
+            rawUrl: String,
+            allowDebugLoopback: Boolean = com.sultanagung1.sista.core.network.BuildConfig.DEBUG,
+            trustedApiBaseUrl: String? = null,
+        ): Boolean {
+            val uri = runCatching { URI(rawUrl.trim()) }.getOrNull() ?: return false
+            if (!uri.userInfo.isNullOrEmpty()) return false
+            val scheme = uri.scheme?.lowercase() ?: return false
+            val host = uri.host?.lowercase()?.takeIf { it.isNotBlank() } ?: return false
+            if (host in BLOCKED_METADATA_HOSTS) return false
+
+            if (scheme == "http") {
+                return allowDebugLoopback && host in DEBUG_LOOPBACK_HOSTS
+            }
+            if (scheme != "https") return false
+            if (host in DEBUG_LOOPBACK_HOSTS) return allowDebugLoopback
+
+            val effectiveBase = trustedApiBaseUrl ?: runCatching { Constants.BASE_URL }.getOrNull()
+            val apiHost = effectiveBase?.let { runCatching { URI(it.trim()).host?.lowercase() }.getOrNull() }
+            if (!apiHost.isNullOrBlank() && host == apiHost) return true
+
+            return OFFICIAL_SCHOOL_DOMAINS.any { domain ->
+                host == domain || host.endsWith(".$domain")
+            }
+        }
     }
 
     fun startDownload(title: String, fileType: String, sizeBytes: Long, url: String) {
-        val parsedUri = runCatching { android.net.Uri.parse(url.trim()) }.getOrNull()
-        val scheme = parsedUri?.scheme?.lowercase()
-        val host = parsedUri?.host?.lowercase().orEmpty()
-        val isDebugLoopback = com.sultanagung1.sista.core.network.BuildConfig.DEBUG &&
-            scheme == "http" &&
-            (host == "10.0.2.2" || host == "127.0.0.1" || host == "localhost")
-
-        if (parsedUri == null || host.isBlank() || (scheme != "https" && !isDebugLoopback)) {
+        val trimmedUrl = url.trim()
+        if (!isAllowedDownloadUrl(trimmedUrl)) {
             val blockedTask = DownloadTaskItem(
                 id = "blocked_${System.currentTimeMillis()}",
                 title = title,
                 fileType = fileType,
                 sizeBytes = sizeBytes,
                 isFailed = true,
-                downloadedAt = "Unduhan ditolak: wajib menggunakan koneksi terenkripsi HTTPS."
+                downloadedAt = "Unduhan ditolak: wajib menggunakan domain resmi sekolah dengan HTTPS."
             )
             _downloads.value = listOf(blockedTask) + _downloads.value
             return
         }
 
-        val safeFileName = title.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('_').ifBlank { "dokumen_hanyakra.pdf" }
+        val baseSafeName = title.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('_').ifBlank { "dokumen_hanyakra.pdf" }
+        val safeFileName = if (fileType.equals("PDF", ignoreCase = true) && !baseSafeName.endsWith(".pdf", ignoreCase = true)) {
+            "$baseSafeName.pdf"
+        } else {
+            baseSafeName
+        }
+
+        val client = okHttpClient
+        if (client != null) {
+            startAuthenticatedOkHttpDownload(
+                client = client,
+                title = title,
+                fileType = fileType,
+                expectedSizeBytes = sizeBytes,
+                url = trimmedUrl,
+                safeFileName = safeFileName,
+            )
+            return
+        }
+
+        val parsedUri = runCatching { android.net.Uri.parse(trimmedUrl) }.getOrNull() ?: return
+        val dm = systemDownloadManager ?: return
         val request = SystemDownloadManager.Request(parsedUri)
             .setTitle(title)
             .setDescription("Hanyakra — SMA Islam Sultan Agung 1 Semarang")
             .setNotificationVisibility(SystemDownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalFilesDir(context, android.os.Environment.DIRECTORY_DOWNLOADS, safeFileName)
+            .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, safeFileName)
             .setAllowedOverMetered(true)
             .setAllowedOverRoaming(true)
 
         val systemId = try {
-            systemDownloadManager.enqueue(request)
+            dm.enqueue(request)
         } catch (e: Exception) {
             val failedTask = DownloadTaskItem(
                 id = "failed_${System.currentTimeMillis()}",
@@ -113,6 +186,123 @@ class DownloadManager(private val context: Context) {
         scope.launch { pollProgress(systemId) }
     }
 
+    private fun startAuthenticatedOkHttpDownload(
+        client: OkHttpClient,
+        title: String,
+        fileType: String,
+        expectedSizeBytes: Long,
+        url: String,
+        safeFileName: String,
+    ) {
+        val taskId = "auth_${System.currentTimeMillis()}"
+        val acceptMime = if (fileType.equals("PDF", ignoreCase = true) || safeFileName.endsWith(".pdf", ignoreCase = true)) {
+            "application/pdf"
+        } else {
+            "*/*"
+        }
+
+        _downloads.value = listOf(
+            DownloadTaskItem(
+                id = taskId,
+                title = title,
+                fileType = fileType,
+                sizeBytes = expectedSizeBytes,
+                progress = 0f,
+                isCompleted = false,
+            )
+        ) + _downloads.value
+
+        scope.launch {
+            val downloadsDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+                ?: File(context.filesDir, "downloads").apply { mkdirs() }
+            if (!downloadsDir.exists()) downloadsDir.mkdirs()
+
+            val destFile = File(downloadsDir, safeFileName)
+            val tempFile = File(downloadsDir, "$safeFileName.$taskId.tmp")
+
+            try {
+                val req = Request.Builder()
+                    .url(url)
+                    .header("Accept", acceptMime)
+                    .get()
+                    .build()
+
+                client.newCall(req).execute().use { response ->
+                    if (!response.isSuccessful) {
+                        throw IOException("HTTP ${response.code}")
+                    }
+                    val body = response.body ?: throw IOException("Respons berkas kosong")
+                    val totalLen = body.contentLength().takeIf { it > 0 } ?: expectedSizeBytes
+
+                    body.byteStream().use { input ->
+                        tempFile.outputStream().use { output ->
+                            val buffer = ByteArray(8192)
+                            var downloaded = 0L
+                            while (true) {
+                                val read = input.read(buffer)
+                                if (read == -1) break
+                                downloaded += read
+                                if (downloaded > 50L * 1024L * 1024L) {
+                                    throw IOException("Ukuran berkas melebihi batas aman 50 MB")
+                                }
+                                output.write(buffer, 0, read)
+                                if (totalLen > 0) {
+                                    val prog = (downloaded.toFloat() / totalLen.toFloat()).coerceIn(0f, 0.99f)
+                                    _downloads.value = _downloads.value.map { item ->
+                                        if (item.id == taskId) item.copy(progress = prog, sizeBytes = totalLen) else item
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (acceptMime == "application/pdf") {
+                        val header = ByteArray(PDF_MAGIC.size)
+                        val count = tempFile.inputStream().use { it.read(header) }
+                        if (count < PDF_MAGIC.size || !header.contentEquals(PDF_MAGIC)) {
+                            throw IOException("Berkas yang diunduh bukan dokumen PDF yang valid")
+                        }
+                    }
+
+                    if (destFile.exists()) destFile.delete()
+                    if (!tempFile.renameTo(destFile)) {
+                        tempFile.copyTo(destFile, overwrite = true)
+                        tempFile.delete()
+                    }
+                }
+
+                val timestamp = SimpleDateFormat("d MMM yyyy, HH:mm", Locale("id", "ID")).format(Date())
+                _downloads.value = _downloads.value.map { item ->
+                    if (item.id == taskId) {
+                        item.copy(
+                            sizeBytes = destFile.length(),
+                            progress = 1f,
+                            isCompleted = true,
+                            isFailed = false,
+                            localFilePath = destFile.absolutePath,
+                            downloadedAt = timestamp,
+                        )
+                    } else {
+                        item
+                    }
+                }
+            } catch (e: Exception) {
+                tempFile.delete()
+                _downloads.value = _downloads.value.map { item ->
+                    if (item.id == taskId) {
+                        item.copy(
+                            isCompleted = false,
+                            isFailed = true,
+                            downloadedAt = "Gagal mengunduh: ${e.localizedMessage ?: "Kesalahan jaringan"}",
+                        )
+                    } else {
+                        item
+                    }
+                }
+            }
+        }
+    }
+
     private suspend fun pollProgress(systemId: Long) {
         while (true) {
             val (status, bytesDownloaded, bytesTotal) = queryStatus(systemId) ?: return
@@ -129,8 +319,9 @@ class DownloadManager(private val context: Context) {
     }
 
     private fun queryStatus(systemId: Long): Triple<Int, Long, Long>? {
+        val dm = systemDownloadManager ?: return null
         val query = SystemDownloadManager.Query().setFilterById(systemId)
-        systemDownloadManager.query(query)?.use { cursor: Cursor ->
+        dm.query(query)?.use { cursor: Cursor ->
             if (cursor.moveToFirst()) {
                 val status = cursor.getInt(cursor.getColumnIndexOrThrow(SystemDownloadManager.COLUMN_STATUS))
                 val bytesDownloaded = cursor.getLong(cursor.getColumnIndexOrThrow(SystemDownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
@@ -142,8 +333,9 @@ class DownloadManager(private val context: Context) {
     }
 
     private fun refreshTask(systemId: Long) {
+        val dm = systemDownloadManager ?: return
         val query = SystemDownloadManager.Query().setFilterById(systemId)
-        systemDownloadManager.query(query)?.use { cursor: Cursor ->
+        dm.query(query)?.use { cursor: Cursor ->
             if (cursor.moveToFirst()) {
                 val item = cursorToTask(cursor)
                 _downloads.value = listOf(item) + _downloads.value.filterNot { it.id == item.id }
@@ -151,14 +343,26 @@ class DownloadManager(private val context: Context) {
         }
     }
 
-    private fun refreshAllFromSystem() {
-        val query = SystemDownloadManager.Query()
-        systemDownloadManager.query(query)?.use { cursor: Cursor ->
-            val items = mutableListOf<DownloadTaskItem>()
-            while (cursor.moveToNext()) {
-                items.add(cursorToTask(cursor))
-            }
-            _downloads.value = items.sortedByDescending { it.id.toLongOrNull() ?: 0L }
+    private fun refreshExistingAppDownloads() {
+        val downloadsDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: return
+        val existingFiles = downloadsDir.listFiles()
+            ?.filter { it.isFile && !it.name.endsWith(".tmp", ignoreCase = true) }
+            ?.sortedByDescending { it.lastModified() }
+            .orEmpty()
+
+        val fmt = SimpleDateFormat("d MMM yyyy, HH:mm", Locale("id", "ID"))
+        _downloads.value = existingFiles.map { file ->
+            DownloadTaskItem(
+                id = "file_${file.name.hashCode()}",
+                title = file.name,
+                fileType = file.extension.ifBlank { "PDF" }.uppercase(),
+                sizeBytes = file.length(),
+                progress = 1f,
+                isCompleted = true,
+                isFailed = false,
+                localFilePath = file.absolutePath,
+                downloadedAt = fmt.format(Date(file.lastModified())),
+            )
         }
     }
 
@@ -185,7 +389,22 @@ class DownloadManager(private val context: Context) {
     }
 
     fun removeDownload(taskId: String) {
-        taskId.toLongOrNull()?.let { systemDownloadManager.remove(it) }
+        val existing = _downloads.value.firstOrNull { it.id == taskId }
+        existing?.localFilePath?.let { path ->
+            runCatching { File(path).delete() }
+        }
+        taskId.toLongOrNull()?.let { id -> runCatching { systemDownloadManager?.remove(id) } }
         _downloads.value = _downloads.value.filterNot { it.id == taskId }
+    }
+
+    fun clearLocalDownloads() {
+        runCatching {
+            context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+                ?.listFiles()
+                ?.forEach { file ->
+                    if (file.isDirectory) file.deleteRecursively() else file.delete()
+                }
+        }
+        _downloads.value = emptyList()
     }
 }

@@ -240,8 +240,10 @@ fun AppNavigation(
     }
 
     val audioRecorderManager = remember { AudioRecorderManager(context) }
-    val downloadManager = remember { DownloadManager(context) }
-    val inAppUpdateManager = remember { InAppUpdateManager(context, com.sultanagung1.sista.core.network.ApiClient(context)) }
+    val downloadManager = remember(effectiveApiClient, sessionManager) {
+        DownloadManager(context, effectiveApiClient.okHttpClient, sessionManager)
+    }
+    val inAppUpdateManager = remember(effectiveApiClient) { InAppUpdateManager(context, effectiveApiClient) }
 
     // The same places for every account (Consolidated 4-Tab System):
     // Beranda opens the home of whatever the account may use, Layanan lists

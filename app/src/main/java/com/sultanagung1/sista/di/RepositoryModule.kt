@@ -20,10 +20,12 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideAuthRepository(
+        @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context,
         apiClient: ApiClient,
         sessionManager: SessionManager,
         localStore: SulaoneLocalStore,
         database: SistaDatabase,
+        downloadManager: com.sultanagung1.sista.core.document.DownloadManager,
         widgetSnapshots: WidgetSnapshotStore,
         localeSync: LocaleSync,
         messages: FallbackMessages
@@ -35,7 +37,11 @@ object RepositoryModule {
         localeSync = localeSync,
         messages = messages,
         localStore = localStore,
-        onClearExternalStores = { database.clearAllTables() },
+        onClearExternalStores = {
+            database.clearAllTables()
+            downloadManager.clearLocalDownloads()
+            com.sultanagung1.sista.core.security.SessionArtifactCleaner.purgeLocalUserFileArtifacts(context)
+        },
     )
 
     @Provides

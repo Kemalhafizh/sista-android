@@ -99,8 +99,12 @@ object StorageModule {
 
     @Provides
     @Singleton
-    fun provideDownloadManager(@ApplicationContext context: Context): DownloadManager {
-        return DownloadManager(context)
+    fun provideDownloadManager(
+        @ApplicationContext context: Context,
+        okHttpClient: okhttp3.OkHttpClient,
+        sessionManager: SessionManager,
+    ): DownloadManager {
+        return DownloadManager(context, okHttpClient, sessionManager)
     }
 
     @Provides
