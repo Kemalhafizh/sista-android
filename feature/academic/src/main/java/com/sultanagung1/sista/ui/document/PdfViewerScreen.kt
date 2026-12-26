@@ -23,8 +23,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.*
 import com.sultanagung1.sista.core.network.BuildConfig as NetworkBuildConfig
+import com.sultanagung1.sista.core.storage.SessionManager
 import com.sultanagung1.sista.feature.academic.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -72,19 +74,32 @@ fun PdfViewerScreen(
                     context.cacheDir,
                 )
                 val targetFile: File = if (isLocalFile) {
-                    PdfDocumentUrlPolicy.validateLocalDownloadFile(fileUrl, allowedLocalDirs)
+                    val local = PdfDocumentUrlPolicy.validateLocalDownloadFile(fileUrl, allowedLocalDirs)
                         ?: throw SecurityException("Blocked disallowed local PDF path")
+                    PdfDocumentUrlPolicy.assertValidPdfHeader(local)
+                    local
                 } else {
                     val allowDebugLoopback = NetworkBuildConfig.DEBUG
                     PdfDocumentUrlPolicy.validateRemoteUrl(fileUrl, allowDebugLoopback)
-                        ?: throw SecurityException("Blocked disallowed PDF URL scheme")
-                    val cacheFile = File(context.cacheDir, "preview_${fileUrl.hashCode()}.pdf")
+                        ?: throw SecurityException("Blocked disallowed PDF URL scheme or host")
+                    val sessionManager = SessionManager(context.applicationContext)
+                    val activeToken = sessionManager.authTokenFlow.firstOrNull()
+                    val activeUserId = sessionManager.userIdFlow.firstOrNull()
+                        ?: sessionManager.userIdentifierFlow.firstOrNull()
+                    val cacheFile = PdfDocumentUrlPolicy.buildScopedPreviewCacheFile(
+                        cacheDir = context.cacheDir,
+                        userScope = activeUserId,
+                        rawUrl = fileUrl,
+                    )
                     if (!cacheFile.exists() || cacheFile.length() == 0L) {
                         PdfDocumentUrlPolicy.downloadValidatedPdf(
                             rawUrl = fileUrl,
                             destinationFile = cacheFile,
                             allowDebugLoopback = allowDebugLoopback,
+                            authToken = activeToken,
                         )
+                    } else {
+                        PdfDocumentUrlPolicy.assertValidPdfHeader(cacheFile)
                     }
                     cacheFile
                 }

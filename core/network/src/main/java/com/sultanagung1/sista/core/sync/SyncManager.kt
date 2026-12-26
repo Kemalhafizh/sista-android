@@ -87,6 +87,12 @@ class SyncManager(
         }
     }
 
+    private suspend fun hasActiveSession(): Boolean {
+        val manager = sessionManager ?: return true
+        val token = runCatching { manager.authTokenFlow.first() }.getOrNull()
+        return !token.isNullOrBlank()
+    }
+
     private suspend fun shouldFetchStudentAcademicData(): Boolean {
         val manager = sessionManager ?: return true
         val role = runCatching { manager.userRoleFlow.first() }.getOrNull()?.trim()?.lowercase().orEmpty()
@@ -100,6 +106,10 @@ class SyncManager(
     fun performFullSync() {
         if (_isSyncing.value) return
         scope.launch {
+            if (!hasActiveSession()) {
+                Log.d(TAG, "Skipping full sync: no active authenticated session.")
+                return@launch
+            }
             _isSyncing.value = true
             try {
                 // 1. Process pending offline action mutations first (strict FIFO with Idempotency)
@@ -159,6 +169,9 @@ class SyncManager(
      * Fetches missed stream events since [lastEventId] and persists the new cursor.
      */
     suspend fun performCatchUpSync(overrideEventId: String? = null): List<CatchUpEventItem> {
+        if (!hasActiveSession()) {
+            return emptyList()
+        }
         val targetEventId = overrideEventId ?: lastEventId
         Log.d(TAG, "Performing WebSocket Catch-Up since event ID '$targetEventId'...")
 

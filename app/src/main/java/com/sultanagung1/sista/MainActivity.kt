@@ -34,6 +34,10 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
 
+    @javax.inject.Inject lateinit var sessionManager: SessionManager
+    @javax.inject.Inject lateinit var apiClient: ApiClient
+    @javax.inject.Inject lateinit var languageManager: LanguageManager
+
     // The manifest's <uses-permission android:name="POST_NOTIFICATIONS" />
     // alone does nothing on Android 13+ - it's a runtime permission there,
     // so without this request, both FCM push and the local widgets/reminder
@@ -54,10 +58,6 @@ class MainActivity : FragmentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-
-        val sessionManager = SessionManager(applicationContext)
-        val apiClient = ApiClient(applicationContext)
-        val languageManager = LanguageManager(applicationContext)
         // Android 8–12 has no per-app language: when it changes, rebuild this
         // activity so attachBaseContext applies it (13+ does this itself).
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {

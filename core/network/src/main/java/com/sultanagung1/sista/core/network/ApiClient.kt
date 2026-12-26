@@ -11,48 +11,60 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
-class ApiClient(private val context: Context) {
+class ApiClient(
+    private val context: Context,
+    val sessionManager: SessionManager = SessionManager(context),
+    val okHttpClient: OkHttpClient = buildDefaultOkHttpClient(context, sessionManager),
+    val retrofit: Retrofit = buildDefaultRetrofit(okHttpClient),
+) {
 
-    private val sessionManager = SessionManager(context)
-
-    private val loggingInterceptor = HttpLoggingInterceptor().apply {
-        level = if (BuildConfig.DEBUG) {
-            HttpLoggingInterceptor.Level.HEADERS
-        } else {
-            HttpLoggingInterceptor.Level.NONE
-        }
-        redactHeader("Authorization")
-        redactHeader("Cookie")
-        redactHeader("Set-Cookie")
-        redactHeader("X-XSRF-TOKEN")
-        redactHeader("X-SPMB-Upload-Token")
-    }
-
-    private val okHttpClient = OkHttpClient.Builder()
-        .addInterceptor(IdempotencyInterceptor())
-        .addInterceptor(AuthInterceptor(sessionManager))
-        .addInterceptor(LanguageInterceptor { com.sultanagung1.sista.core.accessibility.AppLocale.headerValue(context) })
-        .addInterceptor(loggingInterceptor)
-        .apply {
-            if (BuildConfig.DEBUG) {
-                try {
-                    val debugInterceptor = Class.forName(
-                        "com.sultanagung1.sista.core.debug.SistaNetworkInterceptor"
-                    ).getDeclaredConstructor().newInstance() as okhttp3.Interceptor
-                    addInterceptor(debugInterceptor)
-                } catch (_: Exception) { /* debug class not available in release */ }
+    companion object {
+        internal fun buildDefaultOkHttpClient(
+            context: Context,
+            sessionManager: SessionManager,
+        ): OkHttpClient {
+            val loggingInterceptor = HttpLoggingInterceptor().apply {
+                level = if (BuildConfig.DEBUG) {
+                    HttpLoggingInterceptor.Level.HEADERS
+                } else {
+                    HttpLoggingInterceptor.Level.NONE
+                }
+                redactHeader("Authorization")
+                redactHeader("Cookie")
+                redactHeader("Set-Cookie")
+                redactHeader("X-XSRF-TOKEN")
+                redactHeader("X-SPMB-Upload-Token")
             }
-        }
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(45, TimeUnit.SECONDS)
-        .writeTimeout(60, TimeUnit.SECONDS)
-        .build()
 
-    private val retrofit = Retrofit.Builder()
-        .baseUrl(Constants.BASE_URL)
-        .client(okHttpClient)
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
+            return OkHttpClient.Builder()
+                .addInterceptor(IdempotencyInterceptor())
+                .addInterceptor(AuthInterceptor(sessionManager))
+                .addInterceptor(LanguageInterceptor { com.sultanagung1.sista.core.accessibility.AppLocale.headerValue(context) })
+                .addInterceptor(loggingInterceptor)
+                .apply {
+                    if (BuildConfig.DEBUG) {
+                        try {
+                            val debugInterceptor = Class.forName(
+                                "com.sultanagung1.sista.core.debug.SistaNetworkInterceptor"
+                            ).getDeclaredConstructor().newInstance() as okhttp3.Interceptor
+                            addInterceptor(debugInterceptor)
+                        } catch (_: Exception) { /* debug class not available in release */ }
+                    }
+                }
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(45, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS)
+                .build()
+        }
+
+        internal fun buildDefaultRetrofit(okHttpClient: OkHttpClient): Retrofit {
+            return Retrofit.Builder()
+                .baseUrl(Constants.BASE_URL)
+                .client(okHttpClient)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+        }
+    }
 
     val authApi: AuthApiService by lazy { retrofit.create(AuthApiService::class.java) }
     val studentApi: StudentApiService by lazy { retrofit.create(StudentApiService::class.java) }

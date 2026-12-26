@@ -22,7 +22,8 @@ interface StudentApiService {
 
     @POST("student/mutabaah")
     suspend fun submitMutabaah(
-        @Body request: StoreMutabaahRequest
+        @Body request: StoreMutabaahRequest,
+        @Header("Idempotency-Key") idempotencyKey: String? = null
     ): Response<ApiEnvelope<MutabaahLogItem>>
 
     @GET("student/tahfidz")
@@ -56,7 +57,8 @@ interface CbtApiService {
     @POST("student/cbt/exams/{id}/submit")
     suspend fun submitExam(
         @Path("id") examId: Long,
-        @Body request: CbtSubmitRequest
+        @Body request: CbtSubmitRequest,
+        @Header("Idempotency-Key") idempotencyKey: String? = null
     ): Response<ApiEnvelope<CbtSubmitResponse>>
 
     // === CBT Enterprise Maximization ===

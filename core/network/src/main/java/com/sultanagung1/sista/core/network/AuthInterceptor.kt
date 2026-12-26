@@ -16,6 +16,7 @@ class AuthInterceptor(
     private val trustedBaseUrlProvider: () -> String = { Constants.BASE_URL },
     private val allowDebugCleartext: Boolean = BuildConfig.DEBUG,
     private val onSecurityEvent: ((code: String, message: String?) -> Unit)? = null,
+    private val onAccountDeactivated: (() -> Unit)? = null,
 ) : Interceptor {
 
     private fun isDebugLocalHost(host: String): Boolean {
@@ -78,9 +79,11 @@ class AuthInterceptor(
         val trustedOrigin = isTrustedApiOrigin(normalizedUrl)
 
         if (trustedOrigin) {
-            requestBuilder.addHeader("Accept", "application/json")
-            requestBuilder.addHeader("X-App-Client", "Hanyakra-Android-Native")
-            requestBuilder.addHeader("X-SISTA-Platform", "android")
+            if (originalRequest.header("Accept").isNullOrBlank()) {
+                requestBuilder.header("Accept", "application/json")
+            }
+            requestBuilder.header("X-App-Client", "Hanyakra-Android-Native")
+            requestBuilder.header("X-SISTA-Platform", "android")
 
             val token = runBlocking {
                 sessionManager.authTokenFlow.firstOrNull()
@@ -107,6 +110,7 @@ class AuthInterceptor(
                         runBlocking {
                             sessionManager.clearSession()
                         }
+                        runCatching { onAccountDeactivated?.invoke() }
                     }
                     errorCode == "PASSWORD_CHANGE_REQUIRED" || preview.contains("\"PASSWORD_CHANGE_REQUIRED\"") -> {
                         runBlocking {

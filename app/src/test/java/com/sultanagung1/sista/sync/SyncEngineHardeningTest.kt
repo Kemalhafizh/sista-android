@@ -82,17 +82,15 @@ class SyncEngineHardeningTest {
         assertNotNull("POST request must have Idempotency-Key header", capturedKey1)
         assertDoesNotThrow { UUID.fromString(capturedKey1) }
 
-        // 2. ThreadLocal active key used for stable offline replay
-        val stableOfflineKey = UUID.randomUUID().toString()
-        IdempotencyInterceptor.activeKey.set(stableOfflineKey)
-        try {
-            val (chain2, getCaptured2) = createMockChain(postRequest)
-            interceptor.intercept(chain2)
-            val capturedKey2 = getCaptured2()?.header(IdempotencyInterceptor.HEADER_IDEMPOTENCY_KEY)
-            assertEquals("ThreadLocal activeKey must be used when set", stableOfflineKey, capturedKey2)
-        } finally {
-            IdempotencyInterceptor.activeKey.remove()
-        }
+        // 2. Explicit Idempotency-Key header attached by OfflineActionQueue is preserved across threads
+        val stableOfflineKey = "${UUID.randomUUID()}:0"
+        val replayRequest = postRequest.newBuilder()
+            .header(IdempotencyInterceptor.HEADER_IDEMPOTENCY_KEY, stableOfflineKey)
+            .build()
+        val (chain2, getCaptured2) = createMockChain(replayRequest)
+        interceptor.intercept(chain2)
+        val capturedKey2 = getCaptured2()?.header(IdempotencyInterceptor.HEADER_IDEMPOTENCY_KEY)
+        assertEquals("Explicit Idempotency-Key header must be preserved verbatim", stableOfflineKey, capturedKey2)
 
         // 3. Non-mutating request (GET) -> no Idempotency-Key header
         val getRequest = Request.Builder()

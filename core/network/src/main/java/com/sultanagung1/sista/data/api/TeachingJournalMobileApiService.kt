@@ -7,6 +7,7 @@ import com.sultanagung1.sista.data.model.TeachingJournalEntry
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
 
 /**
@@ -23,6 +24,7 @@ interface TeachingJournalMobileApiService {
 
     @POST("teacher/journals")
     suspend fun storeJournal(
-        @Body request: StoreJournalRequest
+        @Body request: StoreJournalRequest,
+        @Header("Idempotency-Key") idempotencyKey: String? = null
     ): Response<ApiEnvelope<TeachingJournalEntry>>
 }
