@@ -3,7 +3,9 @@ package com.sultanagung1.sista.ui.navigation
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,6 +14,7 @@ import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
@@ -21,6 +24,8 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,6 +40,7 @@ import com.sultanagung1.sista.core.accessibility.LanguageManager
 import com.sultanagung1.sista.core.audio.AudioRecorderManager
 import com.sultanagung1.sista.core.accessibility.ThemeManager
 import com.sultanagung1.sista.core.designsystem.*
+import com.sultanagung1.sista.core.designsystem.R as DesignR
 import com.sultanagung1.sista.core.document.DownloadManager
 import com.sultanagung1.sista.core.haptics.rememberHapticFeedbackHelper
 import com.sultanagung1.sista.core.motion.LocalSharedTransitionScope
@@ -334,6 +340,28 @@ fun AppNavigation(
                         entries = bottomNavItems,
                         selectedKey = currentRoute,
                         onSelect = { entry -> onNavigateTab(entry.key) },
+                        header = {
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 12.dp, bottom = 4.dp)
+                                    .size(44.dp)
+                                    .clip(com.sultanagung1.sista.core.ui.theme.SistaTheme.shapes.medium)
+                                    .background(com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.surfaceContainerLowest)
+                                    .border(
+                                        1.dp,
+                                        com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.outlineVariant,
+                                        com.sultanagung1.sista.core.ui.theme.SistaTheme.shapes.medium,
+                                    )
+                                    .padding(4.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Image(
+                                    painter = painterResource(DesignR.drawable.logo_kotak),
+                                    contentDescription = stringResource(R.string.app_name),
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+                        },
                     )
                     VerticalDivider(
                         color = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.outlineVariant,

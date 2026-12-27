@@ -75,4 +75,21 @@ class SulaoneUnifiedRedesignTest {
         assertFalse("LoginScreen must not call context.getString directly", loginSource.contains("context.getString("))
         assertFalse("HomeScreen must not call context.getString directly", homeSource.contains("context.getString("))
     }
+
+    @Test
+    fun officialSchoolLogosArePreservedAcrossAssetsAndNavigation() {
+        val logoKotak = File(repoRoot, "core/designsystem/src/main/res/drawable/logo_kotak.png")
+        val logoLonjong = File(repoRoot, "core/designsystem/src/main/res/drawable/logo_lonjong.png")
+        val figcraft = File(repoRoot, "design/sulaone-design-system.figcraft")
+        val loginSource = File(repoRoot, "feature/auth/src/main/java/com/sultanagung1/sista/ui/auth/LoginScreen.kt").readText()
+        val navSource = File(repoRoot, "app/src/main/java/com/sultanagung1/sista/ui/navigation/AppNavigation.kt").readText()
+        val execHeaderSource = File(repoRoot, "core/designsystem/src/main/java/com/sultanagung1/sista/ui/common/SulaoneExecutiveHeader.kt").readText()
+
+        assertTrue("Official logo_kotak.png drawable must remain intact", logoKotak.isFile && logoKotak.length() > 1_000)
+        assertTrue("Official logo_lonjong.png drawable must remain intact", logoLonjong.isFile && logoLonjong.length() > 1_000)
+        assertTrue("FigCraft blueprint must embed official crest asset", figcraft.isFile && figcraft.length() > 200_000)
+        assertTrue("LoginScreen must render official logo_kotak crest", loginSource.contains("DesignR.drawable.logo_kotak"))
+        assertTrue("AppNavigation NavigationRail header must render official logo_kotak crest", navSource.contains("DesignR.drawable.logo_kotak"))
+        assertTrue("SulaoneExecutiveHeader must render official logo_kotak crest", execHeaderSource.contains("R.drawable.logo_kotak"))
+    }
 }
