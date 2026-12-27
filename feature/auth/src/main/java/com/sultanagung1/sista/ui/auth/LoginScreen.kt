@@ -5,7 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -47,7 +49,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import com.sultanagung1.sista.core.designsystem.R as DesignR
@@ -56,8 +57,10 @@ import com.sultanagung1.sista.core.haptics.rememberHapticFeedbackHelper
 import com.sultanagung1.sista.core.security.BiometricVault
 import com.sultanagung1.sista.core.ui.component.ButtonSize
 import com.sultanagung1.sista.core.ui.component.ButtonVariant
+import com.sultanagung1.sista.core.ui.component.CardVariant
 import com.sultanagung1.sista.core.ui.component.InlineBanner
 import com.sultanagung1.sista.core.ui.component.SistaButton
+import com.sultanagung1.sista.core.ui.component.SistaCard
 import com.sultanagung1.sista.core.ui.component.SistaTextField
 import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
@@ -182,145 +185,90 @@ fun LoginContent(
 ) {
     ShellTheme {
         Surface(modifier = modifier.fillMaxSize(), color = SistaTheme.colors.background) {
-            Box(contentAlignment = Alignment.TopCenter) {
-                Column(
-                    modifier = Modifier
-                        .widthIn(max = 440.dp)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .systemBarsPadding()
-                        .imePadding()
-                        .padding(horizontal = Spacing.xl, vertical = Spacing.xxl),
-                ) {
-                    SchoolHeader()
-                    Spacer(Modifier.height(Spacing.xl))
-
-                    Text(
-                        stringResource(R.string.login_title),
-                        style = SistaTheme.typography.headlineSmall,
-                        color = SistaTheme.colors.onSurface,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Spacer(Modifier.height(Spacing.xs))
-                    Text(
-                        stringResource(R.string.login_intro),
-                        style = SistaTheme.typography.bodyMedium,
-                        color = SistaTheme.colors.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(Spacing.xl))
-
-                    if (errorMessage != null) {
-                        InlineBanner(
-                            message = errorMessage,
-                            tone = StatusTone.Danger,
-                            title = stringResource(R.string.login_error_title),
-                            onDismiss = onDismissError,
-                            modifier = Modifier.testTag("login_error"),
-                        )
-                        Spacer(Modifier.height(Spacing.lg))
-                    }
-
-                    if (requiresTwoFactor) {
-                        InlineBanner(
-                            message = stringResource(R.string.login_two_factor_intro),
-                            tone = StatusTone.Info,
-                            title = stringResource(R.string.login_two_factor_title),
-                            modifier = Modifier.testTag("login_two_factor_banner"),
-                        )
-                        Spacer(Modifier.height(Spacing.lg))
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                        SistaTextField(
-                            value = identifier,
-                            onValueChange = onIdentifierChange,
-                            label = stringResource(R.string.login_identifier_label),
-                            leadingIcon = Icons.Outlined.Person,
-                            enabled = !loading && !requiresTwoFactor,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
-                            modifier = Modifier.testTag("login_identifier_input"),
-                        )
-                        SistaTextField(
-                            value = password,
-                            onValueChange = onPasswordChange,
-                            label = stringResource(R.string.login_password_label),
-                            leadingIcon = Icons.Outlined.Lock,
-                            isPassword = true,
-                            enabled = !loading && !requiresTwoFactor,
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Password,
-                                imeAction = if (requiresTwoFactor) ImeAction.Next else ImeAction.Done,
-                            ),
-                            keyboardActions = KeyboardActions(onDone = { onSubmit() }),
-                            modifier = Modifier.testTag("login_password_input"),
-                        )
-                        if (requiresTwoFactor) {
-                            SistaTextField(
-                                value = totpCode,
-                                onValueChange = onTotpCodeChange,
-                                label = stringResource(R.string.login_two_factor_code_label),
-                                leadingIcon = Icons.Outlined.VerifiedUser,
-                                enabled = !loading,
-                                keyboardOptions = KeyboardOptions(
-                                    keyboardType = KeyboardType.Text,
-                                    imeAction = ImeAction.Done,
-                                ),
-                                keyboardActions = KeyboardActions(onDone = { onSubmit() }),
-                                modifier = Modifier.testTag("login_totp_input"),
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .systemBarsPadding()
+                    .imePadding(),
+                contentAlignment = Alignment.Center,
+            ) {
+                val isWide = maxWidth >= 600.dp
+                if (isWide) {
+                    Row(
+                        modifier = Modifier
+                            .widthIn(max = 920.dp)
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = Spacing.xxl, vertical = Spacing.xl),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.xxl),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        SistaCard(
+                            variant = CardVariant.Highlighted,
+                            modifier = Modifier.weight(0.95f),
+                            contentPadding = PaddingValues(Spacing.xxl),
+                        ) {
+                            SchoolHeader()
+                            Spacer(Modifier.height(Spacing.xl))
+                            Text(
+                                stringResource(R.string.login_title),
+                                style = SistaTheme.typography.headlineSmall,
+                                color = SistaTheme.colors.onPrimaryContainer,
+                                modifier = Modifier.semantics { heading() },
+                            )
+                            Spacer(Modifier.height(Spacing.sm))
+                            Text(
+                                stringResource(R.string.login_intro),
+                                style = SistaTheme.typography.bodyMedium,
+                                color = SistaTheme.colors.onPrimaryContainer,
                             )
                         }
-                    }
-                    Spacer(Modifier.height(Spacing.xl))
-
-                    SistaButton(
-                        text = stringResource(
-                            if (requiresTwoFactor) R.string.login_two_factor_submit else R.string.login_submit
-                        ),
-                        onClick = onSubmit,
-                        size = ButtonSize.Large,
-                        fullWidth = true,
-                        loading = loading,
-                        enabled = if (requiresTwoFactor) {
-                            totpCode.isNotBlank()
-                        } else {
-                            identifier.isNotBlank() && password.isNotEmpty()
-                        },
-                        modifier = Modifier.testTag("login_submit_button"),
-                    )
-
-                    if (requiresTwoFactor) {
-                        Spacer(Modifier.height(Spacing.sm))
-                        SistaButton(
-                            text = stringResource(R.string.login_two_factor_cancel),
-                            onClick = onCancelTwoFactor,
-                            variant = ButtonVariant.Text,
-                            fullWidth = true,
-                            enabled = !loading,
-                            modifier = Modifier.testTag("login_two_factor_cancel_button"),
-                        )
-                    } else if (onBiometric != null) {
-                        OrDivider()
-                        SistaButton(
-                            text = stringResource(R.string.login_with_fingerprint),
-                            onClick = onBiometric,
-                            variant = ButtonVariant.Secondary,
-                            size = ButtonSize.Large,
-                            leadingIcon = Icons.Outlined.Fingerprint,
-                            fullWidth = true,
-                            enabled = !loading,
-                            modifier = Modifier.testTag("login_biometric_button"),
+                        LoginFormCard(
+                            showHeading = false,
+                            identifier = identifier,
+                            onIdentifierChange = onIdentifierChange,
+                            password = password,
+                            onPasswordChange = onPasswordChange,
+                            loading = loading,
+                            errorMessage = errorMessage,
+                            onDismissError = onDismissError,
+                            onSubmit = onSubmit,
+                            onBiometric = onBiometric,
+                            onForgotPassword = onForgotPassword,
+                            requiresTwoFactor = requiresTwoFactor,
+                            totpCode = totpCode,
+                            onTotpCodeChange = onTotpCodeChange,
+                            onCancelTwoFactor = onCancelTwoFactor,
+                            modifier = Modifier.weight(1.05f),
                         )
                     }
-
-                    if (!requiresTwoFactor) {
-                        Spacer(Modifier.height(Spacing.xl))
-                        SistaButton(
-                            text = stringResource(R.string.login_forgot_password),
-                            onClick = onForgotPassword,
-                            variant = ButtonVariant.Text,
-                            fullWidth = true,
-                            enabled = !loading,
-                            modifier = Modifier.testTag("login_forgot_password_button"),
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .widthIn(max = 440.dp)
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = Spacing.xl, vertical = Spacing.xl),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                    ) {
+                        SchoolHeader()
+                        LoginFormCard(
+                            showHeading = true,
+                            identifier = identifier,
+                            onIdentifierChange = onIdentifierChange,
+                            password = password,
+                            onPasswordChange = onPasswordChange,
+                            loading = loading,
+                            errorMessage = errorMessage,
+                            onDismissError = onDismissError,
+                            onSubmit = onSubmit,
+                            onBiometric = onBiometric,
+                            onForgotPassword = onForgotPassword,
+                            requiresTwoFactor = requiresTwoFactor,
+                            totpCode = totpCode,
+                            onTotpCodeChange = onTotpCodeChange,
+                            onCancelTwoFactor = onCancelTwoFactor,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
@@ -330,11 +278,168 @@ fun LoginContent(
 }
 
 @Composable
+private fun LoginFormCard(
+    showHeading: Boolean,
+    identifier: String,
+    onIdentifierChange: (String) -> Unit,
+    password: String,
+    onPasswordChange: (String) -> Unit,
+    loading: Boolean,
+    errorMessage: String?,
+    onDismissError: () -> Unit,
+    onSubmit: () -> Unit,
+    onBiometric: (() -> Unit)?,
+    onForgotPassword: () -> Unit,
+    requiresTwoFactor: Boolean,
+    totpCode: String,
+    onTotpCodeChange: (String) -> Unit,
+    onCancelTwoFactor: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SistaCard(
+        modifier = modifier,
+        accentTone = StatusTone.Brand,
+        contentPadding = PaddingValues(Spacing.xl),
+    ) {
+        if (showHeading) {
+            Text(
+                stringResource(R.string.login_title),
+                style = SistaTheme.typography.headlineSmall,
+                color = SistaTheme.colors.onSurface,
+                modifier = Modifier.semantics { heading() },
+            )
+            Spacer(Modifier.height(Spacing.xs))
+            Text(
+                stringResource(R.string.login_intro),
+                style = SistaTheme.typography.bodyMedium,
+                color = SistaTheme.colors.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(Spacing.xl))
+        }
+
+        if (errorMessage != null) {
+            InlineBanner(
+                message = errorMessage,
+                tone = StatusTone.Danger,
+                title = stringResource(R.string.login_error_title),
+                onDismiss = onDismissError,
+                modifier = Modifier.testTag("login_error"),
+            )
+            Spacer(Modifier.height(Spacing.lg))
+        }
+
+        if (requiresTwoFactor) {
+            InlineBanner(
+                message = stringResource(R.string.login_two_factor_intro),
+                tone = StatusTone.Info,
+                title = stringResource(R.string.login_two_factor_title),
+                modifier = Modifier.testTag("login_two_factor_banner"),
+            )
+            Spacer(Modifier.height(Spacing.lg))
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            SistaTextField(
+                value = identifier,
+                onValueChange = onIdentifierChange,
+                label = stringResource(R.string.login_identifier_label),
+                leadingIcon = Icons.Outlined.Person,
+                enabled = !loading && !requiresTwoFactor,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+                modifier = Modifier.testTag("login_identifier_input"),
+            )
+            SistaTextField(
+                value = password,
+                onValueChange = onPasswordChange,
+                label = stringResource(R.string.login_password_label),
+                leadingIcon = Icons.Outlined.Lock,
+                isPassword = true,
+                enabled = !loading && !requiresTwoFactor,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Password,
+                    imeAction = if (requiresTwoFactor) ImeAction.Next else ImeAction.Done,
+                ),
+                keyboardActions = KeyboardActions(onDone = { onSubmit() }),
+                modifier = Modifier.testTag("login_password_input"),
+            )
+            if (requiresTwoFactor) {
+                SistaTextField(
+                    value = totpCode,
+                    onValueChange = onTotpCodeChange,
+                    label = stringResource(R.string.login_two_factor_code_label),
+                    leadingIcon = Icons.Outlined.VerifiedUser,
+                    enabled = !loading,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { onSubmit() }),
+                    modifier = Modifier.testTag("login_totp_input"),
+                )
+            }
+        }
+        Spacer(Modifier.height(Spacing.xl))
+
+        SistaButton(
+            text = stringResource(
+                if (requiresTwoFactor) R.string.login_two_factor_submit else R.string.login_submit
+            ),
+            onClick = onSubmit,
+            size = ButtonSize.Large,
+            fullWidth = true,
+            loading = loading,
+            enabled = if (requiresTwoFactor) {
+                totpCode.isNotBlank()
+            } else {
+                identifier.isNotBlank() && password.isNotEmpty()
+            },
+            modifier = Modifier.testTag("login_submit_button"),
+        )
+
+        if (requiresTwoFactor) {
+            Spacer(Modifier.height(Spacing.sm))
+            SistaButton(
+                text = stringResource(R.string.login_two_factor_cancel),
+                onClick = onCancelTwoFactor,
+                variant = ButtonVariant.Text,
+                fullWidth = true,
+                enabled = !loading,
+                modifier = Modifier.testTag("login_two_factor_cancel_button"),
+            )
+        } else if (onBiometric != null) {
+            OrDivider()
+            SistaButton(
+                text = stringResource(R.string.login_with_fingerprint),
+                onClick = onBiometric,
+                variant = ButtonVariant.Secondary,
+                size = ButtonSize.Large,
+                leadingIcon = Icons.Outlined.Fingerprint,
+                fullWidth = true,
+                enabled = !loading,
+                modifier = Modifier.testTag("login_biometric_button"),
+            )
+        }
+
+        if (!requiresTwoFactor) {
+            Spacer(Modifier.height(Spacing.md))
+            SistaButton(
+                text = stringResource(R.string.login_forgot_password),
+                onClick = onForgotPassword,
+                variant = ButtonVariant.Text,
+                fullWidth = true,
+                enabled = !loading,
+                modifier = Modifier.testTag("login_forgot_password_button"),
+            )
+        }
+    }
+}
+
+@Composable
 private fun SchoolHeader() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(56.dp)
+                .size(52.dp)
                 .clip(SistaTheme.shapes.large)
                 .background(SistaTheme.colors.surfaceContainerLowest)
                 .border(1.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.large)

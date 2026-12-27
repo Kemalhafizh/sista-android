@@ -57,8 +57,8 @@ fun SulaoneTopBar(
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Surface(
-        color = if (translucent) MaterialTheme.colorScheme.surface.copy(alpha = 0.88f) else MaterialTheme.colorScheme.surface,
-        tonalElevation = if (translucent) 0.dp else 2.dp,
+        color = if (translucent) MaterialTheme.colorScheme.surface.copy(alpha = 0.92f) else MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
       Column {
@@ -110,7 +110,7 @@ fun SulaoneTopBar(
             }
         }
         if (showDivider) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
       }
     }
@@ -121,26 +121,26 @@ fun SulaoneCard(
     modifier: Modifier = Modifier,
     shape: RoundedCornerShape = RoundedCornerShape(16.dp),
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
-    borderColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-    elevation: Dp = 1.dp,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
+    elevation: Dp = 0.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val isDark = MaterialTheme.colorScheme.surface.isDark()
-    val resolvedBg = if (isDark && (backgroundColor == Emerald50 || backgroundColor == Slate50 || backgroundColor == Color.White || backgroundColor == Color(0xFFEBFBF3) || backgroundColor == Color(0xFFF8FAFC))) {
+    val resolvedBg = if (isDark && (backgroundColor == Emerald50 || backgroundColor == Slate50 || backgroundColor == SulaPaperLight || backgroundColor == Color.White || backgroundColor == Color(0xFFEBFBF3) || backgroundColor == Color(0xFFF8FAFC))) {
         MaterialTheme.colorScheme.surface
     } else {
         backgroundColor
     }
-    val resolvedBorder = if (isDark && (borderColor == Emerald200 || borderColor == Slate300 || borderColor == Slate200)) {
-        MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+    val resolvedBorder = if (isDark && (borderColor == Emerald200 || borderColor == Slate300 || borderColor == Slate200 || borderColor == SulaOutlineLight)) {
+        MaterialTheme.colorScheme.outlineVariant
     } else {
         borderColor
     }
 
     val cardModifier = if (onClick != null) {
         modifier
-            .shadow(elevation, shape)
+            .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape) else Modifier)
             .clip(shape)
             .border(1.dp, resolvedBorder, shape)
             .background(resolvedBg)
@@ -148,7 +148,7 @@ fun SulaoneCard(
             .padding(16.dp)
     } else {
         modifier
-            .shadow(elevation, shape)
+            .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape) else Modifier)
             .clip(shape)
             .border(1.dp, resolvedBorder, shape)
             .background(resolvedBg)

@@ -6,91 +6,109 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// Sultan Agung 1 Islamic Enterprise Color Palette
-val Emerald950 = Color(0xFF032416)
-val Emerald900 = Color(0xFF063823)
-val Emerald800 = Color(0xFF0A4D30)
-val Emerald700 = Color(0xFF0D5C3A) // Primary Brand
+// SULAONE Unified Brand Palette (aligned with Web Sulaone and core/ui)
+val Emerald950 = Color(0xFF0A1310)
+val Emerald900 = Color(0xFF0F1D18)
+val Emerald800 = Color(0xFF044432)
+val Emerald700 = Color(0xFF06684C) // Heritage Emerald Primary Brand
 val Emerald600 = Color(0xFF107047)
-val Emerald500 = Color(0xFF148554)
-val Emerald400 = Color(0xFF1CB070)
-val Emerald300 = Color(0xFF3ED290)
-val Emerald200 = Color(0xFF7CE4B5)
-val Emerald100 = Color(0xFFC7F4DE)
-val Emerald50 = Color(0xFFEBFBF3)
+val Emerald500 = Color(0xFF0F6B43)
+val Emerald400 = Color(0xFF56CF9E) // Dark Mode Heritage Emerald
+val Emerald300 = Color(0xFF6ED5A2)
+val Emerald200 = Color(0xFF8BE2BA)
+val Emerald100 = Color(0xFFB4F1D5)
+val Emerald50 = Color(0xFFDCF2E9)
 
-val Gold900 = Color(0xFF6B550F)
-val Gold800 = Color(0xFF8C7118)
-val Gold700 = Color(0xFFB39224)
-val Gold600 = Color(0xFFD4AF37) // Secondary Islamic Gold
-val Gold500 = Color(0xFFE8C34E)
-val Gold400 = Color(0xFFF7D97B)
-val Gold300 = Color(0xFFFDE68A)
-val Gold200 = Color(0xFFFEF08A)
-val Gold100 = Color(0xFFFEF8E7)
-val Gold50 = Color(0xFFFFFDF5)
+val Gold900 = Color(0xFF2D1B00)
+val Gold800 = Color(0xFF4D3408)
+val Gold700 = Color(0xFF704A06)
+val Gold600 = Color(0xFF8C5D08) // Wakaf Gold Accent
+val Gold500 = Color(0xFFC89328)
+val Gold400 = Color(0xFFE4B95E) // Dark Mode Wakaf Gold
+val Gold300 = Color(0xFFF4DC9F)
+val Gold200 = Color(0xFFFCE6B8)
+val Gold100 = Color(0xFFFAF0DA)
+val Gold50 = Color(0xFFFDF8EE)
 
-val Slate950 = Color(0xFF080C14)
+// SULAONE Manuscript Paper & Obsidian Forest Neutrals
+val SulaPaperLight = Color(0xFFF6F5F0)
+val SulaSurfaceSubtleLight = Color(0xFFEEECE5)
+val SulaSurfaceContainerLight = Color(0xFFE9E7DF)
+val SulaSurfaceHighLight = Color(0xFFE3E0D7)
+val SulaOutlineLight = Color(0xFFDAD7CC)
+val SulaInkLight = Color(0xFF141815)
+val SulaInkMutedLight = Color(0xFF4B524D)
+
+val SulaCanvasDark = Color(0xFF0E1110)
+val SulaSurfaceDark = Color(0xFF151917)
+val SulaSurfaceLowDark = Color(0xFF1A1F1D)
+val SulaSurfaceHighDark = Color(0xFF1F2522)
+val SulaSurfaceHighestDark = Color(0xFF252B28)
+val SulaOutlineDark = Color(0xFF2D3531)
+val SulaInkDark = Color(0xFFECEEEB)
+val SulaInkMutedDark = Color(0xFFA7B0AA)
+
+val Slate950 = Color(0xFF0E1110)
 val Slate900 = Color(0xFF0F172A)
-val Slate850 = Color(0xFF141E33)
-val Slate800 = Color(0xFF1E293B)
-val Slate700 = Color(0xFF334155)
-val Slate600 = Color(0xFF475569)
-val Slate500 = Color(0xFF64748B)
-val Slate400 = Color(0xFF94A3B8)
-val Slate300 = Color(0xFFCBD5E1)
+val Slate850 = Color(0xFF151917)
+val Slate800 = Color(0xFF1F2522)
+val Slate700 = Color(0xFF2D3531)
+val Slate600 = Color(0xFF4B524D)
+val Slate500 = Color(0xFF646D67)
+val Slate400 = Color(0xFF88928B)
+val Slate300 = Color(0xFFA7B0AA)
 val Slate200 = Color(0xFFE2E8F0)
-val Slate100 = Color(0xFFF1F5F9)
+val Slate100 = Color(0xFFEEECE5)
 val Slate50 = Color(0xFFF8FAFC)
 
-val AccentBlue = Color(0xFF0284C7)
-val AccentPurple = Color(0xFF7C3AED)
-val AccentAmber = Color(0xFFD97706)
-val AccentRose = Color(0xFFE11D48)
-val AccentGreen = Color(0xFF16A34A)
-val AccentCyan = Color(0xFF0891B2)
+val AccentBlue = Color(0xFF1A5699)
+val AccentPurple = Color(0xFF5B4B8A)
+val AccentAmber = Color(0xFF8A5804)
+val AccentRose = Color(0xFFB81D24)
+val AccentGreen = Color(0xFF0F6B43)
+val AccentCyan = Color(0xFF0F6B6B)
 
-// Material 3 Expressive & Modern Glass Tokens
-val GlassLight = Color(0xCCFFFFFF) // 80% opacity white
-val GlassLightElevated = Color(0xE6FFFFFF) // 90% opacity white
-val GlassBorderLight = Color(0x33FFFFFF)
-val GlassDark = Color(0xB3162032) // 70% opacity slate
-val GlassDarkElevated = Color(0xD9162032) // 85% opacity slate
-val GlassBorderDark = Color(0x3338BDF8) // subtle cyan edge
+// Calm Flat Surface Tokens (preserved symbol names for legacy callers)
+val GlassLight = Color(0xF5FFFFFF)
+val GlassLightElevated = Color(0xFFFFFFFF)
+val GlassBorderLight = Color(0xFFDAD7CC)
+val GlassDark = Color(0xF2151917)
+val GlassDarkElevated = Color(0xFF1A1F1D)
+val GlassBorderDark = Color(0xFF2D3531)
 
-// Ambient Glow Tokens
-val EmeraldGlow = Color(0x4D10B981)
-val GoldGlow = Color(0x4DF59E0B)
-val SapphireGlow = Color(0x4D3B82F6)
-val RoseGlow = Color(0x4DF43F5E)
-val PurpleGlow = Color(0x4D8B5CF6)
+// Soft Semantic Tints (preserved symbol names for legacy callers)
+val EmeraldGlow = Color(0x2606684C)
+val GoldGlow = Color(0x26C89328)
+val SapphireGlow = Color(0x261A5699)
+val RoseGlow = Color(0x26B81D24)
+val PurpleGlow = Color(0x265B4B8A)
 
-// Obsidian OLED Dark Tokens
-val ObsidianBackground = Color(0xFF070B12)
-val ObsidianSurface = Color(0xFF0E1422)
-val ObsidianCard = Color(0xFF141C2E)
-val ObsidianCardBorder = Color(0xFF1E293B)
+// Obsidian Forest Dark Tokens (aligned with core/ui DarkColors)
+val ObsidianBackground = SulaCanvasDark
+val ObsidianSurface = SulaSurfaceDark
+val ObsidianCard = SulaSurfaceLowDark
+val ObsidianCardBorder = SulaOutlineDark
 
 val CardSurfaceLight = Color(0xFFFFFFFF)
-val CardSurfaceDark = Color(0xFF141C2E)
-val BackgroundLight = Color(0xFFF8FAFC)
-val BackgroundDark = Color(0xFF070B12)
+val CardSurfaceDark = SulaSurfaceDark
+val BackgroundLight = SulaPaperLight
+val BackgroundDark = SulaCanvasDark
 
-// Islamic Luxury & Floating Component Tokens
-val GoldShimmer = Color(0xFFFDE68A)
-val EmeraldSheen = Color(0xFF34D399)
-val IslamicArchBorder = Color(0x40D4AF37) // 25% gold border
-val CardShadowSubtle = Color(0x14063823) // Soft emerald drop shadow
-val FloatingNavBgLight = Color(0xF5FFFFFF) // 96% frosted white
-val FloatingNavBgDark = Color(0xF50F172A) // 96% frosted slate
-val FloatingNavBorderLight = Color(0x260D5C3A) // 15% emerald outline
-val FloatingNavBorderDark = Color(0x33D4AF37) // 20% gold outline
+// Institutional Surface Accents
+val GoldShimmer = Color(0xFFFCE6B8)
+val EmeraldSheen = Color(0xFF56CF9E)
+val IslamicArchBorder = Color(0x40C89328)
+val CardShadowSubtle = Color(0x10141815)
+val FloatingNavBgLight = Color(0xFFFFFFFF)
+val FloatingNavBgDark = SulaSurfaceDark
+val FloatingNavBorderLight = SulaOutlineLight
+val FloatingNavBorderDark = SulaOutlineDark
 
 fun Color.isDark(): Boolean = (0.299f * red + 0.587f * green + 0.114f * blue) < 0.5f
 
 /**
  * Extended semantic color tokens specific to Sulaone (SMA Islam Sultan Agung 1 Semarang).
- * Includes Islamic brand identity, pedagogical statuses, and luxury gradients.
+ * Aligned with Web Sulaone and core/ui light/dark themes.
  */
 data class SulaoneExtendedColors(
     val islamicGreen: Color,
@@ -102,8 +120,8 @@ data class SulaoneExtendedColors(
     val cardGradientEnd: Color,
     val infoBlue: Color = AccentBlue,
     val brandPurple: Color = AccentPurple,
-    val surfaceSubtle: Color = Slate100,
-    val borderSubtle: Color = Slate200
+    val surfaceSubtle: Color = SulaSurfaceSubtleLight,
+    val borderSubtle: Color = SulaOutlineLight
 )
 
 val LocalSulaoneColors = staticCompositionLocalOf {
@@ -113,12 +131,12 @@ val LocalSulaoneColors = staticCompositionLocalOf {
         successGreen = AccentGreen,
         warningAmber = AccentAmber,
         dangerRose = AccentRose,
-        cardGradientStart = Emerald800,
-        cardGradientEnd = Emerald600,
+        cardGradientStart = Emerald900,
+        cardGradientEnd = Emerald800,
         infoBlue = AccentBlue,
         brandPurple = AccentPurple,
-        surfaceSubtle = Slate100,
-        borderSubtle = Slate200
+        surfaceSubtle = SulaSurfaceSubtleLight,
+        borderSubtle = SulaOutlineLight
     )
 }
 

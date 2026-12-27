@@ -1,9 +1,14 @@
 package com.sultanagung1.sista.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -14,9 +19,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.LifecycleStartStopEffect
 import com.sultanagung1.sista.core.designsystem.SulaonePullToRefreshBox
 import com.sultanagung1.sista.core.sync.SyncManager
@@ -138,57 +145,100 @@ fun HomeContent(
                     .fillMaxSize()
                     .testTag("home_screen_root"),
             ) {
-                LazyColumn(
+                BoxWithConstraints(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = Spacing.xxl),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                    contentAlignment = Alignment.TopCenter,
                 ) {
-                    if (syncHeader != null) item(key = "sync_header") { syncHeader() }
-                    item(key = "header") {
-                        HomeHeader(
-                            greeting = greeting,
-                            name = name,
-                            classroom = classroom,
-                            identifier = identifier,
-                            unreadCount = unreadCount,
-                            onOpenNotifications = { onOpenRoute(Screen.NotificationCenter.route) },
-                        )
-                    }
-                    if (activeClass != null) {
-                        item(key = "active_class") { ActiveClassBanner(activeClass, canScanClassQr) { onOpenRoute(Screen.StudentSessionQrScan.route) } }
-                    }
-                    if (errorMessage != null && todaySchedules.isNotEmpty()) {
-                        item(key = "stale") {
-                            InlineBanner(
-                                message = stringResource(R.string.home_stale_data, errorMessage),
-                                tone = StatusTone.Warning,
-                                actionLabel = stringResource(CoreUiR.string.core_reload),
-                                onAction = onRefresh,
-                                modifier = Modifier.padding(horizontal = Spacing.screen),
+                    val isExpanded = maxWidth >= 640.dp
+                    LazyColumn(
+                        modifier = Modifier
+                            .widthIn(max = 1160.dp)
+                            .fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = Spacing.xxl),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                    ) {
+                        if (syncHeader != null) item(key = "sync_header") { syncHeader() }
+                        item(key = "header") {
+                            HomeHeader(
+                                greeting = greeting,
+                                name = name,
+                                classroom = classroom,
+                                identifier = identifier,
+                                unreadCount = unreadCount,
+                                onOpenNotifications = { onOpenRoute(Screen.NotificationCenter.route) },
                             )
                         }
-                    }
-                    item(key = "today") {
-                        HomeTodayCard(
-                            todaySchedules = todaySchedules,
-                            nowMinutes = nowMinutes,
-                            isLoading = isLoading,
-                            loadError = errorMessage,
-                            onRetry = onRefresh,
-                            onOpenSchedule = { onOpenRoute(Screen.Schedule.route) },
-                        )
-                    }
-                    if (prayerSchedule != null) {
-                        item(key = "prayer_times") { PrayerTimesStrip(prayerSchedule, nowMinutes) }
-                    }
-                    item(key = "quick_actions") {
-                        HomeQuickAccess(
-                            available = quickItems,
-                            usage = usage,
-                            onOpen = onOpenQuickItem,
-                            onOpenAllServices = { onOpenRoute(Screen.ServicesHub.route) },
-                            onResetUsage = onResetUsage,
-                        )
+                        if (activeClass != null) {
+                            item(key = "active_class") { ActiveClassBanner(activeClass, canScanClassQr) { onOpenRoute(Screen.StudentSessionQrScan.route) } }
+                        }
+                        if (errorMessage != null && todaySchedules.isNotEmpty()) {
+                            item(key = "stale") {
+                                InlineBanner(
+                                    message = stringResource(R.string.home_stale_data, errorMessage),
+                                    tone = StatusTone.Warning,
+                                    actionLabel = stringResource(CoreUiR.string.core_reload),
+                                    onAction = onRefresh,
+                                    modifier = Modifier.padding(horizontal = Spacing.screen),
+                                )
+                            }
+                        }
+                        if (isExpanded) {
+                            item(key = "adaptive_panes") {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Column(
+                                        modifier = Modifier.weight(1.15f),
+                                        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                                    ) {
+                                        HomeTodayCard(
+                                            todaySchedules = todaySchedules,
+                                            nowMinutes = nowMinutes,
+                                            isLoading = isLoading,
+                                            loadError = errorMessage,
+                                            onRetry = onRefresh,
+                                            onOpenSchedule = { onOpenRoute(Screen.Schedule.route) },
+                                        )
+                                        if (prayerSchedule != null) {
+                                            PrayerTimesStrip(prayerSchedule, nowMinutes)
+                                        }
+                                    }
+                                    HomeQuickAccess(
+                                        available = quickItems,
+                                        usage = usage,
+                                        onOpen = onOpenQuickItem,
+                                        onOpenAllServices = { onOpenRoute(Screen.ServicesHub.route) },
+                                        onResetUsage = onResetUsage,
+                                        modifier = Modifier.weight(0.85f),
+                                    )
+                                }
+                            }
+                        } else {
+                            item(key = "today") {
+                                HomeTodayCard(
+                                    todaySchedules = todaySchedules,
+                                    nowMinutes = nowMinutes,
+                                    isLoading = isLoading,
+                                    loadError = errorMessage,
+                                    onRetry = onRefresh,
+                                    onOpenSchedule = { onOpenRoute(Screen.Schedule.route) },
+                                )
+                            }
+                            if (prayerSchedule != null) {
+                                item(key = "prayer_times") { PrayerTimesStrip(prayerSchedule, nowMinutes) }
+                            }
+                            item(key = "quick_actions") {
+                                HomeQuickAccess(
+                                    available = quickItems,
+                                    usage = usage,
+                                    onOpen = onOpenQuickItem,
+                                    onOpenAllServices = { onOpenRoute(Screen.ServicesHub.route) },
+                                    onResetUsage = onResetUsage,
+                                )
+                            }
+                        }
                     }
                 }
             }

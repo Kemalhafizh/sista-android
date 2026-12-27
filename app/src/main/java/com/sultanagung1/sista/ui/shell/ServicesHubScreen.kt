@@ -1,9 +1,11 @@
 package com.sultanagung1.sista.ui.shell
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -19,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.testTag
@@ -84,13 +87,20 @@ fun ServicesHubScreen(
                     onRetry = onRetry,
                     modifier = contentModifier,
                 )
-                is CapabilityState.Ready -> ServicesGrid(
-                    capabilities = state.capabilities,
-                    fromCache = state.fromCache,
-                    onOpen = onOpen,
-                    onRetry = onRetry,
+                is CapabilityState.Ready -> Box(
                     modifier = contentModifier,
-                )
+                    contentAlignment = Alignment.TopCenter,
+                ) {
+                    ServicesGrid(
+                        capabilities = state.capabilities,
+                        fromCache = state.fromCache,
+                        onOpen = onOpen,
+                        onRetry = onRetry,
+                        modifier = Modifier
+                            .widthIn(max = 1120.dp)
+                            .fillMaxSize(),
+                    )
+                }
             }
         }
     }
@@ -110,7 +120,7 @@ private fun ServicesGrid(
     }
 
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 152.dp),
+        columns = GridCells.Adaptive(minSize = 156.dp),
         modifier = modifier.testTag("services_grid"),
         contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, bottom = Spacing.xxl),
         horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.md),

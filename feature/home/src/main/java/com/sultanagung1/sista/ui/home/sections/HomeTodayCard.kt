@@ -72,7 +72,7 @@ fun HomeTodayCard(
                 body = stringResource(R.string.home_no_lessons_body),
                 icon = Icons.Outlined.EventAvailable,
             )
-            else -> SistaCard(modifier = Modifier.fillMaxWidth()) {
+            else -> SistaCard(modifier = Modifier.fillMaxWidth(), accentTone = StatusTone.Brand) {
                 lessons.forEachIndexed { index, lesson ->
                     if (index > 0) HorizontalDivider(color = SistaTheme.colors.outlineVariant)
                     val status = ScheduleRules.statusOf(lesson, isToday = true, nowMinutes = nowMinutes)
