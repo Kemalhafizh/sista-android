@@ -95,14 +95,22 @@ fun SistaNavigationRail(
         containerColor = SistaTheme.colors.surfaceContainerLowest,
         header = header,
     ) {
-        Spacer(Modifier.height(Spacing.sm))
+        HorizontalDivider(thickness = 2.dp, color = SistaTheme.colors.primary)
+        Spacer(Modifier.height(Spacing.md))
         entries.forEach { entry ->
             val selected = entry.key == selectedKey
             NavigationRailItem(
                 selected = selected,
                 onClick = { if (!selected) onSelect(entry) },
                 icon = { EntryIcon(entry, selected) },
-                label = { Text(entry.label, style = SistaTheme.typography.labelMedium, maxLines = 1) },
+                label = {
+                    Text(
+                        entry.label,
+                        style = SistaTheme.typography.labelMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 colors = NavigationRailItemDefaults.colors(
                     selectedIconColor = SistaTheme.colors.primary,
                     selectedTextColor = SistaTheme.colors.primary,
@@ -111,6 +119,7 @@ fun SistaNavigationRail(
                     unselectedTextColor = SistaTheme.colors.onSurfaceVariant,
                 ),
             )
+            Spacer(Modifier.height(Spacing.xs))
         }
     }
 }

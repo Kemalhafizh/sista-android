@@ -43,10 +43,10 @@ fun GlassmorphicCard(
     modifier: Modifier = Modifier,
     blurRadius: Dp = 16.dp, // Preserved for API backward compatibility
     tintColor: Color = MaterialTheme.colorScheme.surface,
-    tintAlpha: Float = 0.82f,
+    tintAlpha: Float = 1f,
     borderWidth: Dp = 1.dp,
-    borderColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-    elevation: Dp = 3.dp,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
+    elevation: Dp = 0.dp,
     shape: Shape = RoundedCornerShape(16.dp),
     content: @Composable () -> Unit
 ) {

@@ -23,8 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
-import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import com.sultanagung1.sista.core.designsystem.tokens.SulaoneRadiusTokens
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -57,8 +58,8 @@ fun SulaoneTopBar(
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Surface(
-        color = if (translucent) MaterialTheme.colorScheme.surface.copy(alpha = 0.88f) else MaterialTheme.colorScheme.surface,
-        tonalElevation = if (translucent) 0.dp else 2.dp,
+        color = if (translucent) MaterialTheme.colorScheme.surface.copy(alpha = 0.92f) else MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
       Column {
@@ -110,7 +111,7 @@ fun SulaoneTopBar(
             }
         }
         if (showDivider) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
       }
     }
@@ -121,26 +122,26 @@ fun SulaoneCard(
     modifier: Modifier = Modifier,
     shape: RoundedCornerShape = RoundedCornerShape(16.dp),
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
-    borderColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-    elevation: Dp = 1.dp,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
+    elevation: Dp = 0.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val isDark = MaterialTheme.colorScheme.surface.isDark()
-    val resolvedBg = if (isDark && (backgroundColor == Emerald50 || backgroundColor == Slate50 || backgroundColor == Color.White || backgroundColor == Color(0xFFEBFBF3) || backgroundColor == Color(0xFFF8FAFC))) {
+    val resolvedBg = if (isDark && (backgroundColor == Emerald50 || backgroundColor == Slate50 || backgroundColor == SulaPaperLight || backgroundColor == Color.White || backgroundColor == Color(0xFFEBFBF3) || backgroundColor == Color(0xFFF8FAFC))) {
         MaterialTheme.colorScheme.surface
     } else {
         backgroundColor
     }
-    val resolvedBorder = if (isDark && (borderColor == Emerald200 || borderColor == Slate300 || borderColor == Slate200)) {
-        MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+    val resolvedBorder = if (isDark && (borderColor == Emerald200 || borderColor == Slate300 || borderColor == Slate200 || borderColor == SulaOutlineLight)) {
+        MaterialTheme.colorScheme.outlineVariant
     } else {
         borderColor
     }
 
     val cardModifier = if (onClick != null) {
         modifier
-            .shadow(elevation, shape)
+            .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape) else Modifier)
             .clip(shape)
             .border(1.dp, resolvedBorder, shape)
             .background(resolvedBg)
@@ -148,7 +149,7 @@ fun SulaoneCard(
             .padding(16.dp)
     } else {
         modifier
-            .shadow(elevation, shape)
+            .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape) else Modifier)
             .clip(shape)
             .border(1.dp, resolvedBorder, shape)
             .background(resolvedBg)
@@ -163,22 +164,22 @@ fun SulaoneCard(
 @Composable
 fun SulaoneGradientCard(
     modifier: Modifier = Modifier,
-    brush: Brush = Brush.linearGradient(listOf(Emerald800, Emerald600)),
-    shape: RoundedCornerShape = RoundedCornerShape(20.dp),
+    brush: Brush = SolidColor(Emerald800),
+    shape: RoundedCornerShape = RoundedCornerShape(16.dp),
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val cardModifier = if (onClick != null) {
         modifier
-            .shadow(4.dp, shape)
             .clip(shape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f), shape)
             .background(brush)
             .clickable { onClick() }
             .padding(20.dp)
     } else {
         modifier
-            .shadow(4.dp, shape)
             .clip(shape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f), shape)
             .background(brush)
             .padding(20.dp)
     }
@@ -532,22 +533,11 @@ fun LiveStatusChip(
     modifier: Modifier = Modifier,
     color: Color = AccentGreen
 ) {
-    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "pulse")
-    val alphaAnim by transition.animateFloat(
-        initialValue = 0.4f,
-        targetValue = 1.0f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-            animation = androidx.compose.animation.core.tween(800, easing = androidx.compose.animation.core.EaseInOut),
-            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
-        ),
-        label = "pulse_alpha"
-    )
-
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(50),
-        color = color.copy(alpha = 0.15f),
-        border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.3f))
+        shape = RoundedCornerShape(6.dp),
+        color = color.copy(alpha = 0.12f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.22f))
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -557,12 +547,12 @@ fun LiveStatusChip(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(color.copy(alpha = alphaAnim))
+                    .background(color)
             )
-            Spacer(modifier = Modifier.width(5.dp))
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = text,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium, fontSize = 11.sp),
                 color = color,
                 maxLines = 1,
                 softWrap = false
@@ -582,7 +572,7 @@ fun AnimatedCounterText(
 ) {
     val animatedValue by animateIntAsState(
         targetValue = targetValue,
-        animationSpec = tween(durationMillis = 800, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing),
         label = "counter_anim"
     )
     Text(
@@ -596,20 +586,19 @@ fun AnimatedCounterText(
 @Composable
 fun IslamicArchCard(
     modifier: Modifier = Modifier,
-    brush: Brush = Brush.verticalGradient(listOf(Emerald900, Emerald800)),
-    shape: RoundedCornerShape = RoundedCornerShape(24.dp),
+    brush: Brush = SolidColor(ObsidianSurface),
+    shape: RoundedCornerShape = RoundedCornerShape(16.dp),
     goldBorder: Boolean = true,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val haptics = rememberHapticFeedbackHelper()
     val borderStroke = if (goldBorder) {
-        androidx.compose.foundation.BorderStroke(1.dp, IslamicArchBorder)
+        androidx.compose.foundation.BorderStroke(1.dp, IslamicArchBorder.copy(alpha = 0.45f))
     } else null
 
     Card(
         modifier = modifier
-            .shadow(6.dp, shape, ambientColor = EmeraldGlow, spotColor = EmeraldGlow)
             .then(
                 if (onClick != null) {
                     Modifier.springPressable {
@@ -636,9 +625,9 @@ fun IslamicArchCard(
 @Composable
 fun SulaoneGlassCard(
     modifier: Modifier = Modifier,
-    shape: RoundedCornerShape = RoundedCornerShape(20.dp),
-    backgroundColor: Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-    borderColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+    shape: RoundedCornerShape = RoundedCornerShape(16.dp),
+    backgroundColor: Color = MaterialTheme.colorScheme.surface,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -646,7 +635,6 @@ fun SulaoneGlassCard(
 
     Box(
         modifier = modifier
-            .shadow(2.dp, shape)
             .clip(shape)
             .background(backgroundColor)
             .border(1.dp, borderColor, shape)

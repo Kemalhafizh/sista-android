@@ -1,9 +1,11 @@
 package com.sultanagung1.sista.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -14,36 +16,39 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.designsystem.LifecycleStartStopEffect
 import com.sultanagung1.sista.core.designsystem.SulaonePullToRefreshBox
 import com.sultanagung1.sista.core.sync.SyncManager
 import com.sultanagung1.sista.core.ui.component.InlineBanner
+import com.sultanagung1.sista.core.ui.component.greetingFor
 import com.sultanagung1.sista.core.ui.theme.ShellTheme
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
 import com.sultanagung1.sista.core.util.DateUtils
-import com.sultanagung1.sista.feature.home.R
-import com.sultanagung1.sista.core.ui.R as CoreUiR
 import com.sultanagung1.sista.data.model.ActiveClassSessionDto
 import com.sultanagung1.sista.data.model.PrayerSchedule
 import com.sultanagung1.sista.data.model.ScheduleItem
+import com.sultanagung1.sista.feature.home.R
 import com.sultanagung1.sista.ui.common.SyncStatusHeader
+import com.sultanagung1.sista.ui.home.sections.HomeAdaptivePanes
 import com.sultanagung1.sista.ui.home.sections.HomeHeader
 import com.sultanagung1.sista.ui.home.sections.HomeQuickAccess
 import com.sultanagung1.sista.ui.home.sections.HomeTodayCard
 import com.sultanagung1.sista.ui.home.sections.PrayerTimesStrip
 import com.sultanagung1.sista.ui.home.sections.QuickItem
 import com.sultanagung1.sista.ui.home.sections.STUDENT_QUICK_ITEMS
-import com.sultanagung1.sista.core.ui.component.greetingFor
 import com.sultanagung1.sista.ui.navigation.LocalCapabilityState
 import com.sultanagung1.sista.ui.navigation.Screen
 import com.sultanagung1.sista.ui.navigation.canOpen
 import kotlinx.coroutines.launch
 import java.util.Calendar
+import com.sultanagung1.sista.core.ui.R as CoreUiR
 
 /**
  * The student's Beranda: who is signed in, a class running right now,
@@ -60,13 +65,11 @@ fun HomeScreen(
     val capabilities = LocalCapabilityState.current
     val coroutineScope = rememberCoroutineScope()
 
-    // poll for a running class only while Home is on screen.
     LifecycleStartStopEffect(
         onStart = viewModel::startActiveClassPolling,
         onStop = viewModel::stopActiveClassPolling,
     )
 
-    // Pull-to-refresh follows the real reload and stops when the server answers.
     var refreshRequested by remember { mutableStateOf(false) }
     LaunchedEffect(uiState.isLoading) { if (!uiState.isLoading) refreshRequested = false }
 
@@ -133,62 +136,84 @@ fun HomeContent(
             SulaonePullToRefreshBox(
                 isRefreshing = refreshing,
                 onRefresh = onRefresh,
-                // landing marker for E2E drivers.
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("home_screen_root"),
             ) {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = Spacing.xxl),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-                ) {
-                    if (syncHeader != null) item(key = "sync_header") { syncHeader() }
-                    item(key = "header") {
-                        HomeHeader(
-                            greeting = greeting,
-                            name = name,
-                            classroom = classroom,
-                            identifier = identifier,
-                            unreadCount = unreadCount,
-                            onOpenNotifications = { onOpenRoute(Screen.NotificationCenter.route) },
-                        )
-                    }
-                    if (activeClass != null) {
-                        item(key = "active_class") { ActiveClassBanner(activeClass, canScanClassQr) { onOpenRoute(Screen.StudentSessionQrScan.route) } }
-                    }
-                    if (errorMessage != null && todaySchedules.isNotEmpty()) {
-                        item(key = "stale") {
-                            InlineBanner(
-                                message = stringResource(R.string.home_stale_data, errorMessage),
-                                tone = StatusTone.Warning,
-                                actionLabel = stringResource(CoreUiR.string.core_reload),
-                                onAction = onRefresh,
-                                modifier = Modifier.padding(horizontal = Spacing.screen),
+                BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                    val isExpanded = maxWidth >= 640.dp
+                    LazyColumn(
+                        modifier = Modifier.widthIn(max = 1160.dp).fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = Spacing.xxl),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                    ) {
+                        if (syncHeader != null) item(key = "sync_header") { syncHeader() }
+                        item(key = "header") {
+                            HomeHeader(
+                                greeting = greeting,
+                                name = name,
+                                classroom = classroom,
+                                identifier = identifier,
+                                unreadCount = unreadCount,
+                                onOpenNotifications = { onOpenRoute(Screen.NotificationCenter.route) },
                             )
                         }
-                    }
-                    item(key = "today") {
-                        HomeTodayCard(
-                            todaySchedules = todaySchedules,
-                            nowMinutes = nowMinutes,
-                            isLoading = isLoading,
-                            loadError = errorMessage,
-                            onRetry = onRefresh,
-                            onOpenSchedule = { onOpenRoute(Screen.Schedule.route) },
-                        )
-                    }
-                    if (prayerSchedule != null) {
-                        item(key = "prayer_times") { PrayerTimesStrip(prayerSchedule, nowMinutes) }
-                    }
-                    item(key = "quick_actions") {
-                        HomeQuickAccess(
-                            available = quickItems,
-                            usage = usage,
-                            onOpen = onOpenQuickItem,
-                            onOpenAllServices = { onOpenRoute(Screen.ServicesHub.route) },
-                            onResetUsage = onResetUsage,
-                        )
+                        if (activeClass != null) {
+                            item(key = "active_class") {
+                                ActiveClassBanner(activeClass, canScanClassQr) { onOpenRoute(Screen.StudentSessionQrScan.route) }
+                            }
+                        }
+                        if (errorMessage != null && todaySchedules.isNotEmpty()) {
+                            item(key = "stale") {
+                                InlineBanner(
+                                    message = stringResource(R.string.home_stale_data, errorMessage),
+                                    tone = StatusTone.Warning,
+                                    actionLabel = stringResource(CoreUiR.string.core_reload),
+                                    onAction = onRefresh,
+                                    modifier = Modifier.padding(horizontal = Spacing.screen),
+                                )
+                            }
+                        }
+                        if (isExpanded) {
+                            item(key = "adaptive_panes") {
+                                HomeAdaptivePanes(
+                                    todaySchedules = todaySchedules,
+                                    nowMinutes = nowMinutes,
+                                    isLoading = isLoading,
+                                    errorMessage = errorMessage,
+                                    prayerSchedule = prayerSchedule,
+                                    quickItems = quickItems,
+                                    usage = usage,
+                                    onRefresh = onRefresh,
+                                    onOpenRoute = onOpenRoute,
+                                    onOpenQuickItem = onOpenQuickItem,
+                                    onResetUsage = onResetUsage,
+                                )
+                            }
+                        } else {
+                            item(key = "today") {
+                                HomeTodayCard(
+                                    todaySchedules = todaySchedules,
+                                    nowMinutes = nowMinutes,
+                                    isLoading = isLoading,
+                                    loadError = errorMessage,
+                                    onRetry = onRefresh,
+                                    onOpenSchedule = { onOpenRoute(Screen.Schedule.route) },
+                                )
+                            }
+                            if (prayerSchedule != null) {
+                                item(key = "prayer_times") { PrayerTimesStrip(prayerSchedule, nowMinutes) }
+                            }
+                            item(key = "quick_actions") {
+                                HomeQuickAccess(
+                                    available = quickItems,
+                                    usage = usage,
+                                    onOpen = onOpenQuickItem,
+                                    onOpenAllServices = { onOpenRoute(Screen.ServicesHub.route) },
+                                    onResetUsage = onResetUsage,
+                                )
+                            }
+                        }
                     }
                 }
             }

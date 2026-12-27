@@ -228,7 +228,8 @@ fun StatTile(
     onClick: (() -> Unit)? = null,
 ) {
     val accent = if (tone == StatusTone.Neutral) SistaTheme.colors.onSurfaceVariant else tone.colors().content
-    SistaCard(modifier = modifier, onClick = onClick) {
+    val cardAccentTone = tone.takeIf { it != StatusTone.Neutral }
+    SistaCard(modifier = modifier, onClick = onClick, accentTone = cardAccentTone) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
