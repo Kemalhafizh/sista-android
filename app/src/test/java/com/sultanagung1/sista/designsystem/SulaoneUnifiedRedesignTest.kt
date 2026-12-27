@@ -61,13 +61,17 @@ class SulaoneUnifiedRedesignTest {
     }
 
     @Test
-    fun flagshipScreensUseAdaptiveMultiDeviceLayoutsAndSignatureAccent() {
+    fun flagshipScreensUseQuietHairlineCraftAndAdaptiveMultiDeviceLayouts() {
         val cardSource = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Card.kt").readText()
+        val legacyComponents = File(repoRoot, "core/designsystem/src/main/java/com/sultanagung1/sista/core/designsystem/SulaoneComponents.kt").readText()
         val loginSource = File(repoRoot, "feature/auth/src/main/java/com/sultanagung1/sista/ui/auth/LoginScreen.kt").readText()
         val homeSource = File(repoRoot, "feature/home/src/main/java/com/sultanagung1/sista/ui/home/HomeScreen.kt").readText()
         val hubSource = File(repoRoot, "app/src/main/java/com/sultanagung1/sista/ui/shell/ServicesHubScreen.kt").readText()
 
-        assertTrue("SistaCard must support 2dp SULAONE accentTone", cardSource.contains("accentTone: StatusTone? = null") && cardSource.contains(".height(2.dp)"))
+        assertTrue("SistaCard must keep accentTone API using quiet hairline border", cardSource.contains("accentTone: StatusTone? = null") && cardSource.contains("hairlineBorder"))
+        assertFalse("SistaCard must not draw decorative 2dp top accent stripe on every card", cardSource.contains(".height(2.dp)"))
+        assertFalse("SulaoneComponents must not apply colored EmeraldGlow shadow", legacyComponents.contains("ambientColor = EmeraldGlow"))
+        assertFalse("SulaoneComponents must not use default emerald hue gradient on SulaoneGradientCard", legacyComponents.contains("Brush.linearGradient(listOf(Emerald800, Emerald600))"))
         assertTrue("LoginScreen must adapt layout with BoxWithConstraints", loginSource.contains("BoxWithConstraints") && loginSource.contains("SistaCard("))
         assertTrue("HomeScreen must adapt phone vs tablet with BoxWithConstraints", homeSource.contains("BoxWithConstraints") && homeSource.contains("adaptive_panes"))
         assertTrue("ServicesHubScreen must constrain max grid width on tablets", hubSource.contains("widthIn(max = 1120.dp)"))

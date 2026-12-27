@@ -204,7 +204,7 @@ fun LoginContent(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         SistaCard(
-                            variant = CardVariant.Highlighted,
+                            variant = CardVariant.Filled,
                             modifier = Modifier.weight(0.95f),
                             contentPadding = PaddingValues(Spacing.xxl),
                         ) {
@@ -212,15 +212,15 @@ fun LoginContent(
                             Spacer(Modifier.height(Spacing.xl))
                             Text(
                                 stringResource(R.string.login_title),
-                                style = SistaTheme.typography.headlineSmall,
-                                color = SistaTheme.colors.onPrimaryContainer,
+                                style = SistaTheme.typography.headlineMedium,
+                                color = SistaTheme.colors.onSurface,
                                 modifier = Modifier.semantics { heading() },
                             )
                             Spacer(Modifier.height(Spacing.sm))
                             Text(
                                 stringResource(R.string.login_intro),
                                 style = SistaTheme.typography.bodyMedium,
-                                color = SistaTheme.colors.onPrimaryContainer,
+                                color = SistaTheme.colors.onSurfaceVariant,
                             )
                         }
                         LoginFormCard(
