@@ -7,7 +7,7 @@
       "name": "SistaButtonPrimary",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Button.kt",
       "template": "SistaButton(\n    text = stringResource(R.string.action_save),\n    onClick = onSave,\n    variant = ButtonVariant.Primary,\n    size = ButtonSize.Large,\n)",
-      "notes": "Heritage Emerald primary CTA (#06684C light / #56CF9E dark), 48dp+ WCAG touch target."
+      "notes": "Heritage Cupertino Emerald CTA (#006B4F light / #30D18D dark OLED), 50dp full-width rounded-14dp or iOS 26 CircleShape capsule."
     },
     {
       "component": "SulaButtonSecondary",
@@ -15,7 +15,7 @@
       "name": "SistaButtonSecondary",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Button.kt",
       "template": "SistaButton(\n    text = stringResource(R.string.action_cancel),\n    onClick = onCancel,\n    variant = ButtonVariant.Secondary,\n)",
-      "notes": "Calm hairline secondary button aligned with Web secondary-button."
+      "notes": "SwiftUI .bordered tinted secondary button (12% primary tint) matching Web secondary-button."
     },
     {
       "component": "SulaButtonDanger",
@@ -23,7 +23,7 @@
       "name": "SistaButtonDanger",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Button.kt",
       "template": "SistaButton(\n    text = stringResource(R.string.action_reject),\n    onClick = onReject,\n    variant = ButtonVariant.Danger,\n)",
-      "notes": "Destructive action button (#B81D24 light / #FFB4AB dark) meeting WCAG AA contrast."
+      "notes": "Apple System Red destructive CTA (#D70015 light / #FF6961 dark) meeting WCAG AA contrast."
     },
     {
       "component": "KPI/Kehadiran Hari Ini",
@@ -31,7 +31,7 @@
       "name": "StatTile",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Display.kt",
       "template": "StatTile(\n    label = stringResource(R.string.stat_attendance),\n    value = \"96.4%\",\n    tone = StatusTone.Brand,\n)",
-      "notes": "Tabular KPI card with 2dp SULAONE top hairline accent matching Web stat-card."
+      "notes": "Apple Health inspired 20dp inset grouped tabular metric tile with whisper 0.5dp hairline matching Web stat-card."
     },
     {
       "component": "SulaStatusPill",
@@ -39,7 +39,7 @@
       "name": "StatusPill",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Display.kt",
       "template": "StatusPill(\n    text = stringResource(R.string.status_verified),\n    tone = StatusTone.Success,\n)",
-      "notes": "Sentence-case semantic status pill harmonized across Android and Web."
+      "notes": "Borderless iOS 26 CircleShape tinted status pill harmonized across Android, iOS, and Web."
     },
     {
       "component": "SulaInputField",
@@ -47,7 +47,7 @@
       "name": "SistaTextField",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Input.kt",
       "template": "SistaTextField(\n    value = identifier,\n    onValueChange = onIdentifierChange,\n    label = stringResource(R.string.login_identifier_label),\n)",
-      "notes": "Accessible text field using SistaTheme outline and Heritage Emerald focus state."
+      "notes": "Notch-free Cupertino filled rounded text field with transparent indicator and Heritage Emerald focus state."
     },
     {
       "component": "SulaInlineBanner",
@@ -55,7 +55,7 @@
       "name": "InlineBanner",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Display.kt",
       "template": "InlineBanner(\n    title = title,\n    message = message,\n    tone = StatusTone.Info,\n)",
-      "notes": "Calm semantic inline banner for offline sync, active class sessions, and validation alerts."
+      "notes": "Calm inset grouped inline notice banner with 0.5dp hairline for offline sync, active sessions, and alerts."
     }
   ]
 }

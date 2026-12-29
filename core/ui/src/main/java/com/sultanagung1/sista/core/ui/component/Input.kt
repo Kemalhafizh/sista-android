@@ -1,48 +1,58 @@
 package com.sultanagung1.sista.core.ui.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.ui.res.stringResource
-import com.sultanagung1.sista.core.ui.R
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sultanagung1.sista.core.ui.R
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 
 /**
- * Text input with a persistent label, helper/error text below, and a
- * show/hide toggle for passwords. [errorText] non-null means invalid.
+ * Cupertino filled rounded input field (zero Material border notch or underline).
+ * Uses Apple tertiarySystemFill (#EFEFF4 light / #2C2C2E dark) in continuous 12dp
+ * squircle geometry while preserving full label, helper/error, and semantics parity.
  */
 @Composable
 fun SistaTextField(
@@ -64,15 +74,15 @@ fun SistaTextField(
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
     val isError = errorText != null
-    OutlinedTextField(
+    TextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier
             .fillMaxWidth()
             .semantics { if (errorText != null) error(errorText) },
         enabled = enabled,
-        label = { Text(label) },
-        placeholder = placeholder?.let { { Text(it) } },
+        label = { Text(label, style = SistaTheme.typography.labelMedium) },
+        placeholder = placeholder?.let { { Text(it, style = SistaTheme.typography.bodyLarge) } },
         leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null) } },
         trailingIcon = if (isPassword) {
             {
@@ -84,7 +94,7 @@ fun SistaTextField(
                 }
             }
         } else trailingIcon,
-        supportingText = (errorText ?: helperText)?.let { { Text(it) } },
+        supportingText = (errorText ?: helperText)?.let { { Text(it, style = SistaTheme.typography.bodySmall) } },
         isError = isError,
         singleLine = singleLine,
         minLines = if (singleLine) 1 else minLines,
@@ -95,19 +105,35 @@ fun SistaTextField(
         keyboardActions = keyboardActions,
         shape = SistaTheme.shapes.small,
         textStyle = SistaTheme.typography.bodyLarge,
-        colors = OutlinedTextFieldDefaults.colors(
+        colors = TextFieldDefaults.colors(
             focusedContainerColor = SistaTheme.colors.surfaceContainerLowest,
-            unfocusedContainerColor = SistaTheme.colors.surfaceContainerLowest,
+            unfocusedContainerColor = SistaTheme.colors.surfaceContainerHigh.copy(alpha = 0.68f),
             disabledContainerColor = SistaTheme.colors.surfaceContainerLow,
-            errorContainerColor = SistaTheme.colors.surfaceContainerLowest,
-            unfocusedBorderColor = SistaTheme.colors.outlineVariant,
-            focusedBorderColor = SistaTheme.colors.primary,
-            errorBorderColor = SistaTheme.colors.error,
+            errorContainerColor = SistaTheme.colors.errorContainer,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            disabledIndicatorColor = Color.Transparent,
+            errorIndicatorColor = Color.Transparent,
+            focusedLabelColor = SistaTheme.colors.primary,
+            unfocusedLabelColor = SistaTheme.colors.onSurfaceVariant,
+            errorLabelColor = SistaTheme.colors.error,
+            focusedLeadingIconColor = SistaTheme.colors.primary,
+            unfocusedLeadingIconColor = SistaTheme.colors.onSurfaceVariant,
+            errorLeadingIconColor = SistaTheme.colors.error,
+            focusedTrailingIconColor = SistaTheme.colors.onSurfaceVariant,
+            unfocusedTrailingIconColor = SistaTheme.colors.onSurfaceVariant,
+            errorTrailingIconColor = SistaTheme.colors.error,
+            cursorColor = SistaTheme.colors.primary,
+            errorCursorColor = SistaTheme.colors.error,
         ),
     )
 }
 
-/** Horizontal, scrollable single-choice filter ("Semua", "Hadir", "Izin"…). */
+/**
+ * Single-choice filter:
+ * - 2 to 4 options render as an authentic Apple UISegmentedControl with an elevated thumb.
+ * - 5+ options fall back to a scrollable row of iOS 26 capsule pills.
+ */
 @Composable
 fun <T> FilterChipRow(
     options: List<T>,
@@ -117,24 +143,76 @@ fun <T> FilterChipRow(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.screen),
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(contentPadding),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        options.forEach { option ->
-            SistaFilterChip(
-                selected = option == selected,
-                onClick = { onSelect(option) },
-                text = label(option),
-            )
+    if (options.size in 2..4) {
+        Surface(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(contentPadding),
+            shape = RoundedCornerShape(11.dp),
+            color = SistaTheme.colors.surfaceVariant,
+            tonalElevation = 0.dp,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                options.forEach { option ->
+                    val isSelected = option == selected
+                    Surface(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 34.dp)
+                            .selectable(
+                                selected = isSelected,
+                                role = Role.Tab,
+                                onClick = { onSelect(option) },
+                            ),
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (isSelected) SistaTheme.colors.surfaceBright else Color.Transparent,
+                        shadowElevation = if (isSelected) 1.dp else 0.dp,
+                        tonalElevation = 0.dp,
+                    ) {
+                        Box(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = label(option),
+                                style = SistaTheme.typography.labelMedium.copy(
+                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                ),
+                                color = if (isSelected) SistaTheme.colors.onSurface else SistaTheme.colors.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(contentPadding),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        ) {
+            options.forEach { option ->
+                SistaFilterChip(
+                    selected = option == selected,
+                    onClick = { onSelect(option) },
+                    text = label(option),
+                )
+            }
         }
     }
 }
 
-/** Multi-line wrapping single-choice filter so chip labels never clip at screen edges. */
+/** Multi-line wrapping single-choice filter so capsule labels never clip at screen edges. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> FilterChipFlowRow(
@@ -150,7 +228,7 @@ fun <T> FilterChipFlowRow(
             .fillMaxWidth()
             .padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         options.forEach { option ->
             SistaFilterChip(
@@ -168,24 +246,28 @@ private fun SistaFilterChip(
     onClick: () -> Unit,
     text: String,
 ) {
-    FilterChip(
-        selected = selected,
+    Surface(
         onClick = onClick,
-        label = { Text(text, style = SistaTheme.typography.labelLarge) },
-        shape = RoundedCornerShape(8.dp),
-        colors = FilterChipDefaults.filterChipColors(
-            containerColor = SistaTheme.colors.surfaceContainerLowest,
-            labelColor = SistaTheme.colors.onSurfaceVariant,
-            selectedContainerColor = SistaTheme.colors.primaryContainer,
-            selectedLabelColor = SistaTheme.colors.onPrimaryContainer,
-        ),
-        border = FilterChipDefaults.filterChipBorder(
-            enabled = true,
-            selected = selected,
-            borderColor = SistaTheme.colors.outlineVariant,
-            selectedBorderColor = SistaTheme.colors.primary.copy(alpha = 0.45f),
-            borderWidth = 1.dp,
-            selectedBorderWidth = 1.dp,
-        ),
-    )
+        shape = CircleShape,
+        color = if (selected) SistaTheme.colors.primary else SistaTheme.colors.surfaceContainerLowest,
+        contentColor = if (selected) SistaTheme.colors.onPrimary else SistaTheme.colors.onSurfaceVariant,
+        border = if (selected) null else BorderStroke(0.5.dp, SistaTheme.colors.outlineVariant),
+        tonalElevation = 0.dp,
+    ) {
+        Box(
+            modifier = Modifier
+                .heightIn(min = 36.dp)
+                .padding(horizontal = 14.dp, vertical = 7.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = text,
+                style = SistaTheme.typography.labelMedium.copy(
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
 }

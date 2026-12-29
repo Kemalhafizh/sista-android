@@ -280,6 +280,7 @@ fun AppNavigation(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             if (showBottomBar) {
                 val haptics = rememberHapticFeedbackHelper()
@@ -316,12 +317,12 @@ fun AppNavigation(
                                 style = com.sultanagung1.sista.core.ui.theme.SistaTheme.typography.labelLarge,
                             )
                         },
-                        shape = com.sultanagung1.sista.core.ui.theme.SistaTheme.shapes.medium,
+                        shape = androidx.compose.foundation.shape.CircleShape,
                         containerColor = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.primary,
                         contentColor = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.onPrimary,
                         elevation = FloatingActionButtonDefaults.elevation(
-                            defaultElevation = 1.dp,
-                            pressedElevation = 2.dp,
+                            defaultElevation = 3.dp,
+                            pressedElevation = 5.dp,
                         ),
                         modifier = Modifier.testTag("contextual_fab")
                     )
@@ -343,16 +344,16 @@ fun AppNavigation(
                         header = {
                             Box(
                                 modifier = Modifier
-                                    .padding(top = 12.dp, bottom = 4.dp)
-                                    .size(44.dp)
-                                    .clip(com.sultanagung1.sista.core.ui.theme.SistaTheme.shapes.medium)
-                                    .background(com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.surfaceContainerLowest)
+                                    .padding(top = 8.dp, bottom = 2.dp)
+                                    .size(46.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.surfaceContainer)
                                     .border(
-                                        1.dp,
+                                        0.5.dp,
                                         com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.outlineVariant,
-                                        com.sultanagung1.sista.core.ui.theme.SistaTheme.shapes.medium,
+                                        RoundedCornerShape(14.dp),
                                     )
-                                    .padding(4.dp),
+                                    .padding(5.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Image(
@@ -365,7 +366,7 @@ fun AppNavigation(
                     )
                     VerticalDivider(
                         color = com.sultanagung1.sista.core.ui.theme.SistaTheme.colors.outlineVariant,
-                        thickness = 1.dp
+                        thickness = 0.5.dp
                     )
                 }
             }

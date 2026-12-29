@@ -38,23 +38,23 @@ private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0
     letterSpacing = tracking.em,
 )
 
-/** Material 3 type scale; headings slightly tighter, body at comfortable reading sizes. */
+/** Apple HIG iOS 26 calibrated type scale: crisp Large Title (34sp), clear Body (17sp), calm metadata. */
 internal val SistaTypography = Typography(
-    displayLarge = style(52, 60, FontWeight.SemiBold, -0.02),
-    displayMedium = style(44, 52, FontWeight.SemiBold, -0.02),
-    displaySmall = style(36, 44, FontWeight.SemiBold, -0.015),
-    headlineLarge = style(30, 38, FontWeight.SemiBold, -0.01),
-    headlineMedium = style(26, 34, FontWeight.SemiBold, -0.01),
-    headlineSmall = style(22, 30, FontWeight.SemiBold, -0.005),
-    titleLarge = style(20, 28, FontWeight.SemiBold),
-    titleMedium = style(16, 24, FontWeight.SemiBold),
-    titleSmall = style(14, 20, FontWeight.Medium),
-    bodyLarge = style(16, 24, FontWeight.Normal),
+    displayLarge = style(48, 56, FontWeight.Bold, -0.025),
+    displayMedium = style(40, 48, FontWeight.Bold, -0.022),
+    displaySmall = style(34, 41, FontWeight.Bold, -0.02),
+    headlineLarge = style(28, 34, FontWeight.Bold, -0.018),
+    headlineMedium = style(22, 28, FontWeight.Bold, -0.012),
+    headlineSmall = style(20, 25, FontWeight.SemiBold, -0.01),
+    titleLarge = style(17, 22, FontWeight.SemiBold, -0.01),
+    titleMedium = style(16, 22, FontWeight.SemiBold, -0.005),
+    titleSmall = style(15, 20, FontWeight.Medium),
+    bodyLarge = style(16, 22, FontWeight.Normal),
     bodyMedium = style(14, 20, FontWeight.Normal),
-    bodySmall = style(12, 16, FontWeight.Normal),
-    labelLarge = style(14, 20, FontWeight.Medium),
-    labelMedium = style(12, 16, FontWeight.Medium),
-    labelSmall = style(11, 16, FontWeight.Medium),
+    bodySmall = style(13, 18, FontWeight.Normal),
+    labelLarge = style(15, 20, FontWeight.SemiBold),
+    labelMedium = style(13, 18, FontWeight.Medium),
+    labelSmall = style(11, 14, FontWeight.Medium),
 )
 
 /** Tabular (fixed-width) numerals so scores, clocks, and rupiah figures align vertically. */

@@ -54,8 +54,8 @@ fun SulaoneModalBottomSheet(
         ModalBottomSheet(
             onDismissRequest = onDismiss,
             sheetState = sheetState,
-            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-            containerColor = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             dragHandle = { DragHandle() }
         ) {
             Column(
@@ -68,16 +68,21 @@ fun SulaoneModalBottomSheet(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 8.dp),
+                            .padding(horizontal = 20.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = title,
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
                         )
-                        IconButton(onClick = onDismiss) {
+                        IconButton(
+                            onClick = onDismiss,
+                            modifier = Modifier
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = "Tutup",
@@ -86,7 +91,7 @@ fun SulaoneModalBottomSheet(
                         }
                     }
                 }
-                Box(modifier = Modifier.padding(horizontal = 24.dp)) {
+                Box(modifier = Modifier.padding(horizontal = 20.dp)) {
                     content()
                 }
             }
@@ -94,20 +99,14 @@ fun SulaoneModalBottomSheet(
     }
 }
 
-/**
- * The sheet's own drag-to-dismiss gesture already covers this whole handle
- * area via M3's `SheetState`/`anchoredDraggable`; this composable only
- * supplies the visual, so it doesn't add a second gesture detector here that
- * could steal the touch-down event from the sheet's real drag handling.
- */
 @Composable
 private fun DragHandle() {
     Box(
         modifier = Modifier
-            .padding(vertical = 12.dp)
-            .width(32.dp)
-            .height(4.dp)
+            .padding(vertical = 10.dp)
+            .width(36.dp)
+            .height(5.dp)
             .clip(RoundedCornerShape(50))
-            .background(Slate300)
+            .background(MaterialTheme.colorScheme.outlineVariant)
     )
 }

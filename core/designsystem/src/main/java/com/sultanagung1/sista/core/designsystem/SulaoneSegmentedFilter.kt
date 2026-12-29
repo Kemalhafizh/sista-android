@@ -49,15 +49,14 @@ fun SulaoneSegmentedFilter(
     modifier: Modifier = Modifier,
     icons: List<ImageVector?>? = null
 ) {
-    val cornerRadius = 12.dp
-    val trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-    val borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+    val cornerRadius = 11.dp
+    val trackColor = MaterialTheme.colorScheme.surfaceVariant
+    val thumbColor = MaterialTheme.colorScheme.surfaceBright
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(48.dp)
-            .border(width = 1.dp, color = borderColor, shape = RoundedCornerShape(cornerRadius))
+            .height(40.dp)
             .clip(RoundedCornerShape(cornerRadius))
             .background(trackColor)
     ) {
@@ -65,13 +64,11 @@ fun SulaoneSegmentedFilter(
         val segmentWidth = maxWidth / segmentCount
         val indicatorOffset by animateDpAsState(
             targetValue = segmentWidth * selectedIndex.coerceIn(0, segmentCount - 1),
-            // was a bespoke spring(0.8f, 380f) - consolidated into
-            // the shared subtle tier (0.75f/400f, imperceptibly close).
             animationSpec = SulaoneMotionTokens.springSubtleOf<Dp>(),
             label = "segment_indicator_offset"
         )
 
-        // Sliding pill indicator - the only thing that moves; segments below stay put.
+        // Elevated Cupertino sliding thumb inside the recessed segmented track.
         Box(
             modifier = Modifier
                 .padding(3.dp)
@@ -80,14 +77,15 @@ fun SulaoneSegmentedFilter(
                 .fillMaxHeight()
                 .align(Alignment.CenterStart)
                 .clip(RoundedCornerShape(cornerRadius - 3.dp))
-                .background(Emerald700)
+                .background(thumbColor)
+                .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), RoundedCornerShape(cornerRadius - 3.dp))
         )
 
         Row(modifier = Modifier.fillMaxSize()) {
             options.forEachIndexed { index, option ->
                 val isSelected = index == selectedIndex
                 val contentColor by animateColorAsState(
-                    targetValue = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                    targetValue = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     label = "segment_content_color"
                 )
 
@@ -106,14 +104,14 @@ fun SulaoneSegmentedFilter(
                                 imageVector = icon,
                                 contentDescription = null,
                                 tint = contentColor,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                         }
                         Text(
                             text = option,
-                            style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                             ),
                             color = contentColor
                         )

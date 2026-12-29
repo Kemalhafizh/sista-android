@@ -46,10 +46,10 @@ class Fase66UiOverhaulTest {
 
     @Test
     fun testFase67_TokenParity() {
-        // Assert design token values match Figma specs
-        assertEquals("Slate 50 hex parity", Color(0xFFF8FAFC), Slate50)
-        assertEquals("Slate 200 hex parity", Color(0xFFE2E8F0), Slate200)
-        assertEquals("Slate 900 hex parity", Color(0xFF0F172A), Slate900)
-        assertEquals("Emerald 600 hex parity", Color(0xFF107047), Emerald600)
+        // Assert design token values match Sulaone 2026 Apple HIG iOS 26 specs
+        assertEquals("Slate 50 hex parity", Color(0xFFF2F2F7), Slate50)
+        assertEquals("Slate 200 hex parity", Color(0xFFD1D1D6), Slate200)
+        assertEquals("Slate 900 hex parity", Color(0xFF1C1C1E), Slate900)
+        assertEquals("Emerald 600 hex parity", Color(0xFF007D5C), Emerald600)
     }
 }
