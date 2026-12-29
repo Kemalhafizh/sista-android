@@ -7,7 +7,7 @@
       "name": "SistaButtonPrimary",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Button.kt",
       "template": "SistaButton(\n    text = stringResource(R.string.action_save),\n    onClick = onSave,\n    variant = ButtonVariant.Primary,\n    size = ButtonSize.Large,\n)",
-      "notes": "Heritage Cupertino Emerald CTA (#006B4F light / #30D18D dark OLED), 50dp full-width rounded-14dp or iOS 26 CircleShape capsule."
+      "notes": "Heritage Cupertino Emerald CTA (#006B4F light / #30D18D dark OLED), 50dp full-width rounded-14dp or iOS 27 CircleShape capsule."
     },
     {
       "component": "SulaButtonSecondary",
@@ -39,7 +39,7 @@
       "name": "StatusPill",
       "source": "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Display.kt",
       "template": "StatusPill(\n    text = stringResource(R.string.status_verified),\n    tone = StatusTone.Success,\n)",
-      "notes": "Borderless iOS 26 CircleShape tinted status pill harmonized across Android, iOS, and Web."
+      "notes": "Borderless iOS 27 CircleShape tinted status pill harmonized across Android, iOS, and Web."
     },
     {
       "component": "SulaInputField",

@@ -8,13 +8,15 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /*
- * SISTA iOS-Standard (Apple HIG / iOS 26) colour system.
+ * SISTA iOS-Standard (Apple HIG / iOS 27 & iPadOS 27) colour system.
  *
  * Canvas uses Apple System Grouped light (#F2F2F7) and true OLED dark (#000000)
  * so pure white (#FFFFFF) and elevated graphite (#1C1C1E) inset grouped cards
- * separate cleanly without heavy borders. Heritage Sultan Agung emerald
- * (#006B4F light / #30D18D dark) serves as the unified tint color across
- * Android Hanyakra and the upcoming iOS SwiftUI app.
+ * separate cleanly without heavy borders. Floating Liquid Glass chrome uses
+ * less-transparent frosted surfaces (#FFFFFF light / lighter dark glass #323236
+ * in dark mode) with defined edges and recessed selected pills (#0D3828 dark).
+ * Heritage Sultan Agung emerald (#006B4F light / #30D18D dark) serves as the
+ * unified tint color across Android Hanyakra and the upcoming iOS SwiftUI app.
  * Every role pair (x / onX) meets WCAG AA (4.5:1) for body text in both themes.
  */
 
@@ -87,7 +89,7 @@ internal val DarkColors: ColorScheme = darkColorScheme(
     outline = Color(0xFF636366),
     outlineVariant = Color(0xFF303034),
     scrim = Color(0xFF000000),
-    surfaceBright = Color(0xFF3A3A3C),
+    surfaceBright = Color(0xFF323236),
     surfaceDim = Color(0xFF000000),
     surfaceContainerLowest = Color(0xFF1C1C1E),
     surfaceContainerLow = Color(0xFF242426),

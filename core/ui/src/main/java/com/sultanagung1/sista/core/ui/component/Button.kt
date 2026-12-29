@@ -39,9 +39,9 @@ enum class ButtonSize(val minHeight: Int, val horizontalPadding: Int) {
 }
 
 /**
- * Apple HIG / iOS 26 button family:
+ * Apple HIG / iOS 27 button family:
  * - Full-width primary CTAs use continuous 14dp squircles (50dp height).
- * - Compact inline controls use iOS 26 capsule pills (CircleShape).
+ * - Compact inline controls use iOS 27 capsule pills (CircleShape).
  * - Secondary mirrors SwiftUI `.buttonStyle(.bordered)` soft brand tint.
  */
 @Composable

@@ -55,9 +55,10 @@ data class NavEntry(
 )
 
 /**
- * iOS 26 floating Liquid Glass capsule tab bar for phones.
- * Inset from screen edges with a crisp 0.5dp specular rim and soft elevation,
- * matching Apple HIG iOS 26 conventions for seamless Android/iOS parity.
+ * iOS 27 floating Liquid Glass capsule tab bar for phones.
+ * Uses iOS 27's less-transparent frosted surface (`surfaceBright`), defined 0.75dp
+ * border edge rather than heavy drop shadow, lighter dark-mode glass, and a recessed
+ * tinted selected pill (`primaryContainer`) for crisp legibility across light & dark.
  */
 @Composable
 fun SistaNavigationBar(
@@ -76,9 +77,9 @@ fun SistaNavigationBar(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = CircleShape,
-            color = SistaTheme.colors.surfaceContainerLowest.copy(alpha = 0.94f),
-            border = BorderStroke(0.5.dp, SistaTheme.colors.outlineVariant),
-            shadowElevation = 6.dp,
+            color = SistaTheme.colors.surfaceBright.copy(alpha = 0.96f),
+            border = BorderStroke(0.75.dp, SistaTheme.colors.outline.copy(alpha = 0.45f)),
+            shadowElevation = 2.dp,
             tonalElevation = 0.dp,
         ) {
             Row(
@@ -96,7 +97,7 @@ fun SistaNavigationBar(
                             .weight(1f)
                             .heightIn(min = 50.dp)
                             .clip(CircleShape)
-                            .background(if (selected) SistaTheme.colors.primary.copy(alpha = 0.11f) else Color.Transparent)
+                            .background(if (selected) SistaTheme.colors.primaryContainer else Color.Transparent)
                             .selectable(
                                 selected = selected,
                                 role = Role.Tab,
@@ -125,8 +126,8 @@ fun SistaNavigationBar(
 }
 
 /**
- * iPadOS 26 NavigationSplitView-style compact sidebar for tablets and unfolded foldables.
- * Shares the same destinations and rounded tinted selection pills as SwiftUI sidebars.
+ * iPadOS 27 / iOS 27 landscape edge-to-edge NavigationSplitView sidebar for tablets and foldables.
+ * Follows Apple's June 2026 HIG update with accent-colored sidebar icons and rounded selection pills.
  */
 @Composable
 fun SistaNavigationRail(
@@ -160,12 +161,17 @@ fun SistaNavigationRail(
             ) {
                 entries.forEach { entry ->
                     val selected = entry.key == selectedKey
-                    val contentColor = if (selected) SistaTheme.colors.primary else SistaTheme.colors.onSurfaceVariant
+                    val iconTint = if (selected) {
+                        SistaTheme.colors.primary
+                    } else {
+                        SistaTheme.colors.primary.copy(alpha = 0.72f)
+                    }
+                    val labelColor = if (selected) SistaTheme.colors.primary else SistaTheme.colors.onSurfaceVariant
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
-                            .background(if (selected) SistaTheme.colors.primary.copy(alpha = 0.12f) else Color.Transparent)
+                            .background(if (selected) SistaTheme.colors.primaryContainer else Color.Transparent)
                             .selectable(
                                 selected = selected,
                                 role = Role.Tab,
@@ -175,14 +181,14 @@ fun SistaNavigationRail(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        EntryIcon(entry, selected, tint = contentColor)
+                        EntryIcon(entry, selected, tint = iconTint)
                         Spacer(Modifier.height(4.dp))
                         Text(
                             text = entry.label,
                             style = SistaTheme.typography.labelSmall.copy(
                                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                             ),
-                            color = contentColor,
+                            color = labelColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

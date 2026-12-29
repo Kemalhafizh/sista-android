@@ -33,10 +33,10 @@ import com.sultanagung1.sista.core.ui.R
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 
 /**
- * iOS 26 Navigation Bar:
+ * iOS 27 Navigation Bar & Uniform Scroll-Edge Toolbar:
  * - [large] renders Apple's 34sp bold Large Title that collapses smoothly on scroll.
  * - Detail screens ([onBack] != null, no subtitle) center the 17sp SemiBold inline title
- *   with a translucent circular Cupertino back chevron button on the leading edge.
+ *   with a clearly bordered iOS 27 circular Cupertino back chevron button on the leading edge.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,9 +69,9 @@ fun SistaTopBar(
                             role = Role.Button
                         },
                     shape = CircleShape,
-                    color = SistaTheme.colors.surfaceContainerLowest.copy(alpha = 0.92f),
-                    border = BorderStroke(0.5.dp, SistaTheme.colors.outlineVariant),
-                    shadowElevation = 1.dp,
+                    color = SistaTheme.colors.surfaceBright.copy(alpha = 0.96f),
+                    border = BorderStroke(0.75.dp, SistaTheme.colors.outline.copy(alpha = 0.45f)),
+                    shadowElevation = 0.dp,
                     tonalElevation = 0.dp,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -87,8 +87,8 @@ fun SistaTopBar(
         }
     }
     val colors = TopAppBarDefaults.topAppBarColors(
-        containerColor = if (translucent) SistaTheme.colors.surface.copy(alpha = 0.88f) else SistaTheme.colors.surface,
-        scrolledContainerColor = if (translucent) SistaTheme.colors.surfaceContainerLowest.copy(alpha = 0.94f) else SistaTheme.colors.surfaceContainerLowest,
+        containerColor = if (translucent) SistaTheme.colors.surfaceBright.copy(alpha = 0.92f) else SistaTheme.colors.surface,
+        scrolledContainerColor = SistaTheme.colors.surfaceBright.copy(alpha = 0.96f),
         titleContentColor = SistaTheme.colors.onSurface,
         actionIconContentColor = SistaTheme.colors.primary,
     )

@@ -132,7 +132,7 @@ fun SistaTextField(
 /**
  * Single-choice filter:
  * - 2 to 4 options render as an authentic Apple UISegmentedControl with an elevated thumb.
- * - 5+ options fall back to a scrollable row of iOS 26 capsule pills.
+ * - 5+ options fall back to a scrollable row of iOS 27 capsule pills.
  */
 @Composable
 fun <T> FilterChipRow(

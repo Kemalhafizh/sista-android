@@ -38,7 +38,7 @@ private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0
     letterSpacing = tracking.em,
 )
 
-/** Apple HIG iOS 26 calibrated type scale: crisp Large Title (34sp), clear Body (17sp), calm metadata. */
+/** Apple HIG iOS 27 calibrated type scale: crisp Large Title (34sp), Apple 17sp Body, emphasized weights. */
 internal val SistaTypography = Typography(
     displayLarge = style(48, 56, FontWeight.Bold, -0.025),
     displayMedium = style(40, 48, FontWeight.Bold, -0.022),
@@ -49,8 +49,8 @@ internal val SistaTypography = Typography(
     titleLarge = style(17, 22, FontWeight.SemiBold, -0.01),
     titleMedium = style(16, 22, FontWeight.SemiBold, -0.005),
     titleSmall = style(15, 20, FontWeight.Medium),
-    bodyLarge = style(16, 22, FontWeight.Normal),
-    bodyMedium = style(14, 20, FontWeight.Normal),
+    bodyLarge = style(17, 23, FontWeight.Normal),
+    bodyMedium = style(15, 20, FontWeight.Normal),
     bodySmall = style(13, 18, FontWeight.Normal),
     labelLarge = style(15, 20, FontWeight.SemiBold),
     labelMedium = style(13, 18, FontWeight.Medium),

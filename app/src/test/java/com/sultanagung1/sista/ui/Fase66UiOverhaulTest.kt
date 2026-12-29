@@ -46,7 +46,7 @@ class Fase66UiOverhaulTest {
 
     @Test
     fun testFase67_TokenParity() {
-        // Assert design token values match Sulaone 2026 Apple HIG iOS 26 specs
+        // Assert design token values match Sulaone 2026 Apple HIG iOS 27 specs
         assertEquals("Slate 50 hex parity", Color(0xFFF2F2F7), Slate50)
         assertEquals("Slate 200 hex parity", Color(0xFFD1D1D6), Slate200)
         assertEquals("Slate 900 hex parity", Color(0xFF1C1C1E), Slate900)

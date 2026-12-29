@@ -25,7 +25,7 @@ class SulaoneUnifiedRedesignTest {
         .first { File(it, "settings.gradle").exists() || File(it, "settings.gradle.kts").exists() }
 
     @Test
-    fun legacyDesignSystemHarmonizesWithAppleHigIos26Palette() {
+    fun legacyDesignSystemHarmonizesWithAppleHigIos27Palette() {
         assertEquals(Color(0xFF006B4F), Emerald700)
         assertEquals(Color(0xFF30D18D), Emerald400)
         assertEquals(Color(0xFF9A5B00), Gold600)
@@ -61,7 +61,7 @@ class SulaoneUnifiedRedesignTest {
     }
 
     @Test
-    fun flagshipComponentsAdoptIos26CupertinoCraftAndAdaptiveMultiDeviceLayouts() {
+    fun flagshipComponentsAdoptIos27CupertinoCraftAndAdaptiveMultiDeviceLayouts() {
         val cardSource = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Card.kt").readText()
         val navComponentSource = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Navigation.kt").readText()
         val topBarSource = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/TopBar.kt").readText()
@@ -76,7 +76,7 @@ class SulaoneUnifiedRedesignTest {
         assertTrue("SistaCard must use quiet 0.5dp hairline borders", cardSource.contains("accentTone: StatusTone? = null") && cardSource.contains("0.5.dp"))
         assertFalse("SistaCard must not draw decorative 2dp top accent stripe", cardSource.contains(".height(2.dp)"))
         assertFalse("SulaoneMetricCard must not draw decorative 2dp top accent stripe", metricCardSource.contains(".fillMaxWidth()\n                    .height(2.dp)") || metricCardSource.contains(".fillMaxWidth().height(2.dp)"))
-        assertTrue("SistaNavigationBar must render iOS 26 floating capsule tab bar", navComponentSource.contains("CircleShape") && navComponentSource.contains("shadowElevation"))
+        assertTrue("SistaNavigationBar must render iOS 27 floating capsule with defined border and recessed active pill", navComponentSource.contains("CircleShape") && navComponentSource.contains("surfaceBright") && navComponentSource.contains("0.75.dp") && navComponentSource.contains("primaryContainer"))
         assertFalse("SistaNavigationRail must not draw decorative 2dp horizontal divider", navComponentSource.contains("thickness = 2.dp"))
         assertTrue("SistaTopBar must use Cupertino auto-mirrored back chevron", topBarSource.contains("KeyboardArrowLeft") && topBarSource.contains("CenterAlignedTopAppBar"))
         assertTrue("SistaTextField must use notch-free filled Cupertino TextField", inputSource.contains("TextField(") && !inputSource.contains("OutlinedTextField("))

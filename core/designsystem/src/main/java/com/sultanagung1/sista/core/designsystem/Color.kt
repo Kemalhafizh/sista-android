@@ -6,7 +6,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// SULAONE iOS-Standard (Apple HIG iOS 26) Brand Palette (synced 1:1 with core/ui and Web Sulaone)
+// SULAONE iOS-Standard (Apple HIG iOS 27 / iPadOS 27) Brand Palette (synced 1:1 with core/ui and Web Sulaone)
 val Emerald950 = Color(0xFF001A12)
 val Emerald900 = Color(0xFF00291B)
 val Emerald800 = Color(0xFF004431)
@@ -68,13 +68,13 @@ val AccentRose = Color(0xFFD70015)
 val AccentGreen = Color(0xFF1E7E34)
 val AccentCyan = Color(0xFF007A8C)
 
-// Liquid Glass / Frosted Chrome Tokens (strictly for floating navigation & controls)
-val GlassLight = Color(0xF0FFFFFF)
+// iOS 27 Liquid Glass / Frosted Chrome Tokens (less transparent by default, lighter dark glass)
+val GlassLight = Color(0xF5FFFFFF)
 val GlassLightElevated = Color(0xFFFFFFFF)
-val GlassBorderLight = Color(0xFFDCDCE2)
-val GlassDark = Color(0xF01C1C1E)
-val GlassDarkElevated = Color(0xFF2C2C2E)
-val GlassBorderDark = Color(0xFF38383A)
+val GlassBorderLight = Color(0xFFC8C8D0)
+val GlassDark = Color(0xF5323236)
+val GlassDarkElevated = Color(0xFF3A3A3E)
+val GlassBorderDark = Color(0xFF4A4A4F)
 
 // Soft Semantic Tints (preserved symbol names for legacy callers)
 val EmeraldGlow = Color(0x1F006B4F)
@@ -99,10 +99,10 @@ val GoldShimmer = Color(0xFFFFE3B3)
 val EmeraldSheen = Color(0xFF30D18D)
 val IslamicArchBorder = Color(0x339A5B00)
 val CardShadowSubtle = Color(0x10000000)
-val FloatingNavBgLight = Color(0xF0FFFFFF)
-val FloatingNavBgDark = Color(0xF01C1C1E)
-val FloatingNavBorderLight = SulaOutlineLight
-val FloatingNavBorderDark = SulaOutlineDark
+val FloatingNavBgLight = Color(0xF5FFFFFF)
+val FloatingNavBgDark = Color(0xF5323236)
+val FloatingNavBorderLight = GlassBorderLight
+val FloatingNavBorderDark = GlassBorderDark
 
 fun Color.isDark(): Boolean = (0.299f * red + 0.587f * green + 0.114f * blue) < 0.5f
 
