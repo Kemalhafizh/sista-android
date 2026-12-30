@@ -1,6 +1,9 @@
 package com.sultanagung1.sista.core.ui.component
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,8 +22,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -28,6 +34,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.ui.R
+import com.sultanagung1.sista.core.ui.theme.SistaMotion
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 
@@ -43,6 +50,7 @@ enum class ButtonSize(val minHeight: Int, val horizontalPadding: Int) {
  * - Full-width primary CTAs use continuous 14dp squircles (50dp height).
  * - Compact inline controls use iOS 27 capsule pills (CircleShape).
  * - Secondary mirrors SwiftUI `.buttonStyle(.bordered)` soft brand tint.
+ * - Tactile fluid spring compression (0.97f) on press for native iOS feel.
  */
 @Composable
 fun SistaButton(
@@ -57,9 +65,20 @@ fun SistaButton(
     fullWidth: Boolean = false,
 ) {
     val processing = stringResource(R.string.core_processing)
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed && enabled && !loading) 0.97f else 1f,
+        animationSpec = SistaMotion.pressSpring(),
+        label = "sista_button_press_scale",
+    )
     val sized = modifier
         .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
         .heightIn(min = size.minHeight.dp)
+        .graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        }
         .semantics { if (loading) stateDescription = processing }
     val padding = PaddingValues(horizontal = size.horizontalPadding.dp)
     val click = { if (!loading) onClick() }
@@ -80,6 +99,7 @@ fun SistaButton(
             enabled = enabled,
             shape = shape,
             elevation = flatElevation,
+            interactionSource = interactionSource,
             colors = ButtonDefaults.buttonColors(
                 containerColor = SistaTheme.colors.primary,
                 contentColor = SistaTheme.colors.onPrimary,
@@ -95,6 +115,7 @@ fun SistaButton(
             enabled = enabled,
             shape = shape,
             elevation = flatElevation,
+            interactionSource = interactionSource,
             colors = ButtonDefaults.buttonColors(
                 containerColor = SistaTheme.colors.primary.copy(alpha = 0.12f),
                 contentColor = SistaTheme.colors.primary,
@@ -109,6 +130,7 @@ fun SistaButton(
             modifier = sized,
             enabled = enabled,
             shape = shape,
+            interactionSource = interactionSource,
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = SistaTheme.colors.surfaceContainerLowest,
                 contentColor = SistaTheme.colors.onSurface,
@@ -122,6 +144,7 @@ fun SistaButton(
             modifier = sized,
             enabled = enabled,
             shape = shape,
+            interactionSource = interactionSource,
             colors = ButtonDefaults.textButtonColors(contentColor = SistaTheme.colors.primary),
             contentPadding = padding,
         ) { label() }
@@ -132,6 +155,7 @@ fun SistaButton(
             enabled = enabled,
             shape = shape,
             elevation = flatElevation,
+            interactionSource = interactionSource,
             contentPadding = padding,
             colors = ButtonDefaults.buttonColors(
                 containerColor = SistaTheme.colors.error,

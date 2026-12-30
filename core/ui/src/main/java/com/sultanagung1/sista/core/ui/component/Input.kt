@@ -1,16 +1,25 @@
 package com.sultanagung1.sista.core.ui.component
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -29,11 +38,13 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,6 +57,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sultanagung1.sista.core.ui.R
+import com.sultanagung1.sista.core.ui.theme.SistaMotion
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 
@@ -144,6 +156,7 @@ fun <T> FilterChipRow(
     contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.screen),
 ) {
     if (options.size in 2..4) {
+        val selectedIndex = options.indexOf(selected).coerceAtLeast(0)
         Surface(
             modifier = modifier
                 .fillMaxWidth()
@@ -152,31 +165,56 @@ fun <T> FilterChipRow(
             color = SistaTheme.colors.surfaceVariant,
             tonalElevation = 0.dp,
         ) {
-            Row(
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(3.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                verticalAlignment = Alignment.CenterVertically,
             ) {
-                options.forEach { option ->
-                    val isSelected = option == selected
-                    Surface(
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 34.dp)
-                            .selectable(
-                                selected = isSelected,
-                                role = Role.Tab,
-                                onClick = { onSelect(option) },
-                            ),
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (isSelected) SistaTheme.colors.surfaceBright else Color.Transparent,
-                        shadowElevation = if (isSelected) 1.dp else 0.dp,
-                        tonalElevation = 0.dp,
-                    ) {
+                val count = options.size.coerceAtLeast(1)
+                val gap = 2.dp
+                val segmentWidth = (maxWidth - gap * (count - 1)) / count
+                val thumbOffset by animateDpAsState(
+                    targetValue = (segmentWidth + gap) * selectedIndex,
+                    animationSpec = SistaMotion.fluidSpring(),
+                    label = "cupertino_segment_thumb_offset",
+                )
+
+                Surface(
+                    modifier = Modifier
+                        .offset(x = thumbOffset)
+                        .width(segmentWidth)
+                        .height(34.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    color = SistaTheme.colors.surfaceBright,
+                    shadowElevation = 1.dp,
+                    tonalElevation = 0.dp,
+                ) {}
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(gap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    options.forEach { option ->
+                        val isSelected = option == selected
+                        val labelColor by animateColorAsState(
+                            targetValue = if (isSelected) SistaTheme.colors.onSurface else SistaTheme.colors.onSurfaceVariant,
+                            animationSpec = SistaMotion.colorTween(180),
+                            label = "cupertino_segment_label_color",
+                        )
+                        val interactionSource = remember(option) { MutableInteractionSource() }
                         Box(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 34.dp)
+                                .selectable(
+                                    selected = isSelected,
+                                    interactionSource = interactionSource,
+                                    indication = null,
+                                    role = Role.Tab,
+                                    onClick = { onSelect(option) },
+                                )
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -184,7 +222,7 @@ fun <T> FilterChipRow(
                                 style = SistaTheme.typography.labelMedium.copy(
                                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                                 ),
-                                color = if (isSelected) SistaTheme.colors.onSurface else SistaTheme.colors.onSurfaceVariant,
+                                color = labelColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -246,12 +284,34 @@ private fun SistaFilterChip(
     onClick: () -> Unit,
     text: String,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.95f else 1f,
+        animationSpec = SistaMotion.pressSpring(),
+        label = "sista_chip_press_scale",
+    )
+    val containerColor by animateColorAsState(
+        targetValue = if (selected) SistaTheme.colors.primary else SistaTheme.colors.surfaceContainerLowest,
+        animationSpec = SistaMotion.colorTween(180),
+        label = "sista_chip_bg",
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) SistaTheme.colors.onPrimary else SistaTheme.colors.onSurfaceVariant,
+        animationSpec = SistaMotion.colorTween(180),
+        label = "sista_chip_fg",
+    )
     Surface(
         onClick = onClick,
+        modifier = Modifier.graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        },
         shape = CircleShape,
-        color = if (selected) SistaTheme.colors.primary else SistaTheme.colors.surfaceContainerLowest,
-        contentColor = if (selected) SistaTheme.colors.onPrimary else SistaTheme.colors.onSurfaceVariant,
+        color = containerColor,
+        contentColor = contentColor,
         border = if (selected) null else BorderStroke(0.5.dp, SistaTheme.colors.outlineVariant),
+        interactionSource = interactionSource,
         tonalElevation = 0.dp,
     ) {
         Box(

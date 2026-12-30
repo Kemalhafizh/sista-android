@@ -107,4 +107,21 @@ class SulaoneUnifiedRedesignTest {
         assertTrue("AppNavigation NavigationRail header must render official logo_kotak crest", navSource.contains("DesignR.drawable.logo_kotak"))
         assertTrue("SulaoneExecutiveHeader must render official logo_kotak crest", execHeaderSource.contains("R.drawable.logo_kotak"))
     }
+
+    @Test
+    fun fluidIos27SpringMotionAndGlidingControlsAreConfigured() {
+        val motionTokens = File(repoRoot, "core/designsystem/src/main/java/com/sultanagung1/sista/core/designsystem/tokens/SulaoneDesignTokens.kt").readText()
+        val navTransitions = File(repoRoot, "core/designsystem/src/main/java/com/sultanagung1/sista/core/motion/MotionTransitions.kt").readText()
+        val uiMotion = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/theme/Motion.kt").readText()
+        val navBar = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Navigation.kt").readText()
+        val inputSource = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Input.kt").readText()
+        val buttonSource = File(repoRoot, "core/ui/src/main/java/com/sultanagung1/sista/core/ui/component/Button.kt").readText()
+
+        assertTrue("SulaoneMotionTokens must provide springFluidOf and cupertinoEase", motionTokens.contains("fun <T> springFluidOf") && motionTokens.contains("cupertinoEase"))
+        assertTrue("SulaoneNavTransitions must use springFluidOf and parallax depth", navTransitions.contains("SulaoneMotionTokens.springFluidOf()") && navTransitions.contains("fullSize / 4"))
+        assertTrue("core:ui Motion.kt must define SistaMotion.fluidSpring", uiMotion.contains("object SistaMotion") && uiMotion.contains("fun <T> fluidSpring"))
+        assertTrue("SistaNavigationBar must animate gliding active pill", navBar.contains("animateDpAsState") && navBar.contains("ios27_tab_pill_offset"))
+        assertTrue("SistaSegmentedControl must animate gliding thumb", inputSource.contains("animateDpAsState") && inputSource.contains("cupertino_segment_thumb_offset"))
+        assertTrue("SistaButton must provide tactile spring press compression", buttonSource.contains("collectIsPressedAsState") && buttonSource.contains("sista_button_press_scale"))
+    }
 }

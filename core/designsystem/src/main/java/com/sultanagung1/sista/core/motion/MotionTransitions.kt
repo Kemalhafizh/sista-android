@@ -69,95 +69,142 @@ fun Modifier.sulaoneSharedBounds(
 }
 
 object SulaoneNavTransitions {
+    /**
+     * iOS 27 Cupertino fluid push: incoming screen glides smoothly from the trailing edge
+     * on a critically damped spring while the underlying screen recedes with 25% parallax depth.
+     */
     val enterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         slideIntoContainer(
             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-            animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing)
-        ) + fadeIn(animationSpec = tween(220))
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeIn(
+            initialAlpha = 0.2f,
+            animationSpec = tween(durationMillis = 180, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     val exitTransition: AnimatedContentTransitionScope<*>.() -> ExitTransition = {
         slideOutOfContainer(
             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-            animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing)
-        ) + fadeOut(animationSpec = tween(220))
+            targetOffset = { fullSize -> fullSize / 4 },
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeOut(
+            targetAlpha = 0.86f,
+            animationSpec = tween(durationMillis = 260, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     val popEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         slideIntoContainer(
             towards = AnimatedContentTransitionScope.SlideDirection.End,
-            animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing)
-        ) + fadeIn(animationSpec = tween(220))
+            initialOffset = { fullSize -> fullSize / 4 },
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeIn(
+            initialAlpha = 0.86f,
+            animationSpec = tween(durationMillis = 220, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     val popExitTransition: AnimatedContentTransitionScope<*>.() -> ExitTransition = {
         slideOutOfContainer(
             towards = AnimatedContentTransitionScope.SlideDirection.End,
-            animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing)
-        ) + fadeOut(animationSpec = tween(220))
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeOut(
+            targetAlpha = 0.2f,
+            animationSpec = tween(durationMillis = 220, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     /**
-     * Crossfade transition for Bottom Navigation tab switching.
-     * Instantaneous and smooth without jarring horizontal slides.
+     * Fluid iOS 27 crossfade + subtle scale settle for floating capsule tab switching.
+     * Responsive without jarring horizontal slides.
      */
     val tabEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
-        fadeIn(animationSpec = tween(durationMillis = 150, easing = LinearEasing))
+        fadeIn(
+            animationSpec = tween(durationMillis = 210, easing = SulaoneMotionTokens.cupertinoEase),
+        ) + scaleIn(
+            initialScale = 0.985f,
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        )
     }
 
     val tabExitTransition: AnimatedContentTransitionScope<*>.() -> ExitTransition = {
-        fadeOut(animationSpec = tween(durationMillis = 150, easing = LinearEasing))
+        fadeOut(
+            animationSpec = tween(durationMillis = 160, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     /**
-     * Sub-page navigation entry transition with smooth slide and morph.
+     * Sub-page navigation entry transition with fluid iOS 27 spring parallax.
      */
     val subPageEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         slideIntoContainer(
             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-            animationSpec = tween(durationMillis = 300, easing = FastOutSlowInEasing)
-        ) + fadeIn(animationSpec = tween(220))
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeIn(
+            initialAlpha = 0.2f,
+            animationSpec = tween(durationMillis = 180, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     val subPageExitTransition: AnimatedContentTransitionScope<*>.() -> ExitTransition = {
         slideOutOfContainer(
             towards = AnimatedContentTransitionScope.SlideDirection.Start,
-            animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing)
-        ) + fadeOut(animationSpec = tween(200))
+            targetOffset = { fullSize -> fullSize / 4 },
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeOut(
+            targetAlpha = 0.86f,
+            animationSpec = tween(durationMillis = 240, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     /**
-     * Modal and Dialog entry with centered scale up and smooth fade.
+     * Modal and Dialog entry with restrained iOS 27 spring scale and clean fade.
      */
     val modalEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
         scaleIn(
-            initialScale = 0.85f,
-            animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing)
-        ) + fadeIn(animationSpec = tween(220))
+            initialScale = 0.94f,
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeIn(
+            animationSpec = tween(durationMillis = 190, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     val modalExitTransition: AnimatedContentTransitionScope<*>.() -> ExitTransition = {
         scaleOut(
-            targetScale = 0.85f,
-            animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing)
-        ) + fadeOut(animationSpec = tween(200))
+            targetScale = 0.95f,
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeOut(
+            animationSpec = tween(durationMillis = 160, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     /**
-     * Predictive back gesture preview with subtle shrink animation (Android 14+).
+     * Predictive back & iOS swipe-back transition: top screen glides smoothly out while
+     * the underlying screen restores from 25% parallax and subtle depth scale.
      */
     val predictiveBackPopEnterTransition: AnimatedContentTransitionScope<*>.() -> EnterTransition = {
-        scaleIn(
-            initialScale = 0.92f,
-            animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing)
-        ) + fadeIn(animationSpec = tween(220))
+        slideIntoContainer(
+            towards = AnimatedContentTransitionScope.SlideDirection.End,
+            initialOffset = { fullSize -> fullSize / 4 },
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + scaleIn(
+            initialScale = 0.97f,
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeIn(
+            initialAlpha = 0.86f,
+            animationSpec = tween(durationMillis = 220, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 
     val predictiveBackPopExitTransition: AnimatedContentTransitionScope<*>.() -> ExitTransition = {
-        scaleOut(
-            targetScale = 0.92f,
-            animationSpec = tween(durationMillis = 240, easing = FastOutSlowInEasing)
-        ) + fadeOut(animationSpec = tween(220))
+        slideOutOfContainer(
+            towards = AnimatedContentTransitionScope.SlideDirection.End,
+            animationSpec = SulaoneMotionTokens.springFluidOf(),
+        ) + fadeOut(
+            targetAlpha = 0.25f,
+            animationSpec = tween(durationMillis = 210, easing = SulaoneMotionTokens.cupertinoEase),
+        )
     }
 }
 
