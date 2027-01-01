@@ -2,56 +2,58 @@ package com.sultanagung1.sista.core.ui.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.ui.res.stringResource
-import com.sultanagung1.sista.core.ui.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sultanagung1.sista.core.ui.R
 import com.sultanagung1.sista.core.ui.theme.SistaTheme
 import com.sultanagung1.sista.core.ui.theme.Spacing
 import com.sultanagung1.sista.core.ui.theme.StatusTone
 import com.sultanagung1.sista.core.ui.theme.colors
 import com.sultanagung1.sista.core.ui.theme.tabular
 
-/** Small status label: "Hadir", "Terlambat", "Lunas", "Belum dinilai"… */
+/** Cupertino capsule status badge: soft semantic tint, crisp legible label, zero heavy border. */
 @Composable
 fun StatusPill(
     text: String,
@@ -60,13 +62,11 @@ fun StatusPill(
     icon: ImageVector? = null,
 ) {
     val colors = tone.colors()
-    val shape = SistaTheme.shapes.extraSmall
     Row(
         modifier = modifier
-            .clip(shape)
+            .clip(CircleShape)
             .background(colors.container)
-            .border(1.dp, colors.content.copy(alpha = 0.16f), shape)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
@@ -75,7 +75,7 @@ fun StatusPill(
         }
         Text(
             text,
-            style = SistaTheme.typography.labelMedium.tabular(),
+            style = SistaTheme.typography.labelMedium.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold).tabular(),
             color = colors.onContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -83,7 +83,7 @@ fun StatusPill(
     }
 }
 
-/** Title of a content section, with an optional action ("Lihat semua"). */
+/** Apple HIG grouped section header with optional trailing brand-tinted action link. */
 @Composable
 fun SectionHeader(
     title: String,
@@ -94,12 +94,12 @@ fun SectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 40.dp),
+            .heightIn(min = 36.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             title,
-            style = SistaTheme.typography.titleMedium,
+            style = SistaTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = SistaTheme.colors.onSurface,
             modifier = Modifier
                 .weight(1f)
@@ -112,8 +112,9 @@ fun SectionHeader(
 }
 
 /**
- * One row of a list: leading visual, headline, supporting text, trailing
- * content. The whole row is the touch target when [onClick] is set.
+ * Apple insetGrouped list row: leading icon/avatar, headline, supporting copy,
+ * trailing accessory, and automatic auto-mirrored Cupertino disclosure chevron
+ * whenever [onClick] is supplied.
  */
 @Composable
 fun SistaListItem(
@@ -130,12 +131,12 @@ fun SistaListItem(
             .fillMaxWidth()
             .heightIn(min = 56.dp)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
+            .padding(horizontal = Spacing.lg, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.width(Spacing.lg))
+            Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f)) {
             if (overline != null) {
@@ -149,7 +150,7 @@ fun SistaListItem(
             }
             Text(
                 headline,
-                style = SistaTheme.typography.bodyLarge,
+                style = SistaTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
                 color = SistaTheme.colors.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -165,35 +166,43 @@ fun SistaListItem(
             }
         }
         if (trailing != null) {
-            Spacer(Modifier.width(Spacing.md))
+            Spacer(Modifier.width(Spacing.sm))
             Row(verticalAlignment = Alignment.CenterVertically, content = trailing)
+        }
+        if (onClick != null) {
+            Spacer(Modifier.width(4.dp))
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = SistaTheme.colors.onSurfaceVariant.copy(alpha = 0.55f),
+                modifier = Modifier.size(18.dp),
+            )
         }
     }
 }
 
-/** Icon inside a tinted rounded square - the leading visual of list rows and tiles. */
+/** Apple Settings / Health rounded-square tinted icon tile (zero clunky border). */
 @Composable
 fun IconBadge(
     icon: ImageVector,
     modifier: Modifier = Modifier,
     tone: StatusTone = StatusTone.Brand,
-    size: Dp = 40.dp,
+    size: Dp = 36.dp,
 ) {
     val colors = tone.colors()
-    val shape = SistaTheme.shapes.small
+    val corner = (size.value * 0.27f).dp
     Box(
         modifier = modifier
             .size(size)
-            .clip(shape)
-            .background(colors.container)
-            .border(1.dp, colors.content.copy(alpha = 0.12f), shape),
+            .clip(RoundedCornerShape(corner))
+            .background(colors.container),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = colors.onContainer, modifier = Modifier.size(size * 0.5f))
+        Icon(icon, contentDescription = null, tint = colors.content, modifier = Modifier.size(size * 0.52f))
     }
 }
 
-/** Initials in a circle, colour picked from the name so it stays stable. */
+/** Initials in a soft Cupertino circular avatar, hue derived stably from the name. */
 @Composable
 fun Avatar(
     name: String,
@@ -208,15 +217,21 @@ fun Avatar(
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(colors.container)
-            .border(1.dp, colors.content.copy(alpha = 0.18f), CircleShape),
+            .background(colors.container),
         contentAlignment = Alignment.Center,
     ) {
-        Text(initials, color = colors.onContainer, style = SistaTheme.typography.labelLarge.copy(fontSize = (size.value * 0.36f).sp))
+        Text(
+            initials,
+            color = colors.onContainer,
+            style = SistaTheme.typography.labelLarge.copy(
+                fontSize = (size.value * 0.36f).sp,
+                fontWeight = FontWeight.SemiBold,
+            ),
+        )
     }
 }
 
-/** A number that matters at a glance: attendance %, unpaid bills, today's lessons. */
+/** Apple Health-inspired metric tile: quiet label, tinted squircle icon, bold tabular numeral. */
 @Composable
 fun StatTile(
     label: String,
@@ -227,13 +242,15 @@ fun StatTile(
     tone: StatusTone = StatusTone.Neutral,
     onClick: (() -> Unit)? = null,
 ) {
-    val accent = if (tone == StatusTone.Neutral) SistaTheme.colors.onSurfaceVariant else tone.colors().content
-    val cardAccentTone = tone.takeIf { it != StatusTone.Neutral }
-    SistaCard(modifier = modifier, onClick = onClick, accentTone = cardAccentTone) {
+    SistaCard(modifier = modifier, onClick = onClick) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (icon != null) {
+                IconBadge(icon = icon, tone = tone, size = 28.dp)
+                Spacer(Modifier.width(Spacing.sm))
+            }
             Text(
                 label,
                 style = SistaTheme.typography.labelMedium,
@@ -242,20 +259,19 @@ fun StatTile(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            if (icon != null) {
-                Spacer(Modifier.width(Spacing.xs))
+            if (onClick != null) {
                 Icon(
-                    icon,
+                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = accent,
+                    tint = SistaTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.size(16.dp),
                 )
             }
         }
-        Spacer(Modifier.height(Spacing.sm))
+        Spacer(Modifier.height(10.dp))
         Text(
             value,
-            style = SistaTheme.typography.headlineSmall.tabular(),
+            style = SistaTheme.typography.headlineLarge.copy(fontSize = 26.sp).tabular(),
             color = if (tone == StatusTone.Neutral) SistaTheme.colors.onSurface else tone.colors().content,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -273,7 +289,7 @@ fun StatTile(
     }
 }
 
-/** Inline message inside a screen (not a toast): offline data, deadline, success. */
+/** Inline Cupertino callout banner: offline state, deadline reminder, or confirmation. */
 @Composable
 fun InlineBanner(
     message: String,
@@ -296,20 +312,20 @@ fun InlineBanner(
         shape = SistaTheme.shapes.medium,
         color = colors.container,
         contentColor = colors.onContainer,
-        border = BorderStroke(1.dp, colors.content.copy(alpha = 0.18f)),
+        border = BorderStroke(0.5.dp, colors.content.copy(alpha = 0.16f)),
     ) {
-        Row(Modifier.padding(start = Spacing.lg, end = Spacing.xs, top = Spacing.md, bottom = Spacing.md)) {
-            Icon(icon, contentDescription = null, modifier = Modifier.padding(top = 2.dp).size(20.dp))
+        Row(Modifier.padding(start = Spacing.lg, end = Spacing.xs, top = 12.dp, bottom = 12.dp)) {
+            Icon(icon, contentDescription = null, tint = colors.content, modifier = Modifier.padding(top = 2.dp).size(20.dp))
             Spacer(Modifier.width(Spacing.md))
             Column(Modifier.weight(1f).padding(end = Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                if (title != null) Text(title, style = SistaTheme.typography.titleSmall)
+                if (title != null) Text(title, style = SistaTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
                 Text(message, style = SistaTheme.typography.bodyMedium)
                 if (actionLabel != null && onAction != null) {
                     TextButton(
                         onClick = onAction,
                         modifier = Modifier.heightIn(min = 44.dp),
                         contentPadding = PaddingValues(horizontal = 0.dp),
-                        colors = ButtonDefaults.textButtonColors(contentColor = colors.onContainer),
+                        colors = ButtonDefaults.textButtonColors(contentColor = colors.content),
                     ) {
                         Text(actionLabel, style = SistaTheme.typography.labelLarge)
                     }
@@ -325,9 +341,9 @@ fun InlineBanner(
 }
 
 /**
- * One feature in a grid of services ("Jadwal", "Presensi GPS"…). [hints]
- * are small icons for what the feature needs from the phone (camera,
- * location), so nobody is surprised by a permission prompt.
+ * Apple Control Center / Shortcuts-style service tile inside ServicesHub.
+ * Displays an Apple rounded-square tinted icon, subtle hardware requirement hints,
+ * and crisp semi-bold label inside a 20dp white inset squircle.
  */
 @Composable
 fun FeatureTile(
@@ -341,29 +357,29 @@ fun FeatureTile(
 ) {
     SistaCard(
         modifier = modifier
-            .heightIn(min = 84.dp)
+            .heightIn(min = 96.dp)
             .semantics(mergeDescendants = true) {},
         onClick = onClick,
-        contentPadding = PaddingValues(Spacing.md),
+        contentPadding = PaddingValues(14.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            IconBadge(icon, tone = tone, size = 34.dp)
+            IconBadge(icon, tone = tone, size = 38.dp)
             Spacer(Modifier.weight(1f))
             if (hints.isNotEmpty()) {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
                     modifier = Modifier.semantics { if (hintDescription != null) contentDescription = hintDescription },
                 ) {
                     hints.forEach { hint ->
-                        Icon(hint, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                        Icon(hint, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant.copy(alpha = 0.7f), modifier = Modifier.size(15.dp))
                     }
                 }
             }
         }
-        Spacer(Modifier.height(Spacing.sm))
+        Spacer(Modifier.height(Spacing.md))
         Text(
             title,
-            style = SistaTheme.typography.titleSmall,
+            style = SistaTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
             color = SistaTheme.colors.onSurface,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

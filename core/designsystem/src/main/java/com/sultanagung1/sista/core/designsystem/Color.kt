@@ -6,84 +6,84 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// SULAONE Unified Brand Palette (aligned with Web Sulaone and core/ui)
-val Emerald950 = Color(0xFF0A1310)
-val Emerald900 = Color(0xFF0F1D18)
-val Emerald800 = Color(0xFF044432)
-val Emerald700 = Color(0xFF06684C) // Heritage Emerald Primary Brand
-val Emerald600 = Color(0xFF107047)
-val Emerald500 = Color(0xFF0F6B43)
-val Emerald400 = Color(0xFF56CF9E) // Dark Mode Heritage Emerald
-val Emerald300 = Color(0xFF6ED5A2)
-val Emerald200 = Color(0xFF8BE2BA)
-val Emerald100 = Color(0xFFB4F1D5)
-val Emerald50 = Color(0xFFDCF2E9)
+// SULAONE iOS-Standard (Apple HIG iOS 27 / iPadOS 27) Brand Palette (synced 1:1 with core/ui and Web Sulaone)
+val Emerald950 = Color(0xFF001A12)
+val Emerald900 = Color(0xFF00291B)
+val Emerald800 = Color(0xFF004431)
+val Emerald700 = Color(0xFF006B4F) // Heritage Cupertino Emerald Primary Tint
+val Emerald600 = Color(0xFF007D5C)
+val Emerald500 = Color(0xFF1E7E34)
+val Emerald400 = Color(0xFF30D18D) // Dark Mode OLED Cupertino Emerald
+val Emerald300 = Color(0xFF5EE0A7)
+val Emerald200 = Color(0xFF8BEAC0)
+val Emerald100 = Color(0xFFB8F5D8)
+val Emerald50 = Color(0xFFE3F4EE)
 
-val Gold900 = Color(0xFF2D1B00)
-val Gold800 = Color(0xFF4D3408)
-val Gold700 = Color(0xFF704A06)
-val Gold600 = Color(0xFF8C5D08) // Wakaf Gold Accent
-val Gold500 = Color(0xFFC89328)
-val Gold400 = Color(0xFFE4B95E) // Dark Mode Wakaf Gold
-val Gold300 = Color(0xFFF4DC9F)
-val Gold200 = Color(0xFFFCE6B8)
-val Gold100 = Color(0xFFFAF0DA)
-val Gold50 = Color(0xFFFDF8EE)
+val Gold900 = Color(0xFF3D2300)
+val Gold800 = Color(0xFF442C08)
+val Gold700 = Color(0xFF7A4800)
+val Gold600 = Color(0xFF9A5B00) // Wakaf Gold Accent
+val Gold500 = Color(0xFFC67A00)
+val Gold400 = Color(0xFFFFB340) // Dark Mode Apple Amber Gold
+val Gold300 = Color(0xFFFFCC78)
+val Gold200 = Color(0xFFFFE3B3)
+val Gold100 = Color(0xFFFDF3DF)
+val Gold50 = Color(0xFFFFFBF2)
 
-// SULAONE Manuscript Paper & Obsidian Forest Neutrals
-val SulaPaperLight = Color(0xFFF6F5F0)
-val SulaSurfaceSubtleLight = Color(0xFFEEECE5)
-val SulaSurfaceContainerLight = Color(0xFFE9E7DF)
-val SulaSurfaceHighLight = Color(0xFFE3E0D7)
-val SulaOutlineLight = Color(0xFFDAD7CC)
-val SulaInkLight = Color(0xFF141815)
-val SulaInkMutedLight = Color(0xFF4B524D)
+// Apple HIG System Grouped Neutrals (Light: #F2F2F7/#FFFFFF, Dark: #000000/#1C1C1E)
+val SulaPaperLight = Color(0xFFF2F2F7)
+val SulaSurfaceSubtleLight = Color(0xFFEFEFF4)
+val SulaSurfaceContainerLight = Color(0xFFE5E5EA)
+val SulaSurfaceHighLight = Color(0xFFD8D8DF)
+val SulaOutlineLight = Color(0xFFDCDCE2)
+val SulaInkLight = Color(0xFF000000)
+val SulaInkMutedLight = Color(0xFF5C5C62)
 
-val SulaCanvasDark = Color(0xFF0E1110)
-val SulaSurfaceDark = Color(0xFF151917)
-val SulaSurfaceLowDark = Color(0xFF1A1F1D)
-val SulaSurfaceHighDark = Color(0xFF1F2522)
-val SulaSurfaceHighestDark = Color(0xFF252B28)
-val SulaOutlineDark = Color(0xFF2D3531)
-val SulaInkDark = Color(0xFFECEEEB)
-val SulaInkMutedDark = Color(0xFFA7B0AA)
+val SulaCanvasDark = Color(0xFF000000)
+val SulaSurfaceDark = Color(0xFF1C1C1E)
+val SulaSurfaceLowDark = Color(0xFF242426)
+val SulaSurfaceHighDark = Color(0xFF2C2C2E)
+val SulaSurfaceHighestDark = Color(0xFF3A3A3C)
+val SulaOutlineDark = Color(0xFF303034)
+val SulaInkDark = Color(0xFFFFFFFF)
+val SulaInkMutedDark = Color(0xFF98989F)
 
-val Slate950 = Color(0xFF0E1110)
-val Slate900 = Color(0xFF0F172A)
-val Slate850 = Color(0xFF151917)
-val Slate800 = Color(0xFF1F2522)
-val Slate700 = Color(0xFF2D3531)
-val Slate600 = Color(0xFF4B524D)
-val Slate500 = Color(0xFF646D67)
-val Slate400 = Color(0xFF88928B)
-val Slate300 = Color(0xFFA7B0AA)
-val Slate200 = Color(0xFFE2E8F0)
-val Slate100 = Color(0xFFEEECE5)
-val Slate50 = Color(0xFFF8FAFC)
+val Slate950 = Color(0xFF000000)
+val Slate900 = Color(0xFF1C1C1E)
+val Slate850 = Color(0xFF1C1C1E)
+val Slate800 = Color(0xFF2C2C2E)
+val Slate700 = Color(0xFF3A3A3C)
+val Slate600 = Color(0xFF5C5C62)
+val Slate500 = Color(0xFF636366)
+val Slate400 = Color(0xFF8E8E93)
+val Slate300 = Color(0xFFAEAEB2)
+val Slate200 = Color(0xFFD1D1D6)
+val Slate100 = Color(0xFFEFEFF4)
+val Slate50 = Color(0xFFF2F2F7)
 
-val AccentBlue = Color(0xFF1A5699)
-val AccentPurple = Color(0xFF5B4B8A)
-val AccentAmber = Color(0xFF8A5804)
-val AccentRose = Color(0xFFB81D24)
-val AccentGreen = Color(0xFF0F6B43)
-val AccentCyan = Color(0xFF0F6B6B)
+val AccentBlue = Color(0xFF0066D6)
+val AccentPurple = Color(0xFF5856D6)
+val AccentAmber = Color(0xFFA35200)
+val AccentRose = Color(0xFFD70015)
+val AccentGreen = Color(0xFF1E7E34)
+val AccentCyan = Color(0xFF007A8C)
 
-// Calm Flat Surface Tokens (preserved symbol names for legacy callers)
+// iOS 27 Liquid Glass / Frosted Chrome Tokens (less transparent by default, lighter dark glass)
 val GlassLight = Color(0xF5FFFFFF)
 val GlassLightElevated = Color(0xFFFFFFFF)
-val GlassBorderLight = Color(0xFFDAD7CC)
-val GlassDark = Color(0xF2151917)
-val GlassDarkElevated = Color(0xFF1A1F1D)
-val GlassBorderDark = Color(0xFF2D3531)
+val GlassBorderLight = Color(0xFFC8C8D0)
+val GlassDark = Color(0xF5323236)
+val GlassDarkElevated = Color(0xFF3A3A3E)
+val GlassBorderDark = Color(0xFF4A4A4F)
 
 // Soft Semantic Tints (preserved symbol names for legacy callers)
-val EmeraldGlow = Color(0x2606684C)
-val GoldGlow = Color(0x26C89328)
-val SapphireGlow = Color(0x261A5699)
-val RoseGlow = Color(0x26B81D24)
-val PurpleGlow = Color(0x265B4B8A)
+val EmeraldGlow = Color(0x1F006B4F)
+val GoldGlow = Color(0x1F9A5B00)
+val SapphireGlow = Color(0x1F0066D6)
+val RoseGlow = Color(0x1FD70015)
+val PurpleGlow = Color(0x1F5856D6)
 
-// Obsidian Forest Dark Tokens (aligned with core/ui DarkColors)
+// True OLED Dark Tokens (aligned with core/ui DarkColors)
 val ObsidianBackground = SulaCanvasDark
 val ObsidianSurface = SulaSurfaceDark
 val ObsidianCard = SulaSurfaceLowDark
@@ -95,14 +95,14 @@ val BackgroundLight = SulaPaperLight
 val BackgroundDark = SulaCanvasDark
 
 // Institutional Surface Accents
-val GoldShimmer = Color(0xFFFCE6B8)
-val EmeraldSheen = Color(0xFF56CF9E)
-val IslamicArchBorder = Color(0x40C89328)
-val CardShadowSubtle = Color(0x10141815)
-val FloatingNavBgLight = Color(0xFFFFFFFF)
-val FloatingNavBgDark = SulaSurfaceDark
-val FloatingNavBorderLight = SulaOutlineLight
-val FloatingNavBorderDark = SulaOutlineDark
+val GoldShimmer = Color(0xFFFFE3B3)
+val EmeraldSheen = Color(0xFF30D18D)
+val IslamicArchBorder = Color(0x339A5B00)
+val CardShadowSubtle = Color(0x10000000)
+val FloatingNavBgLight = Color(0xF5FFFFFF)
+val FloatingNavBgDark = Color(0xF5323236)
+val FloatingNavBorderLight = GlassBorderLight
+val FloatingNavBorderDark = GlassBorderDark
 
 fun Color.isDark(): Boolean = (0.299f * red + 0.587f * green + 0.114f * blue) < 0.5f
 

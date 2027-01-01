@@ -18,9 +18,10 @@ import com.sultanagung1.sista.core.ui.theme.colors
 enum class CardVariant { Filled, Outlined, Highlighted }
 
 /**
- * Content container. Flat by design (no drop shadows or decorative accent bars):
- * hierarchy comes from neutral surface tone and crisp 1dp hairline borders so it
- * stays calm and legible in both light and dark modes.
+ * iOS Inset Grouped surface container (20dp continuous squircle).
+ * Pure elevated surface (#FFFFFF light / #1C1C1E dark) separates cleanly
+ * against Apple System Grouped canvas (#F2F2F7 / #000000) with whisper-thin
+ * 0.5dp hairline borders and zero drop shadows.
  */
 @Composable
 fun SistaCard(
@@ -35,23 +36,31 @@ fun SistaCard(
         Column(Modifier.padding(contentPadding), content = content)
     }
     val shape = SistaTheme.shapes.large
-    val hairlineBorder = if (accentTone != null && accentTone != StatusTone.Neutral) {
-        BorderStroke(1.dp, accentTone.colors().content.copy(alpha = 0.28f))
+    val subtleBorder = if (accentTone != null && accentTone != StatusTone.Neutral) {
+        BorderStroke(0.75.dp, accentTone.colors().content.copy(alpha = 0.22f))
     } else {
-        BorderStroke(1.dp, SistaTheme.colors.outlineVariant)
+        BorderStroke(0.5.dp, SistaTheme.colors.outlineVariant.copy(alpha = 0.65f))
     }
     when (variant) {
         CardVariant.Outlined -> {
-            val colors = CardDefaults.outlinedCardColors(containerColor = SistaTheme.colors.surface)
-            if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = hairlineBorder, content = body)
-            else OutlinedCard(modifier, shape = shape, colors = colors, border = hairlineBorder, content = body)
+            val colors = CardDefaults.outlinedCardColors(
+                containerColor = SistaTheme.colors.surfaceContainerLowest,
+                contentColor = SistaTheme.colors.onSurface,
+            )
+            val border = if (accentTone != null && accentTone != StatusTone.Neutral) {
+                BorderStroke(0.75.dp, accentTone.colors().content.copy(alpha = 0.24f))
+            } else {
+                BorderStroke(0.5.dp, SistaTheme.colors.outlineVariant)
+            }
+            if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = border, content = body)
+            else OutlinedCard(modifier, shape = shape, colors = colors, border = border, content = body)
         }
         CardVariant.Highlighted -> {
             val colors = CardDefaults.cardColors(
                 containerColor = SistaTheme.colors.primaryContainer,
                 contentColor = SistaTheme.colors.onPrimaryContainer,
             )
-            val border = BorderStroke(1.dp, SistaTheme.colors.primary.copy(alpha = 0.24f))
+            val border = BorderStroke(0.5.dp, SistaTheme.colors.primary.copy(alpha = 0.18f))
             if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = border, content = body)
             else OutlinedCard(modifier, shape = shape, colors = colors, border = border, content = body)
         }
@@ -60,8 +69,8 @@ fun SistaCard(
                 containerColor = SistaTheme.colors.surfaceContainerLowest,
                 contentColor = SistaTheme.colors.onSurface,
             )
-            if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = hairlineBorder, content = body)
-            else OutlinedCard(modifier, shape = shape, colors = colors, border = hairlineBorder, content = body)
+            if (onClick != null) OutlinedCard(onClick, modifier, shape = shape, colors = colors, border = subtleBorder, content = body)
+            else OutlinedCard(modifier, shape = shape, colors = colors, border = subtleBorder, content = body)
         }
     }
 }

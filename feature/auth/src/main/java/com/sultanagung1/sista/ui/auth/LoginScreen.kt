@@ -298,13 +298,12 @@ private fun LoginFormCard(
 ) {
     SistaCard(
         modifier = modifier,
-        accentTone = StatusTone.Brand,
         contentPadding = PaddingValues(Spacing.xl),
     ) {
         if (showHeading) {
             Text(
                 stringResource(R.string.login_title),
-                style = SistaTheme.typography.headlineSmall,
+                style = SistaTheme.typography.headlineMedium,
                 color = SistaTheme.colors.onSurface,
                 modifier = Modifier.semantics { heading() },
             )
@@ -439,10 +438,10 @@ private fun SchoolHeader() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(52.dp)
-                .clip(SistaTheme.shapes.large)
+                .size(56.dp)
+                .clip(SistaTheme.shapes.medium)
                 .background(SistaTheme.colors.surfaceContainerLowest)
-                .border(1.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.large)
+                .border(0.5.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.medium)
                 .padding(Spacing.sm),
             contentAlignment = Alignment.Center,
         ) {
@@ -470,13 +469,13 @@ private fun OrDivider() {
         modifier = Modifier.padding(vertical = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        HorizontalDivider(Modifier.weight(1f), color = SistaTheme.colors.outlineVariant)
+        HorizontalDivider(Modifier.weight(1f), thickness = 0.5.dp, color = SistaTheme.colors.outlineVariant)
         Text(
             stringResource(R.string.login_or),
             style = SistaTheme.typography.labelMedium,
             color = SistaTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = Spacing.md),
         )
-        HorizontalDivider(Modifier.weight(1f), color = SistaTheme.colors.outlineVariant)
+        HorizontalDivider(Modifier.weight(1f), thickness = 0.5.dp, color = SistaTheme.colors.outlineVariant)
     }
 }

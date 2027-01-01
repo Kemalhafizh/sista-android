@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -54,8 +53,8 @@ fun SulaoneModalBottomSheet(
         ModalBottomSheet(
             onDismissRequest = onDismiss,
             sheetState = sheetState,
-            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-            containerColor = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             dragHandle = { DragHandle() }
         ) {
             Column(
@@ -68,25 +67,39 @@ fun SulaoneModalBottomSheet(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 8.dp),
+                            .padding(horizontal = 20.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = title,
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
                         )
-                        IconButton(onClick = onDismiss) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Tutup",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        androidx.compose.material3.Surface(
+                            onClick = onDismiss,
+                            shape = androidx.compose.foundation.shape.CircleShape,
+                            color = MaterialTheme.colorScheme.surfaceBright,
+                            border = androidx.compose.foundation.BorderStroke(
+                                0.75.dp,
+                                MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+                            ),
+                            shadowElevation = 0.dp
+                        ) {
+                            Box(
+                                modifier = Modifier.padding(8.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Tutup",
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     }
                 }
-                Box(modifier = Modifier.padding(horizontal = 24.dp)) {
+                Box(modifier = Modifier.padding(horizontal = 20.dp)) {
                     content()
                 }
             }
@@ -94,20 +107,14 @@ fun SulaoneModalBottomSheet(
     }
 }
 
-/**
- * The sheet's own drag-to-dismiss gesture already covers this whole handle
- * area via M3's `SheetState`/`anchoredDraggable`; this composable only
- * supplies the visual, so it doesn't add a second gesture detector here that
- * could steal the touch-down event from the sheet's real drag handling.
- */
 @Composable
 private fun DragHandle() {
     Box(
         modifier = Modifier
-            .padding(vertical = 12.dp)
-            .width(32.dp)
-            .height(4.dp)
+            .padding(vertical = 10.dp)
+            .width(36.dp)
+            .height(5.dp)
             .clip(RoundedCornerShape(50))
-            .background(Slate300)
+            .background(MaterialTheme.colorScheme.outlineVariant)
     )
 }

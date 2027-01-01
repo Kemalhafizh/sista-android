@@ -84,16 +84,16 @@ private fun MessageState(
     ) {
         Box(
             Modifier
-                .size(64.dp)
-                .clip(SistaTheme.shapes.large)
+                .size(60.dp)
+                .clip(SistaTheme.shapes.medium)
                 .background(SistaTheme.colors.surfaceContainerLowest)
-                .border(1.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.large),
+                .border(0.5.dp, SistaTheme.colors.outlineVariant, SistaTheme.shapes.medium),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant, modifier = Modifier.size(28.dp))
+            Icon(icon, contentDescription = null, tint = SistaTheme.colors.onSurfaceVariant, modifier = Modifier.size(26.dp))
         }
         Spacer(Modifier.height(Spacing.lg))
-        Text(title, style = SistaTheme.typography.titleMedium, color = SistaTheme.colors.onSurface, textAlign = TextAlign.Center)
+        Text(title, style = SistaTheme.typography.titleLarge, color = SistaTheme.colors.onSurface, textAlign = TextAlign.Center)
         if (body != null) {
             Spacer(Modifier.height(Spacing.xs))
             Text(body, style = SistaTheme.typography.bodyMedium, color = SistaTheme.colors.onSurfaceVariant, textAlign = TextAlign.Center)

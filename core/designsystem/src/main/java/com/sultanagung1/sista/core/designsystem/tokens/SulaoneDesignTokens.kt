@@ -1,5 +1,6 @@
 package com.sultanagung1.sista.core.designsystem.tokens
 
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.spring
@@ -184,6 +185,11 @@ object SulaoneMotionTokens {
     private val standardStiffness = Spring.StiffnessMedium
     private val expressiveDamping = Spring.DampingRatioHighBouncy
     private val expressiveStiffness = Spring.StiffnessLow
+    private val fluidDamping = 0.94f
+    private val fluidStiffness = 380f
+
+    /** Apple UIKit / SwiftUI iOS 27 deceleration curve for crossfades, drawers, and subtle fades. */
+    val cupertinoEase = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
 
     /** Snap-back/indicator-slide feedback that shouldn't draw attention to itself (segmented filter indicator, swipe-to-reveal snap). Float-valued animations (scale, alpha) - use [springSubtleOf] for Dp/Color/etc. */
     val springSubtle: SpringSpec<Float> = spring(dampingRatio = subtleDamping, stiffness = subtleStiffness)
@@ -194,6 +200,9 @@ object SulaoneMotionTokens {
     /** Delight moments only - success confirmations, gamification reveals. Not for everyday feedback. */
     val springExpressive: SpringSpec<Float> = spring(dampingRatio = expressiveDamping, stiffness = expressiveStiffness)
 
+    /** Critically damped iOS 27 fluid transition spring for navigation push/pop, modals, and docks. */
+    val springFluid: SpringSpec<Float> = spring(dampingRatio = fluidDamping, stiffness = fluidStiffness)
+
     /** Same energy tier as [springSubtle], typed for animateDpAsState/animateColorAsState/etc. instead of animateFloatAsState. */
     fun <T> springSubtleOf(): SpringSpec<T> = spring(dampingRatio = subtleDamping, stiffness = subtleStiffness)
 
@@ -202,6 +211,9 @@ object SulaoneMotionTokens {
 
     /** Same energy tier as [springExpressive], typed for animateDpAsState/animateColorAsState/etc. */
     fun <T> springExpressiveOf(): SpringSpec<T> = spring(dampingRatio = expressiveDamping, stiffness = expressiveStiffness)
+
+    /** Critically damped iOS 27 fluid spring typed for IntOffset, Dp, Float, or Color transitions. */
+    fun <T> springFluidOf(): SpringSpec<T> = spring(dampingRatio = fluidDamping, stiffness = fluidStiffness)
 
     /** Staggered list/grid entrance delay (e.g. bento tiles animating in one after another). */
     fun staggeredDelay(index: Int, delay: Int = 50): Int = index * delay
